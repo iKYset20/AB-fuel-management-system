@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <!-- [Fase 8] Versi GitHub Pages: adaptor google.script.run → API Apps Script /exec -->
     <script>window.AB_FUEL_API_URL = "https://script.google.com/macros/s/AKfycby8CA01xy7WNR1mBk8DDeHZVkokSHg0293wS74LH_5ZUG9panRtLetD4vbjUQkBdSl2/exec";</script>
-    <script src="./gas-adapter.js?v=d351fc076d"></script>
-    <script src="./pages-offline-ui.js?v=d351fc076d" defer></script>
-    <script src="./pages-install.js?v=d351fc076d" defer></script>
+    <script src="./gas-adapter.js?v=9d4c4d5a7f"></script>
+    <script src="./pages-offline-ui.js?v=9d4c4d5a7f" defer></script>
+    <script src="./pages-install.js?v=9d4c4d5a7f" defer></script>
     <title>AB - Fuel Management System</title>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 
@@ -3849,6 +3849,22 @@
             .profil-main-row > .profil-col > .profil-card:last-child > .profil-note:last-child { margin-top: auto !important; padding-top: 10px; }
         }
     }
+    /* ============ [Fase 51] Akun Bapak/Ibu (VIEWER) & Site Area per akun ============ */
+    body.peran-viewer .sidebar-scan-btn,
+    body.peran-viewer .mobile-bottom-nav .scan-center { display: none !important; }
+    .role-badge--viewer { background: var(--tone-blue-bg) !important; color: var(--tone-blue) !important; }
+    .user-site { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 240px; }
+    .user-site-text { font-size: 0.74rem; color: var(--text-secondary); line-height: 1.3; min-width: 0; }
+    .user-site--inline { margin-top: 3px; gap: 6px; font-size: 0.7rem; color: var(--text-muted); }
+    .user-site--inline .user-site-text { font-size: 0.7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .icon-action--sm { width: 26px; height: 26px; font-size: 0.66rem; }
+    .site-pilih { display: flex; flex-wrap: wrap; gap: 6px; }
+    .site-opt { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 6px 12px; border-radius: var(--radius-pill);
+        border: 1px solid var(--border-subtle); background: rgba(127, 127, 127, 0.06); font-size: 0.78rem; font-weight: 600;
+        color: var(--text-secondary); cursor: pointer; transition: background-color .18s ease, border-color .18s ease, color .18s ease; }
+    .site-opt input { accent-color: var(--brand-primary); margin: 0; }
+    .site-opt:has(input:checked) { border-color: var(--brand-primary); background: var(--brand-soft); color: var(--brand-text); }
+    .site-opt--semua { font-weight: 700; }
     /* menu profil (topbar): baris Bahasa + tombol ID | EN mini */
     .v7-menu-icon--lang { background: var(--tone-rose-bg); color: var(--tone-rose); }
     .v7-menu-item--lang { cursor: default; }
@@ -7441,6 +7457,9 @@
       } else if (isSubAdmin) {
         roleNotice.className = "badge role-notice role-notice--sub";
         roleNotice.innerText = "Akses: Sub Admin (Read-Only)";
+      } else if (activeSession.role === 'VIEWER') { // [Fase 51] akun Bapak/Ibu
+        roleNotice.className = "badge role-notice role-notice--sub";
+        roleNotice.innerText = "Akses: Bapak/Ibu (Lihat saja)";
       } else {
         roleNotice.className = "badge role-notice role-notice--guest";
         roleNotice.innerText = "Akses: Mode Tamu (Terkunci)";
@@ -7743,7 +7762,7 @@
           <td class="text-brand">${escapeHtml(r.noSuratJalan || '-')}</td>
           <td class="text-muted">${escapeHtml(r.keterangan || '-')}</td>
           <td>
-            <button onclick="editAdminRow(${Number(r.rowIndex) || 0})" class="btn btn-xs btn-ghost me-1"><i class="fa fa-pen me-1"></i>Ubah</button>
+            ${isMasterAdmin ? `<button onclick="editAdminRow(${Number(r.rowIndex) || 0})" class="btn btn-xs btn-ghost me-1"><i class="fa fa-pen me-1"></i>Ubah</button>` : '<button disabled class="btn btn-xs btn-ghost me-1" title="Hanya Master Admin"><i class="fa fa-lock me-1"></i>Ubah</button>'}
             ${deleteButtonHtml}
           </td>
         </tr>
@@ -8270,7 +8289,7 @@
           <td class="tabular-nums">${u.thnUnit ? escapeHtml(u.thnUnit) : '<span class="text-muted">–</span>'}</td>
           <td class="fw-bold text-brand tabular-nums">${escapeHtml(teksSeragam(u.stdText))}${u.stdNote ? `<span class="dash-cell-sub">${escapeHtml(u.stdNote)}</span>` : ''}</td>
           <td>
-            <button onclick="editUnitRow(${Number(u.rowIndex) || 0})" class="btn btn-xs btn-ghost me-1"><i class="fa fa-pen me-1"></i>Ubah</button>
+            ${isMasterAdmin ? `<button onclick="editUnitRow(${Number(u.rowIndex) || 0})" class="btn btn-xs btn-ghost me-1"><i class="fa fa-pen me-1"></i>Ubah</button>` : '<button disabled class="btn btn-xs btn-ghost me-1" title="Hanya Master Admin"><i class="fa fa-lock me-1"></i>Ubah</button>'}
             ${deleteBtn}
           </td>
         </tr>
@@ -8749,7 +8768,7 @@
             : (q.kapasitasTipe > 0 ? escapeHtml(q.kapasitasTipe) + ' L<span class="dash-cell-sub">dari Kode Tipe</span>' : '<span class="text-muted">–</span><span class="dash-cell-sub">cek kapasitas nonaktif</span>')}</td>
           <td><span class="badge ${q.status === 'Aktif' ? 'bg-success' : 'badge-location'}">${escapeHtml(q.status)}</span></td>
           <td>
-            <button onclick="editQRRow(${Number(q.rowIndex) || 0})" class="btn btn-xs btn-ghost me-1"><i class="fa fa-pen me-1"></i>Ubah</button>
+            ${isMasterAdmin ? `<button onclick="editQRRow(${Number(q.rowIndex) || 0})" class="btn btn-xs btn-ghost me-1"><i class="fa fa-pen me-1"></i>Ubah</button>` : '<button disabled class="btn btn-xs btn-ghost me-1" title="Hanya Master Admin"><i class="fa fa-lock me-1"></i>Ubah</button>'}
             ${deleteBtn}
           </td>
         </tr>
@@ -8944,7 +8963,7 @@
           <td>${escapeHtml(k.departemen)}</td>
           <td><span class="badge ${k.status === 'Aktif' ? 'bg-success' : 'badge-location'}">${escapeHtml(k.status)}</span></td>
           <td>
-            <button onclick="editKaryawanRow(${Number(k.rowIndex) || 0})" class="btn btn-xs btn-ghost me-1"><i class="fa fa-pen me-1"></i>Ubah</button>
+            ${isMasterAdmin ? `<button onclick="editKaryawanRow(${Number(k.rowIndex) || 0})" class="btn btn-xs btn-ghost me-1"><i class="fa fa-pen me-1"></i>Ubah</button>` : '<button disabled class="btn btn-xs btn-ghost me-1" title="Hanya Master Admin"><i class="fa fa-lock me-1"></i>Ubah</button>'}
             ${deleteBtn}
           </td>
         </tr>
@@ -9106,7 +9125,7 @@
           <td class="tabular-nums">${(d.kapasitas === '' || d.kapasitas === null || d.kapasitas === undefined || isNaN(parseFloat(d.kapasitas))) ? '–' : escapeHtml(fmtAngka(d.kapasitas)) + ' L'}</td>
           <td class="tabular-nums">${escapeHtml(d.toleransi)}%</td>
           <td>
-            <button onclick="editDealerRow(${Number(d.rowIndex) || 0})" class="btn btn-xs btn-ghost me-1"><i class="fa fa-pen me-1"></i>Ubah</button>
+            ${isMasterAdmin ? `<button onclick="editDealerRow(${Number(d.rowIndex) || 0})" class="btn btn-xs btn-ghost me-1"><i class="fa fa-pen me-1"></i>Ubah</button>` : '<button disabled class="btn btn-xs btn-ghost me-1" title="Hanya Master Admin"><i class="fa fa-lock me-1"></i>Ubah</button>'}
             ${deleteBtn}
           </td>
         </tr>
@@ -9585,6 +9604,7 @@
                                 <tr>
                                     <th>USER</th>
                                     <th class="d-none d-sm-table-cell">ROLE</th>
+                                    <th class="d-none d-md-table-cell">SITE AREA</th>
                                     <th>STATUS</th>
                                     <th class="text-center">AKSI</th>
                                 </tr>
@@ -9650,7 +9670,14 @@
                 <select id="addRole" class="form-select form-pill">
                     <option value="SUB_ADMIN" selected>Sub Admin (Fuelman Site)</option>
                     <option value="ADMIN_MASTER">Master Admin</option>
+                    <option value="VIEWER">Bapak/Ibu (Manajer / Atasan — lihat saja)</option>
                 </select>
+                <span class="field-hint">Bapak/Ibu: dapat melihat semua laporan, mencetak &amp; mengirim WA; tidak dapat menginput atau mengubah data.</span>
+            </div>
+            <div class="mb-1">
+                <label class="field-label">SITE AREA</label>
+                <div class="site-pilih" id="addSiteArea" role="group" aria-label="Site Area"></div>
+                <span class="field-hint">Keterangan lokasi kerja akun (tampil di Profil). Bisa lebih dari satu.</span>
             </div>
           </div>
           <div class="modal-footer py-2 justify-content-between">
@@ -9658,6 +9685,26 @@
             <button type="submit" class="btn btn-sm btn-brand fw-bold px-3"><i class="fa fa-save me-1"></i>Buat User</button>
           </div>
       </form>
+    </div>
+  </div>
+</div>
+
+<!-- [Fase 51] MODAL UBAH SITE AREA (Master Admin) -->
+<div class="modal fade" id="modalSiteArea" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content glass-modal">
+      <div class="modal-header py-2">
+        <h6 class="modal-title fw-bold"><i class="fa fa-map-marker-alt me-2 text-brand"></i>Ubah Site Area</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body py-3">
+        <div class="field-hint mb-2" id="siteAreaUserText">-</div>
+        <div class="site-pilih" id="editSiteArea" role="group" aria-label="Site Area"></div>
+      </div>
+      <div class="modal-footer py-2 justify-content-between">
+        <button type="button" class="btn btn-sm btn-ghost px-3" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-sm btn-brand fw-bold px-3" id="btnSimpanSiteArea" onclick="simpanSiteArea()"><i class="fa fa-save me-1"></i>Simpan</button>
+      </div>
     </div>
   </div>
 </div>
@@ -9792,7 +9839,9 @@
             if (userContainer) userContainer.classList.remove('d-none');
 
             document.getElementById('profilDisplayName').innerText = activeSession.fullName || activeSession.nama || activeSession.username;
-            document.getElementById('profilRoleBadge').innerText = (activeSession.role === 'ADMIN_MASTER' || activeSession.role === 'Master Admin') ? 'Master Admin' : 'Sub Admin';
+            document.getElementById('profilRoleBadge').innerText = labelPeran(activeSession.role); // [Fase 51] + Bapak/Ibu
+            const siteEl = document.getElementById('profilUserSite');
+            if (siteEl) siteEl.innerText = 'Site Area: ' + (activeSession.siteArea || SITE_AREA_BAWAAN);
             
             const storedAvatar = String(activeSession.avatarUrl || activeSession.avatar || '').trim();
             const monoEl = document.getElementById('presetAvatarMonogram');
@@ -10027,7 +10076,7 @@
         initProfilTab();
 
         const displayName = userObj.fullName || userObj.nama || userObj.username || 'Admin';
-        const displayRole = (userObj.role === 'ADMIN_MASTER' || userObj.role === 'Master Admin') ? 'Master Admin Site' : 'Sub Admin Site BBM';
+        const displayRole = labelPeran(userObj.role, true); // [Fase 51]
 
         // L4: wajib ganti kata sandi → langsung ke Profil, bukan Dashboard
         if (userObj.mustChange) {
@@ -10365,9 +10414,79 @@
 
     function openTambahUserModal() {
         document.getElementById('formTambahUser').reset();
+        renderSitePicker('addSiteArea', 'Semua Site'); // [Fase 51]
         const modalEl = document.getElementById('modalTambahUser');
         let bsModal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
         bsModal.show();
+    }
+
+    /* [Fase 51] SITE AREA per akun (keterangan saja). Pilihan: "Semua Site" atau satu/lebih lokasi aktif Master Lokasi.
+       Disimpan sebagai teks: "Semua Site" | "Legislatif" | "Legislatif & Yudikatif" | "A, B & C". */
+    const SITE_AREA_BAWAAN = 'Pit Legislatif & Yudikatif';
+    const SITE_SEMUA = 'Semua Site';
+    function daftarLokasiSite() {
+        let l = Array.isArray(window.DAFTAR_LOKASI_AKTIF) ? window.DAFTAR_LOKASI_AKTIF.slice() : [];
+        if (!l.length) { const sel = document.getElementById('selectLokasiPit'); if (sel) l = [...sel.options].map(o => o.value).filter(v => v && v !== 'Semua Lokasi'); }
+        return l;
+    }
+    function gabungSite(arr) { return arr.length <= 1 ? (arr[0] || '') : arr.slice(0, -1).join(', ') + ' & ' + arr[arr.length - 1]; }
+    function pecahSite(v) { return String(v || '').replace(/^Pit\s+/i, '').split(/\s*(?:,|&)\s*/).map(x => x.trim()).filter(Boolean); }
+    function renderSitePicker(elId, nilai) {
+        const box = document.getElementById(elId);
+        if (!box) return;
+        const lok = daftarLokasiSite();
+        const dipilih = pecahSite(nilai).map(x => x.toLowerCase());
+        const semua = !nilai || String(nilai).trim() === SITE_SEMUA;
+        const item = (val, on, cls) => `<label class="site-opt${cls ? ' ' + cls : ''}"><input type="checkbox" value="${escapeHtml(val)}"${on ? ' checked' : ''}><span>${escapeHtml(val)}</span></label>`;
+        box.innerHTML = item(SITE_SEMUA, semua, 'site-opt--semua') +
+            lok.map(x => item(x, !semua && dipilih.indexOf(String(x).toLowerCase()) !== -1)).join('');
+        box.onchange = function (e) {
+            const t = e.target; if (!t || t.type !== 'checkbox') return;
+            const cbs = [...box.querySelectorAll('input[type=checkbox]')];
+            if (t.value === SITE_SEMUA && t.checked) cbs.forEach(c => { if (c !== t) c.checked = false; });
+            else if (t.checked) cbs.forEach(c => { if (c.value === SITE_SEMUA) c.checked = false; });
+        };
+    }
+    function nilaiSitePicker(elId) {
+        const box = document.getElementById(elId);
+        if (!box) return '';
+        const on = [...box.querySelectorAll('input[type=checkbox]:checked')].map(c => c.value);
+        if (on.indexOf(SITE_SEMUA) !== -1) return SITE_SEMUA;
+        return gabungSite(on);
+    }
+    let SITE_AREA_TARGET = '';
+    function openSiteAreaModal(username, nilai) {
+        SITE_AREA_TARGET = username;
+        const info = document.getElementById('siteAreaUserText');
+        if (info) info.textContent = '@' + username;
+        renderSitePicker('editSiteArea', nilai);
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('modalSiteArea')).show();
+    }
+    function simpanSiteArea() {
+        const site = nilaiSitePicker('editSiteArea');
+        if (!site) { showToast("Pilih minimal satu Site Area.", "warning"); return; }
+        if (!(typeof google !== 'undefined' && google.script && google.script.run)) return;
+        const btn = document.getElementById('btnSimpanSiteArea');
+        if (btn) btn.disabled = true;
+        google.script.run
+            .withSuccessHandler(function (res) {
+                if (btn) btn.disabled = false;
+                if (handleSessionExpired(res)) return;
+                showToast(res && res.message ? res.message : 'Gagal menyimpan.', res && res.success ? 'success' : 'error');
+                if (!(res && res.success)) return;
+                // akun sendiri → pil Profil langsung ikut berubah
+                try {
+                    const s = JSON.parse(localStorage.getItem('darkpan_user_session') || '{}');
+                    if (s.username && String(s.username).toLowerCase() === String(SITE_AREA_TARGET).toLowerCase()) {
+                        s.siteArea = res.siteArea || site; localStorage.setItem('darkpan_user_session', JSON.stringify(s));
+                        const el = document.getElementById('profilUserSite'); if (el) el.innerText = 'Site Area: ' + s.siteArea;
+                    }
+                } catch (e) {}
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('modalSiteArea')).hide();
+                loadUserManagementTable();
+            })
+            .withFailureHandler(function () { if (btn) btn.disabled = false; showToast('Tidak dapat terhubung ke server.', 'error'); })
+            .setUserSiteArea(SITE_AREA_TARGET, site, getAuthToken());
     }
 
     function submitTambahUser() {
@@ -10375,6 +10494,8 @@
         const p = document.getElementById('addPassword').value.trim();
         const n = document.getElementById('addFullName').value.trim();
         const r = document.getElementById('addRole').value;
+        const site = nilaiSitePicker('addSiteArea'); // [Fase 51]
+        if (!site) { showToast("Pilih minimal satu Site Area.", "warning"); return; }
 
         if (!u || !p || !n) {
             showToast("Semua kolom wajib diisi!", "warning");
@@ -10393,7 +10514,7 @@
                         loadUserManagementTable();
                     }
                 })
-                .addNewUser(u, p, n, r, getAuthToken());
+                .addNewUser(u, p, n, r, getAuthToken(), site);
         } else {
             showToast("User baru berhasil ditambahkan!", "success");
             loadUserManagementTable();
@@ -10518,13 +10639,16 @@
         };
         const rows = list.filter(u => byStat(u) && (!keyword || String(u.username).toLowerCase().includes(keyword) || String(u.fullName).toLowerCase().includes(keyword)));
         if (!rows.length) {
-            tbody.innerHTML = `<tr><td colspan="4" class="text-center text-muted py-4">${list.length ? (USER_STAT_FILTER !== 'all' ? 'Tidak ada user pada kategori ini.' : 'Tidak ada user yang cocok dengan pencarian.') : 'Belum ada user.'}</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-4">${list.length ? (USER_STAT_FILTER !== 'all' ? 'Tidak ada user pada kategori ini.' : 'Tidak ada user yang cocok dengan pencarian.') : 'Belum ada user.'}</td></tr>`;
             return;
         }
 
         tbody.innerHTML = rows.map(function(u) {
             const isMaster = (u.role === 'ADMIN_MASTER' || u.role === 'Master Admin');
-            const badgeRole = isMaster ? '<span class="badge role-badge">Master Admin</span>' : '<span class="badge role-badge role-badge--sub">Sub Admin</span>';
+            const badgeRole = isMaster ? '<span class="badge role-badge">Master Admin</span>'
+                : (u.role === 'VIEWER' ? '<span class="badge role-badge role-badge--viewer">Bapak/Ibu</span>' : '<span class="badge role-badge role-badge--sub">Sub Admin</span>');
+            const site = u.siteArea || SITE_AREA_BAWAAN;
+            const tombolSite = `<button type="button" class="icon-action icon-action--sm" onclick="openSiteAreaModal(${jsArg(u.username)}, ${jsArg(site)})" title="Ubah Site Area" aria-label="Ubah Site Area"><i class="fa fa-pen"></i></button>`;
             let badgeStatus;
             if (u.status === 'ACTIVE') badgeStatus = '<span class="status-pill status-pill--ok"><span class="status-dot"></span>Aktif</span>';
             else if (u.autoLocked) {
@@ -10547,10 +10671,12 @@
                                 <div class="user-name text-truncate">${escapeHtml(u.fullName || u.username)}${u.isSelf ? ' <span class="user-flag">Anda</span>' : ''}</div>
                                 <div class="user-handle text-truncate">@${escapeHtml(u.username)} ${flags}</div>
                                 <div class="user-last">Login terakhir: ${u.lastLoginAt ? escapeHtml(formatWaktuWita(u.lastLoginAt)) : 'belum pernah'}</div>
+                                <div class="user-site user-site--inline d-md-none"><i class="fa fa-map-marker-alt" aria-hidden="true"></i><span class="user-site-text">${escapeHtml(site)}</span>${tombolSite}</div>
                             </div>
                         </div>
                     </td>
                     <td class="text-nowrap d-none d-sm-table-cell">${badgeRole}</td>
+                    <td class="d-none d-md-table-cell"><div class="user-site"><span class="user-site-text">${escapeHtml(site)}</span>${tombolSite}</div></td>
                     <td class="text-nowrap">${badgeStatus}</td>
                     <td>
                         <div class="d-flex align-items-center justify-content-center gap-2">
@@ -11389,6 +11515,14 @@
     'Standar Konsumsi Dealer Pabrikan': 'Manufacturer Dealer Consumption Standard', 'Jenis Unit': 'Unit Type', 'JENIS UNIT': 'UNIT TYPE', 'Simpan Lokasi': 'Save Location', 'Pakai lokasi saya': 'Use my location',
     'Daftar Lokasi Kerja Site': 'Site Work Location List', 'Klik peta untuk menentukan titik lokasi': 'Click the map to set the location point',
     ') ke kolom Latitude. Lokasi': ') into the Latitude field. Locations', 'tidak muncul di pilihan lokasi baru maupun di peta, tetapi riwayat transaksinya tetap tersimpan.': 'do not appear in new location choices or on the map, but their transaction history is kept.',
+    // --- [Fase 51] akun Bapak/Ibu & Site Area ---
+    'Bapak/Ibu': 'Sir/Madam', 'Bapak/Ibu (Manajer / Atasan — lihat saja)': 'Sir/Madam (Manager / Supervisor — view only)',
+    'Bapak/Ibu: dapat melihat semua laporan, mencetak & mengirim WA; tidak dapat menginput atau mengubah data.': 'Sir/Madam: can view all reports, print & send WA; cannot enter or change data.',
+    'Akses: Bapak/Ibu (Lihat saja)': 'Access: Sir/Madam (View only)', 'Akses Lihat Saja': 'View-Only Access',
+    'Akun Bapak/Ibu khusus untuk melihat data. Input transaksi dilakukan oleh Fuelman / Admin site.': 'Sir/Madam accounts are for viewing data only. Transactions are entered by the site Fuelman / Admin.',
+    'SITE AREA': 'SITE AREA', 'Site Area': 'Site Area', 'Semua Site': 'All Sites', 'Ubah Site Area': 'Edit Site Area', 'Pilih minimal satu Site Area.': 'Choose at least one Site Area.',
+    'Keterangan lokasi kerja akun (tampil di Profil). Bisa lebih dari satu.': 'The account’s work location note (shown in Profile). You can choose more than one.',
+    'Site Area wajib dipilih.': 'Site Area is required.', 'Hanya Master Admin': 'Master Admin only',
     'awal hari': 'start of day', 'akhir hari': 'end of day', 'Penerimaan Supplier': 'Supplier Received', 'Pemakaian (L)': 'Usage (L)', 'Rata-rata harian': 'Daily average',
     'Kiriman supplier': 'Supplier deliveries', 'Rata-rata': 'Average', 'Daftar Master Unit Site': 'Site Master Unit List', 'Support mekanik': 'Mechanic support', 'Per hari': 'Per day', 'Per tanggal': 'Per date', 'titik = kiriman supplier': 'dot = supplier delivery', 'Seluruh unit dengan data pengisian & meter valid': 'All units with valid refuelling & meter data'
   });
@@ -11416,6 +11550,7 @@
   pola(/^Lihat Semua \(([\d.,]+)\)$/, 'View All ($1)'); pola(/^Tampilkan Unit \(([\d.,]+)\)$/, 'Show Units ($1)');
   pola(/^Dev (.+)$/, 'Dev $1');
   pola(/^(.+) \(tersimpan\)$/, function (m, a) { return T(a) + ' (cached)'; }); pola(/^(.+) \(Aplikasi\)$/, '$1 (App)'); pola(/^Masuk (\d[^·]*)$/, 'Signed in $1');
+  pola(/^Site Area user \x27(.+)\x27 berhasil diperbarui\.$/, "User '$1' Site Area updated.");
   pola(/^Berakhir (\d.+)$/, 'Ends $1'); pola(/^aktif (\d+) mnt lalu$/, 'active $1 min ago'); pola(/^aktif (\d+) jam lalu$/, 'active $1 hr ago'); pola(/^Terakhir aktif (.+)$/, function (m, a) { return 'Last active ' + T(a); });
   pola(/^(Masuk|Keluar) hari ini: (.+) · (stok awal \+ masuk|total keluar) (.+)$/, function (m, a, b, c, d) {
     return (a === 'Masuk' ? 'In' : 'Out') + ' today: ' + b + ' · ' + (c === 'total keluar' ? 'total out' : 'opening stock + in') + ' ' + d; });
@@ -12054,6 +12189,7 @@
        FITUR SCAN-TO-FILL ENGINE
        ------------------------------------------------------------------------- */
     function openModalScanToFill() {
+        if (typeof isViewer === 'function' && isViewer()) { if (typeof showAlertModal === 'function') showAlertModal(VIEWER_PESAN, 'Akses Lihat Saja', 'lock'); return; } // [Fase 51]
         const activeSession = JSON.parse(localStorage.getItem('darkpan_user_session') || '{}');
         if (!activeSession || !activeSession.username) {
             showAlertModal("Fitur Scan to Fill hanya dapat diakses oleh Sub Admin / Master Admin. Silakan Login terlebih dahulu.", "Akses Terbatas", "lock");
@@ -12623,6 +12759,15 @@ function fmtAngka(n, dg) {
   dg = dg || 0;
   return v.toLocaleString('id-ID', { minimumFractionDigits: dg, maximumFractionDigits: dg });
 }
+// [Fase 51] Peran akun: ADMIN_MASTER | SUB_ADMIN | VIEWER (akun "Bapak/Ibu" — manajer/atasan, lihat saja)
+function peranSesi() { try { return (JSON.parse(localStorage.getItem('darkpan_user_session') || '{}').role) || ''; } catch (e) { return ''; } }
+function isViewer() { return peranSesi() === 'VIEWER'; }
+function labelPeran(role, panjang) {
+  if (role === 'ADMIN_MASTER' || role === 'Master Admin') return panjang ? 'Master Admin Site' : 'Master Admin';
+  if (role === 'VIEWER') return 'Bapak/Ibu';
+  return panjang ? 'Sub Admin Site BBM' : 'Sub Admin';
+}
+const VIEWER_PESAN = 'Akun Bapak/Ibu khusus untuk melihat data. Input transaksi dilakukan oleh Fuelman / Admin site.';
 // [Fase 49] Teks angka dari server versi lama / cache offline → gaya seragam (koma, L, L/HM, kali, hari, "–")
 function teksSeragam(v) {
   const s = String(v === undefined || v === null ? '' : v).trim();
@@ -12929,6 +13074,7 @@ function loadMasterLokasiDinamis() {
       google.script.run
           .withSuccessHandler(function(lokasiArray) {
               if (!lokasiArray || !lokasiArray.length) return;
+              window.DAFTAR_LOKASI_AKTIF = lokasiArray.slice(); // [Fase 51] pemilih Site Area akun
               
               const dropdowns = [
                   { id: 'selectLokasiPit', defaultOpt: '<option value="Semua Lokasi">Semua Lokasi</option>' },
@@ -14809,6 +14955,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
         function syncGuestPermissions() {
             const isGuest = isUserGuest();
+            // [Fase 51] akun Bapak/Ibu (VIEWER): tombol Scan to Fill disembunyikan (server juga menolak)
+            document.body.classList.toggle('peran-viewer', !isGuest && typeof isViewer === 'function' && isViewer());
 
             const btnToggleFilter = document.querySelector("button[onclick='toggleFilterPanel()']");
             if (btnToggleFilter) {
@@ -14948,7 +15096,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             if (mode === 'ADMIN' || activeSession.username) {
                 const displayName = activeSession.fullName || activeSession.username || 'Admin';
-                const displayRole = (activeSession.role === 'ADMIN_MASTER' || activeSession.role === 'Master Admin') ? 'Master Admin Site' : 'Sub Admin Site BBM';
+                const displayRole = labelPeran(activeSession.role, true); // [Fase 51] + Bapak/Ibu
                 const avatar = resolveAvatarUrl(activeSession);
 
                 if (sidebarName) sidebarName.innerText = displayName;
@@ -15052,7 +15200,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <span class="presence-avatar${u.role === 'ADMIN_MASTER' ? ' is-master' : ''}">${escapeHtml(presenceInitials(u.fullName || u.username))}<span class="presence-online-dot"></span></span>
                         <span class="presence-id">
                             <span class="presence-name">${escapeHtml(u.fullName || u.username)}${u.isSelf ? ' <span class="presence-self">Anda</span>' : ''}</span>
-                            <span class="presence-meta">${u.role === 'ADMIN_MASTER' ? 'Master Admin' : 'Sub Admin'} · ${escapeHtml(presenceAgo(u.lastSeen))}</span>
+                            <span class="presence-meta">${escapeHtml(labelPeran(u.role))} · ${escapeHtml(presenceAgo(u.lastSeen))}</span>
                         </span>
                     </li>`).join('') : '<li class="presence-empty">Belum ada admin lain yang online.</li>';
             }
