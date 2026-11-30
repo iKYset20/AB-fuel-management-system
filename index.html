@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <!-- [Fase 8] Versi GitHub Pages: adaptor google.script.run → API Apps Script /exec -->
     <script>window.AB_FUEL_API_URL = "https://script.google.com/macros/s/AKfycby8CA01xy7WNR1mBk8DDeHZVkokSHg0293wS74LH_5ZUG9panRtLetD4vbjUQkBdSl2/exec";</script>
-    <script src="./gas-adapter.js?v=9d4c4d5a7f"></script>
-    <script src="./pages-offline-ui.js?v=9d4c4d5a7f" defer></script>
-    <script src="./pages-install.js?v=9d4c4d5a7f" defer></script>
+    <script src="./gas-adapter.js?v=4da95314b4"></script>
+    <script src="./pages-offline-ui.js?v=4da95314b4" defer></script>
+    <script src="./pages-install.js?v=4da95314b4" defer></script>
     <title>AB - Fuel Management System</title>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 
@@ -3849,7 +3849,7 @@
             .profil-main-row > .profil-col > .profil-card:last-child > .profil-note:last-child { margin-top: auto !important; padding-top: 10px; }
         }
     }
-    /* ============ [Fase 51] Akun Bapak/Ibu (VIEWER) & Site Area per akun ============ */
+    /* ============ [Fase 51] Akun Viewer (VIEWER) & Site Area per akun ============ */
     body.peran-viewer .sidebar-scan-btn,
     body.peran-viewer .mobile-bottom-nav .scan-center { display: none !important; }
     .role-badge--viewer { background: var(--tone-blue-bg) !important; color: var(--tone-blue) !important; }
@@ -7457,9 +7457,9 @@
       } else if (isSubAdmin) {
         roleNotice.className = "badge role-notice role-notice--sub";
         roleNotice.innerText = "Akses: Sub Admin (Read-Only)";
-      } else if (activeSession.role === 'VIEWER') { // [Fase 51] akun Bapak/Ibu
+      } else if (activeSession.role === 'VIEWER') { // [Fase 51] akun Viewer
         roleNotice.className = "badge role-notice role-notice--sub";
-        roleNotice.innerText = "Akses: Bapak/Ibu (Lihat saja)";
+        roleNotice.innerText = "Akses: Viewer (Lihat saja)";
       } else {
         roleNotice.className = "badge role-notice role-notice--guest";
         roleNotice.innerText = "Akses: Mode Tamu (Terkunci)";
@@ -9670,9 +9670,9 @@
                 <select id="addRole" class="form-select form-pill">
                     <option value="SUB_ADMIN" selected>Sub Admin (Fuelman Site)</option>
                     <option value="ADMIN_MASTER">Master Admin</option>
-                    <option value="VIEWER">Bapak/Ibu (Manajer / Atasan — lihat saja)</option>
+                    <option value="VIEWER">Viewer (Manajer / Atasan — lihat saja)</option>
                 </select>
-                <span class="field-hint">Bapak/Ibu: dapat melihat semua laporan, mencetak &amp; mengirim WA; tidak dapat menginput atau mengubah data.</span>
+                <span class="field-hint" id="addRoleHint">Dapat menginput transaksi lewat Scan to Fill dan melihat semua laporan; Database Master hanya dilihat.</span>
             </div>
             <div class="mb-1">
                 <label class="field-label">SITE AREA</label>
@@ -9839,7 +9839,7 @@
             if (userContainer) userContainer.classList.remove('d-none');
 
             document.getElementById('profilDisplayName').innerText = activeSession.fullName || activeSession.nama || activeSession.username;
-            document.getElementById('profilRoleBadge').innerText = labelPeran(activeSession.role); // [Fase 51] + Bapak/Ibu
+            document.getElementById('profilRoleBadge').innerText = labelPeran(activeSession.role); // [Fase 51] + Viewer
             const siteEl = document.getElementById('profilUserSite');
             if (siteEl) siteEl.innerText = 'Site Area: ' + (activeSession.siteArea || SITE_AREA_BAWAAN);
             
@@ -10415,6 +10415,9 @@
     function openTambahUserModal() {
         document.getElementById('formTambahUser').reset();
         renderSitePicker('addSiteArea', 'Semua Site'); // [Fase 51]
+        setRoleHint(); // [Fase 51b] keterangan ikut peran
+        const roleSel = document.getElementById('addRole');
+        if (roleSel && !roleSel._hintOn) { roleSel.addEventListener('change', setRoleHint); roleSel._hintOn = true; }
         const modalEl = document.getElementById('modalTambahUser');
         let bsModal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
         bsModal.show();
@@ -10427,8 +10430,20 @@
     function daftarLokasiSite() {
         let l = Array.isArray(window.DAFTAR_LOKASI_AKTIF) ? window.DAFTAR_LOKASI_AKTIF.slice() : [];
         if (!l.length) { const sel = document.getElementById('selectLokasiPit'); if (sel) l = [...sel.options].map(o => o.value).filter(v => v && v !== 'Semua Lokasi'); }
-        return l;
+        return l.filter(x => SITE_DISEMBUNYIKAN.indexOf(String(x).trim().toLowerCase()) === -1);
     }
+    // [Fase 51b] keterangan hak akses mengikuti peran yang dipilih di form Tambah User
+    const ROLE_HINT = {
+        SUB_ADMIN: 'Dapat menginput transaksi lewat Scan to Fill dan melihat semua laporan; Database Master hanya dilihat.',
+        ADMIN_MASTER: 'Akses penuh: semua data, Master Data, dan kelola user.',
+        VIEWER: 'Dapat melihat semua laporan, mencetak & mengirim WA; tidak dapat menginput atau mengubah data.'
+    };
+    function setRoleHint() {
+        const sel = document.getElementById('addRole'), el = document.getElementById('addRoleHint');
+        if (sel && el) el.textContent = ROLE_HINT[sel.value] || '';
+    }
+    // [Fase 51b] lokasi khusus kedatangan supplier (bukan lokasi kerja akun) → tidak ditawarkan sebagai Site Area
+    const SITE_DISEMBUNYIKAN = ['tangki utama'];
     function gabungSite(arr) { return arr.length <= 1 ? (arr[0] || '') : arr.slice(0, -1).join(', ') + ' & ' + arr[arr.length - 1]; }
     function pecahSite(v) { return String(v || '').replace(/^Pit\s+/i, '').split(/\s*(?:,|&)\s*/).map(x => x.trim()).filter(Boolean); }
     function renderSitePicker(elId, nilai) {
@@ -10646,7 +10661,7 @@
         tbody.innerHTML = rows.map(function(u) {
             const isMaster = (u.role === 'ADMIN_MASTER' || u.role === 'Master Admin');
             const badgeRole = isMaster ? '<span class="badge role-badge">Master Admin</span>'
-                : (u.role === 'VIEWER' ? '<span class="badge role-badge role-badge--viewer">Bapak/Ibu</span>' : '<span class="badge role-badge role-badge--sub">Sub Admin</span>');
+                : (u.role === 'VIEWER' ? '<span class="badge role-badge role-badge--viewer">Viewer</span>' : '<span class="badge role-badge role-badge--sub">Sub Admin</span>');
             const site = u.siteArea || SITE_AREA_BAWAAN;
             const tombolSite = `<button type="button" class="icon-action icon-action--sm" onclick="openSiteAreaModal(${jsArg(u.username)}, ${jsArg(site)})" title="Ubah Site Area" aria-label="Ubah Site Area"><i class="fa fa-pen"></i></button>`;
             let badgeStatus;
@@ -11515,11 +11530,13 @@
     'Standar Konsumsi Dealer Pabrikan': 'Manufacturer Dealer Consumption Standard', 'Jenis Unit': 'Unit Type', 'JENIS UNIT': 'UNIT TYPE', 'Simpan Lokasi': 'Save Location', 'Pakai lokasi saya': 'Use my location',
     'Daftar Lokasi Kerja Site': 'Site Work Location List', 'Klik peta untuk menentukan titik lokasi': 'Click the map to set the location point',
     ') ke kolom Latitude. Lokasi': ') into the Latitude field. Locations', 'tidak muncul di pilihan lokasi baru maupun di peta, tetapi riwayat transaksinya tetap tersimpan.': 'do not appear in new location choices or on the map, but their transaction history is kept.',
-    // --- [Fase 51] akun Bapak/Ibu & Site Area ---
-    'Bapak/Ibu': 'Sir/Madam', 'Bapak/Ibu (Manajer / Atasan — lihat saja)': 'Sir/Madam (Manager / Supervisor — view only)',
-    'Bapak/Ibu: dapat melihat semua laporan, mencetak & mengirim WA; tidak dapat menginput atau mengubah data.': 'Sir/Madam: can view all reports, print & send WA; cannot enter or change data.',
-    'Akses: Bapak/Ibu (Lihat saja)': 'Access: Sir/Madam (View only)', 'Akses Lihat Saja': 'View-Only Access',
-    'Akun Bapak/Ibu khusus untuk melihat data. Input transaksi dilakukan oleh Fuelman / Admin site.': 'Sir/Madam accounts are for viewing data only. Transactions are entered by the site Fuelman / Admin.',
+    // --- [Fase 51] akun Viewer & Site Area (sapaan Dashboard "Bapak/Ibu" → "Sir/Madam") ---
+    'Bapak/Ibu': 'Sir/Madam', 'Viewer': 'Viewer', 'Viewer (Manajer / Atasan — lihat saja)': 'Viewer (Manager / Supervisor — view only)',
+    'Dapat melihat semua laporan, mencetak & mengirim WA; tidak dapat menginput atau mengubah data.': 'Can view all reports, print & send WA; cannot enter or change data.',
+    'Dapat menginput transaksi lewat Scan to Fill dan melihat semua laporan; Database Master hanya dilihat.': 'Can enter transactions via Scan to Fill and view all reports; the Master Database is view only.',
+    'Akses penuh: semua data, Master Data, dan kelola user.': 'Full access: all data, Master Data and user management.',
+    'Akses: Viewer (Lihat saja)': 'Access: Viewer (View only)', 'Akses Lihat Saja': 'View-Only Access',
+    'Akun Viewer khusus untuk melihat data. Input transaksi dilakukan oleh Fuelman / Admin site.': 'Viewer accounts are for viewing data only. Transactions are entered by the site Fuelman / Admin.',
     'SITE AREA': 'SITE AREA', 'Site Area': 'Site Area', 'Semua Site': 'All Sites', 'Ubah Site Area': 'Edit Site Area', 'Pilih minimal satu Site Area.': 'Choose at least one Site Area.',
     'Keterangan lokasi kerja akun (tampil di Profil). Bisa lebih dari satu.': 'The account’s work location note (shown in Profile). You can choose more than one.',
     'Site Area wajib dipilih.': 'Site Area is required.', 'Hanya Master Admin': 'Master Admin only',
@@ -12759,15 +12776,15 @@ function fmtAngka(n, dg) {
   dg = dg || 0;
   return v.toLocaleString('id-ID', { minimumFractionDigits: dg, maximumFractionDigits: dg });
 }
-// [Fase 51] Peran akun: ADMIN_MASTER | SUB_ADMIN | VIEWER (akun "Bapak/Ibu" — manajer/atasan, lihat saja)
+// [Fase 51] Peran akun: ADMIN_MASTER | SUB_ADMIN | VIEWER (manajer/atasan, lihat saja; disapa "Bapak/Ibu" di Dashboard)
 function peranSesi() { try { return (JSON.parse(localStorage.getItem('darkpan_user_session') || '{}').role) || ''; } catch (e) { return ''; } }
 function isViewer() { return peranSesi() === 'VIEWER'; }
 function labelPeran(role, panjang) {
   if (role === 'ADMIN_MASTER' || role === 'Master Admin') return panjang ? 'Master Admin Site' : 'Master Admin';
-  if (role === 'VIEWER') return 'Bapak/Ibu';
+  if (role === 'VIEWER') return 'Viewer';
   return panjang ? 'Sub Admin Site BBM' : 'Sub Admin';
 }
-const VIEWER_PESAN = 'Akun Bapak/Ibu khusus untuk melihat data. Input transaksi dilakukan oleh Fuelman / Admin site.';
+const VIEWER_PESAN = 'Akun Viewer khusus untuk melihat data. Input transaksi dilakukan oleh Fuelman / Admin site.';
 // [Fase 49] Teks angka dari server versi lama / cache offline → gaya seragam (koma, L, L/HM, kali, hari, "–")
 function teksSeragam(v) {
   const s = String(v === undefined || v === null ? '' : v).trim();
@@ -14465,6 +14482,7 @@ function updateDashboardGreeting() {
   try {
     const s = JSON.parse(localStorage.getItem('darkpan_user_session') || '{}');
     if (s && (s.fullName || s.username)) name = s.fullName || s.username;
+    if (s && s.username && s.role === 'VIEWER') name = 'Bapak/Ibu'; // [Fase 51b] sapaan hormat untuk manajer/atasan
   } catch (e) { /* sesi tidak valid -> Guest */ }
 
   const hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -14955,7 +14973,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         function syncGuestPermissions() {
             const isGuest = isUserGuest();
-            // [Fase 51] akun Bapak/Ibu (VIEWER): tombol Scan to Fill disembunyikan (server juga menolak)
+            // [Fase 51] akun Viewer (VIEWER): tombol Scan to Fill disembunyikan (server juga menolak)
             document.body.classList.toggle('peran-viewer', !isGuest && typeof isViewer === 'function' && isViewer());
 
             const btnToggleFilter = document.querySelector("button[onclick='toggleFilterPanel()']");
@@ -15096,7 +15114,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             if (mode === 'ADMIN' || activeSession.username) {
                 const displayName = activeSession.fullName || activeSession.username || 'Admin';
-                const displayRole = labelPeran(activeSession.role, true); // [Fase 51] + Bapak/Ibu
+                const displayRole = labelPeran(activeSession.role, true); // [Fase 51] + Viewer
                 const avatar = resolveAvatarUrl(activeSession);
 
                 if (sidebarName) sidebarName.innerText = displayName;
