@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <!-- [Fase 8] Versi GitHub Pages: adaptor google.script.run → API Apps Script /exec -->
     <script>window.AB_FUEL_API_URL = "https://script.google.com/macros/s/AKfycby8CA01xy7WNR1mBk8DDeHZVkokSHg0293wS74LH_5ZUG9panRtLetD4vbjUQkBdSl2/exec";</script>
-    <script src="./gas-adapter.js?v=3573d4d02b"></script>
-    <script src="./pages-offline-ui.js?v=3573d4d02b" defer></script>
-    <script src="./pages-install.js?v=3573d4d02b" defer></script>
+    <script src="./gas-adapter.js?v=c159ee0caf"></script>
+    <script src="./pages-offline-ui.js?v=c159ee0caf" defer></script>
+    <script src="./pages-install.js?v=c159ee0caf" defer></script>
     <title>AB - Fuel Management System</title>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 
@@ -4193,7 +4193,7 @@
                 <div class="dash-card-head">
                     <div>
                         <h6 class="dash-card-title">Tren Konsumsi BBM Site</h6>
-                        <span class="dash-card-sub">Liter per periode filter · area hijau = total site, garis = tiap kelompok unit</span>
+                        <span class="dash-card-sub">Pemakaian solar (liter) selama periode terpilih. Area hijau menunjukkan seluruh site, garis berwarna menunjukkan tiap kelompok unit.</span>
                         <!-- [Fase 54 G1] periode & lokasi grafik (bisa berbeda dari periode KPI) -->
                         <span class="audit-period trend-period" id="trendPeriodText" title="Periode & lokasi grafik tren"><i class="fa fa-calendar-alt me-1" aria-hidden="true"></i>–</span>
                     </div>
@@ -11249,6 +11249,8 @@
     'Langsung · tiap 30 detik': 'Live · every 30 seconds', 'Memuat waktu WITA...': 'Loading WITA time...', 'ADA ANOMALI': 'ANOMALY DETECTED', 'SISTEM NORMAL': 'SYSTEM NORMAL',
     'Diperbarui:': 'Updated:', 'Tren Konsumsi BBM Site': 'Site Fuel Consumption Trend',
     'Liter per periode filter · area hijau = total site, garis = tiap kelompok unit': 'Litres per filter period · green area = site total, lines = each unit group',
+    'Pemakaian solar (liter) selama periode terpilih. Area hijau menunjukkan seluruh site, garis berwarna menunjukkan tiap kelompok unit.': 'Fuel usage (litres) over the selected period. The green area shows the whole site; coloured lines show each unit group.',
+    'hari ini masih berjalan': 'today is still in progress', 'minggu ini masih berjalan': 'this week is still in progress', 'bulan ini masih berjalan': 'this month is still in progress', 'tahun ini masih berjalan': 'this year is still in progress',
     'Pilih seri grafik': 'Choose chart series', 'Total Site': 'Site Total', 'Alat Berat': 'Heavy Equipment', 'Dump Truck': 'Dump Truck', 'Dumptruck': 'Dump Truck',
     'LV / Support': 'LV / Support', 'LV/Support': 'LV/Support', 'Total periode': 'Period total', 'Rata-rata / hari': 'Average / day',
     'Rata-rata / minggu': 'Average / week', 'Rata-rata / bulan': 'Average / month', 'Rata-rata / tahun': 'Average / year', 'Rata-rata / titik': 'Average / point',
@@ -14174,7 +14176,7 @@ const v7TrendStatsPlugin = {
     };
     const txt = (id, s) => { const el = document.getElementById(id); if (el && el.textContent !== s) el.textContent = s; };
     txt('trendStatSeries', (ds && ds.label) || 'Total Site');
-    if (!pts.length) return;
+    if (!pts.length) { chart.$abRata = null; return; }
     const berjalan = pts.length > 1 && pts[pts.length - 1].i === raw.length - 1 && trendPeriodeBerjalan();
     const selesai = berjalan ? pts.slice(0, -1) : pts;
     const jumlah = (arr) => arr.reduce((s, p) => s + p.v, 0);
@@ -14182,6 +14184,8 @@ const v7TrendStatsPlugin = {
     const peak = pilih(pts, true), low = pilih(selesai, false);
     set('trendStatTotal', jumlah(pts));
     set('trendStatAvg', jumlah(selesai) / selesai.length);
+    // [Fase 55 T1] garis rata-rata putus-putus (seri & aturan yang sama dengan angka Rata-rata)
+    chart.$abRata = selesai.length >= 2 ? { v: jumlah(selesai) / selesai.length, warna: (ds && ds.borderColor) || '' } : null;
     set('trendStatPeak', peak.v);
     set('trendStatLow', low.v);
     // [Fase 21] kapan puncak/terendah terjadi + satuan rata-rata mengikuti granularitas filter
@@ -14193,8 +14197,53 @@ const v7TrendStatsPlugin = {
     txt('trendStatAvgLabel', 'Rata-rata / ' + g);
     const catatan = { hari: 'tanpa hari ini', minggu: 'tanpa minggu berjalan', bulan: 'tanpa bulan berjalan', tahun: 'tanpa tahun berjalan' };
     txt('trendStatAvgNote', berjalan ? (catatan[g] || '') : '');
+  },
+  // [Fase 55 T1] garis datar putus-putus di angka rata-rata + tulisan kecil "Rata-rata 2.060 L" di kanan atas garis
+  afterDatasetsDraw: function (chart) {
+    const r = chart.$abRata, y = chart.scales && chart.scales.y, area = chart.chartArea;
+    if (!r || !y || !area || !isFinite(r.v)) return;
+    const py = Math.round(y.getPixelForValue(r.v)) + 0.5;
+    if (py < area.top || py > area.bottom) return;
+    const t = getThemeTokens();
+    const tr = (s) => (window.I18N && typeof I18N.tr === 'function') ? I18N.tr(s) : s;
+    const teks = tr('Rata-rata') + ' ' + tr(Math.round(r.v).toLocaleString('id-ID') + ' L');
+    const c = chart.ctx;
+    c.save();
+    c.beginPath();
+    c.setLineDash([6, 5]);
+    c.lineWidth = 1.2;
+    c.strokeStyle = t.textMuted;
+    c.globalAlpha = 0.85;
+    c.moveTo(area.left, py); c.lineTo(area.right, py);
+    c.stroke();
+    c.setLineDash([]);
+    c.globalAlpha = 1;
+    c.font = "700 10.5px 'Plus Jakarta Sans', sans-serif";
+    const w = c.measureText(teks).width, padX = 7, h = 18;
+    const x = area.right - w - padX * 2 - 4;
+    const atas = py - h - 4 >= area.top ? py - h - 4 : py + 4;
+    c.fillStyle = t.surfaceSolid;
+    c.globalAlpha = 0.92;
+    c.beginPath();
+    if (c.roundRect) c.roundRect(x, atas, w + padX * 2, h, 9); else c.rect(x, atas, w + padX * 2, h);
+    c.fill();
+    c.globalAlpha = 1;
+    c.fillStyle = t.textSecondary;
+    c.textBaseline = 'middle';
+    c.fillText(teks, x + padX, atas + h / 2 + 0.5);
+    c.restore();
   }
 };
+
+// [Fase 55 T2] ruas terakhir (kemarin → hari ini) putus-putus bila periode masih berjalan
+function v7TrendSegmenBerjalan(dashAsli) {
+  return {
+    borderDash: (c) => {
+      const n = (trendChart && trendChart.data && trendChart.data.labels) ? trendChart.data.labels.length : 0;
+      return (n > 1 && c.p1DataIndex === n - 1 && trendPeriodeBerjalan()) ? [5, 5] : (dashAsli || undefined);
+    }
+  };
+}
 
 // Toggle seri grafik tren (video: "Revenue / Orders"). 'all' = tampilkan semua seri.
 function v7FocusTrendSeries(index, btn) {
@@ -14223,6 +14272,7 @@ function applyV7ChartTheme() {
     if (ds[1]) Object.assign(ds[1], garis(t.toneAmber));
     if (ds[3]) Object.assign(ds[3], garis(t.toneRose));
     if (ds[2]) Object.assign(ds[2], v7LineDataset(t, t.toneGreen, { fill: true, alpha: 0.42, width: 2.5 }), { order: 1 });
+    ds.forEach((d) => { d.segment = v7TrendSegmenBerjalan(); }); // [Fase 55 T2]
     ds.forEach((d, i) => { d.hidden = hidden[i]; });
     const opt = v7CartesianOptions(t);
     opt.plugins.legend = { display: false };
@@ -14238,6 +14288,16 @@ function applyV7ChartTheme() {
         if (total > 0) porsi = ` (${Math.round(v / total * 100)}%)`;
       }
       return ` ${nama}: ${v.toLocaleString('id-ID')} L${porsi}`;
+    };
+    // [Fase 55 T2] titik terakhir saat periode masih berjalan → keterangan di bawah tooltip
+    opt.plugins.tooltip.callbacks.footer = function (items) {
+      const it = items && items[0];
+      const n = (trendChart.data.labels || []).length;
+      if (!it || n < 2 || it.dataIndex !== n - 1 || !trendPeriodeBerjalan()) return '';
+      const per = { daily: 'hari', weekly: 'minggu', monthly: 'bulan', yearly: 'tahun' };
+      const g = per[String(typeof CURRENT_GRANULARITY !== 'undefined' ? CURRENT_GRANULARITY : 'daily').toLowerCase()] || 'hari';
+      const s = g + ' ini masih berjalan';
+      return (window.I18N && typeof I18N.tr === 'function') ? I18N.tr(s) : s;
     };
     trendChart.options = opt;
     trendChart.update('none');
