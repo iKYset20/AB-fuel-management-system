@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <!-- [Fase 8] Versi GitHub Pages: adaptor google.script.run → API Apps Script /exec -->
     <script>window.AB_FUEL_API_URL = "https://script.google.com/macros/s/AKfycby8CA01xy7WNR1mBk8DDeHZVkokSHg0293wS74LH_5ZUG9panRtLetD4vbjUQkBdSl2/exec";</script>
-    <script src="./gas-adapter.js?v=c159ee0caf"></script>
-    <script src="./pages-offline-ui.js?v=c159ee0caf" defer></script>
-    <script src="./pages-install.js?v=c159ee0caf" defer></script>
+    <script src="./gas-adapter.js?v=bb833ab57d"></script>
+    <script src="./pages-offline-ui.js?v=bb833ab57d" defer></script>
+    <script src="./pages-install.js?v=bb833ab57d" defer></script>
     <title>AB - Fuel Management System</title>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 
@@ -3875,6 +3875,11 @@
     /* ===== [Fase 54] Kartu Tren Konsumsi: label periode grafik (G1) + catatan mini-stat (G2/G3) ===== */
     .trend-period { display: flex; width: max-content; max-width: 100%; margin-top: 6px; }
     #trendStatAvgNote:empty { display: none; }
+    /* [Fase 56 T4] tombol ke Laporan dari titik grafik tren */
+    .trend-drill { position: absolute; z-index: 4; }
+    .trend-drill-btn { background: var(--brand-primary); color: var(--on-brand-primary); border: 0; border-radius: var(--radius-pill);
+        padding: 6px 14px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); }
+    .trend-drill-btn:hover, .trend-drill-btn:focus-visible { background: var(--brand-primary); color: var(--on-brand-primary); filter: brightness(1.06); }
 </style>
 
 
@@ -4210,6 +4215,8 @@
                 </div>
                 <div class="chart-box chart-box-lg">
                     <canvas id="trendChartCanvas"></canvas>
+                    <!-- [Fase 56 T4] titik grafik diketuk → tombol ke Laporan tanggal/periode itu (bukaLaporanDariTren) -->
+                    <div class="trend-drill d-none" id="trendDrill"><button type="button" class="btn trend-drill-btn" id="btnTrendDrill" onclick="bukaLaporanDariTren()"><i class="fa fa-file-alt me-1" aria-hidden="true"></i><span id="trendDrillText">Buka Laporan Harian</span><i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></button></div>
                 </div>
                 <!-- Mini-stat dihitung dari seri "Konsumsi BBM Site" (v7UpdateTrendMiniStats) -->
                 <div class="chart-mini-stats">
@@ -11255,7 +11262,8 @@
     'LV / Support': 'LV / Support', 'LV/Support': 'LV/Support', 'Total periode': 'Period total', 'Rata-rata / hari': 'Average / day',
     'Rata-rata / minggu': 'Average / week', 'Rata-rata / bulan': 'Average / month', 'Rata-rata / tahun': 'Average / year', 'Rata-rata / titik': 'Average / point',
     'tanpa hari ini': 'excl. today', 'tanpa minggu berjalan': 'excl. current week', 'tanpa bulan berjalan': 'excl. current month', 'tanpa tahun berjalan': 'excl. current year',
-    'Periode & lokasi grafik tren': 'Trend chart period & location', 'Puncak': 'Peak', 'Terendah': 'Lowest',
+    'Periode & lokasi grafik tren': 'Trend chart period & location',
+    'Solar masuk': 'Fuel received', 'Buka Laporan Harian': 'Open Daily Report', 'Buka Laporan Mingguan': 'Open Weekly Report', 'Buka Laporan Bulanan': 'Open Monthly Report', 'Puncak': 'Peak', 'Terendah': 'Lowest',
     'Daily': 'Daily', 'Weekly': 'Weekly', 'Monthly': 'Monthly', 'Yearly': 'Yearly', 'Storage Tank Utama': 'Main Storage Tank', 'Stok terhadap kapasitas 16.000 L': 'Stock vs 16,000 L capacity',
     'Min kritis': 'Critical min', 'Kapasitas max': 'Max capacity', 'Estimasi habis': 'Runs out in', 'Rata-rata pemakaian 7 hari:': '7-day average usage:',
     'AMAN': 'SAFE', 'SIAGA': 'ALERT', 'KRITIS': 'CRITICAL', 'PANTAU': 'MONITOR', 'Konsumsi Hari Ini': "Today's Consumption", 'Pengeluaran unit hari ini (WITA)': 'Unit fuel issued today (WITA)',
@@ -11568,6 +11576,7 @@
   pola(/^([\d.,]+)× kiriman( ·)?$/, '$1× deliveries$2'); pola(/^rata-rata (.+) L\/hari( ·)?$/, 'average $1 L/day$2');
   pola(/^akhir (\d{1,2} \S+ \d{4})$/, 'end $1'); pola(/^mis\. (.+)$/, function (m, a) { return 'e.g. ' + T(a); });
   pola(/^KARTU STOK BBM UNIT (.+)$/, 'UNIT FUEL STOCK CARD $1');
+  pola(/^Buka Laporan (Harian|Bulanan) (.+)$/, function (m, a, b) { return 'Open ' + (a === 'Harian' ? 'Daily' : 'Monthly') + ' Report ' + T(b); }); // [Fase 56 T4]
   pola(/^Contoh: (.+)$/, function (m, a) { return 'Example: ' + T(a); }); pola(/^tertinggi (.+)$/, 'highest $1'); pola(/^(.+) vs standar (.+)$/, '$1 vs standard $2');
   pola(/^berjalan, data s\/d (.+)$/, 'in progress, data to $1');
   pola(/^Menampilkan ([\d.,]+) transaksi$/, 'Showing $1 transactions');
@@ -13594,12 +13603,14 @@ function updateAuditPeriodLabel(data) {
 // [Fase 54 G1] "1 Nov – 5 Des · Semua Lokasi" — periode GRAFIK dari server (defaultTglAwal = tglAwalChartStr):
 // bawaan = tgl 1 bulan lalu bila hari ini < tgl 15, selain itu tgl 1 bulan ini; filter kustom = tanggal filter.
 let TREND_TGL_AKHIR = '';
+let TREND_TGL_AWAL = ''; // [Fase 56 T4] untuk menghitung tanggal tiap titik
 function updateTrendPeriodLabel(data) {
   const el = document.getElementById('trendPeriodText');
   const BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
   const parse = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
   const now = new Date();
   TREND_TGL_AKHIR = String((data && data.defaultTglAkhir) || '');
+  TREND_TGL_AWAL = String((data && data.defaultTglAwal) || '');
   if (!el) return;
   const akhir = parse(TREND_TGL_AKHIR) || now;
   let awal = parse(data && data.defaultTglAwal);
@@ -13857,6 +13868,7 @@ function updateCharts(labels, masukData, keluarData, alatBeratData, dumptruckDat
     ds[1].data = asli(alatBeratData);
     ds[2].data = asli(keluarData);
     if (ds[3]) ds[3].data = asli(lvSupportData);
+    trendDrillTutup(); // [Fase 56 T4]
     trendChart.update();
   }
   if (pieChart) {
@@ -14245,6 +14257,104 @@ function v7TrendSegmenBerjalan(dashAsli) {
   };
 }
 
+// [Fase 56 T3] Tanda kedatangan solar ke tangki utama (seluruh site; data = supplySiteData.masuk dari server):
+// bulatan kuning bergambar truk di dasar grafik + jumlah singkat di atas ("8 rb L") + garis tegak tipis.
+const v7TrendSupplierPlugin = {
+  id: 'v7TrendSupplier',
+  afterDatasetsDraw: function (chart) {
+    chart.$abSupplier = 0;
+    const m = supplySiteData && supplySiteData.masuk, n = (chart.data.labels || []).length;
+    const x = chart.scales && chart.scales.x, a = chart.chartArea;
+    if (!Array.isArray(m) || !n || m.length !== n || !x || !a) return;
+    const t = getThemeTokens(), c = chart.ctx;
+    const en = !!(window.I18N && typeof I18N.bahasa === 'function' && I18N.bahasa() === 'en');
+    const loc = en ? 'en-US' : 'id-ID';
+    const singkat = (v) => v >= 1000 ? (v / 1000).toLocaleString(loc, { maximumFractionDigits: 1 }) + (en ? 'k L' : ' rb L') : Math.round(v).toLocaleString(loc) + ' L';
+    let labelX = -1e9;
+    c.save();
+    m.forEach((v, i) => {
+      v = Number(v) || 0;
+      if (v <= 0) return;
+      const px = x.getPixelForValue(i);
+      if (px < a.left - 1 || px > a.right + 1) return;
+      chart.$abSupplier++;
+      c.strokeStyle = t.toneAmber; c.globalAlpha = 0.35; c.setLineDash([2, 3]); c.lineWidth = 1;
+      c.beginPath(); c.moveTo(px, a.top + 14); c.lineTo(px, a.bottom - 18); c.stroke();
+      c.setLineDash([]); c.globalAlpha = 1;
+      c.fillStyle = t.toneAmber;
+      c.beginPath(); c.arc(px, a.bottom - 9, 9, 0, Math.PI * 2); c.fill();
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = '11px sans-serif';
+      c.fillText('🚚', px, a.bottom - 8.5);
+      if (px - labelX >= 44) {
+        c.font = "700 9.5px 'Plus Jakarta Sans', sans-serif";
+        c.fillText(singkat(v), Math.max(a.left + 20, Math.min(a.right - 20, px)), a.top + 6);
+        labelX = px;
+      }
+    });
+    c.restore();
+  }
+};
+
+// [Fase 56 T4] Tanggal titik ke-i grafik tren → { mode H/W/M, iso, label } (Tahunan: tidak ada laporan)
+let TREND_DRILL = null;
+function trendTanggalTitik(i) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(TREND_TGL_AWAL || '');
+  if (!m || !trendChart) return null;
+  const g = String(typeof CURRENT_GRANULARITY !== 'undefined' ? CURRENT_GRANULARITY : 'daily').toLowerCase();
+  const pad = (n) => String(n).padStart(2, '0');
+  let d, mode;
+  if (g === 'daily') { d = new Date(+m[1], +m[2] - 1, +m[3] + i); mode = 'H'; }
+  else if (g === 'weekly') { d = new Date(+m[1], +m[2] - 1, +m[3] + 7 * i); mode = 'W'; }
+  else if (g === 'monthly') { d = new Date(+m[1], +m[2] - 1 + i, 1); mode = 'M'; }
+  else return null;
+  const iso = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  if (TREND_TGL_AKHIR && iso.slice(0, mode === 'M' ? 7 : 10) > TREND_TGL_AKHIR.slice(0, mode === 'M' ? 7 : 10)) return null;
+  return { mode: mode, iso: iso, label: String((trendChart.data.labels || [])[i] || '') };
+}
+
+function trendDrillTutup() {
+  TREND_DRILL = null;
+  const box = document.getElementById('trendDrill');
+  if (box) box.classList.add('d-none');
+}
+
+function trendDrillTampil(chart, i) {
+  const box = document.getElementById('trendDrill'), teks = document.getElementById('trendDrillText');
+  const info = trendTanggalTitik(i);
+  if (!box || !teks || !info || (typeof isUserGuest === 'function' && isUserGuest())) { trendDrillTutup(); return; }
+  TREND_DRILL = info;
+  const nama = { H: 'Harian', W: 'Mingguan', M: 'Bulanan' }[info.mode];
+  teks.textContent = 'Buka Laporan ' + nama + (info.mode === 'W' || !info.label ? '' : ' ' + info.label);
+  box.classList.remove('d-none');
+  const a = chart.chartArea, cv = chart.canvas, wadah = box.parentElement;
+  const px = cv.offsetLeft + chart.scales.x.getPixelForValue(i);
+  const w = box.offsetWidth, h = box.offsetHeight;
+  box.style.left = Math.max(4, Math.min(wadah.clientWidth - w - 4, px - w / 2)) + 'px';
+  box.style.top = Math.max(4, cv.offsetTop + a.bottom - h - 24) + 'px';
+}
+
+// Buka tab Laporan (Harian / Mingguan / Bulanan) pada tanggal titik yang diketuk; lokasi ikut filter Dashboard
+function bukaLaporanDariTren() {
+  const t = TREND_DRILL;
+  trendDrillTutup();
+  if (!t || typeof setLaporanMode !== 'function') return;
+  const lokasi = (document.getElementById('selectLokasiPit') || {}).value || 'Semua Lokasi';
+  const pilihLokasi = (id) => { const s = document.getElementById(id); if (s && [...s.options].some((o) => o.value === lokasi)) s.value = lokasi; };
+  setLaporanMode(t.mode, true);
+  if (t.mode === 'H') {
+    const inp = document.getElementById('filterTglLaporan');
+    if (inp) inp.value = t.iso;
+    pilihLokasi('filterLokasiLaporan');
+  } else {
+    const inp = document.getElementById('lpPeriodeInput');
+    if (inp) inp.value = t.mode === 'M' ? t.iso.slice(0, 7) : t.iso;
+    pilihLokasi('filterLokasiPeriode');
+  }
+  const nav = document.querySelector('.btn-sub-nav[onclick^="switchTab(\x27LAPORAN\x27"]');
+  switchTab('LAPORAN', nav);
+}
+
 // Toggle seri grafik tren (video: "Revenue / Orders"). 'all' = tampilkan semua seri.
 function v7FocusTrendSeries(index, btn) {
   if (btn && btn.parentElement) {
@@ -14252,6 +14362,7 @@ function v7FocusTrendSeries(index, btn) {
     btn.classList.add('active');
   }
   if (!trendChart) return;
+  trendDrillTutup(); // [Fase 56 T4]
   trendChart.data.datasets.forEach((d, i) => { d.hidden = (index !== 'all' && i !== index); });
   trendChart.update();
   v7StartReveal(trendChart, 800);
@@ -14298,6 +14409,23 @@ function applyV7ChartTheme() {
       const g = per[String(typeof CURRENT_GRANULARITY !== 'undefined' ? CURRENT_GRANULARITY : 'daily').toLowerCase()] || 'hari';
       const s = g + ' ini masih berjalan';
       return (window.I18N && typeof I18N.tr === 'function') ? I18N.tr(s) : s;
+    };
+    // [Fase 56 T3] hari ada solar masuk ke tangki utama → baris "🚚 Solar masuk: 8.000 L"
+    opt.plugins.tooltip.callbacks.afterFooter = function (items) {
+      const it = items && items[0], m = supplySiteData && supplySiteData.masuk;
+      const v = (it && Array.isArray(m)) ? (Number(m[it.dataIndex]) || 0) : 0;
+      if (v <= 0) return '';
+      const tr = (s) => (window.I18N && typeof I18N.tr === 'function') ? I18N.tr(s) : s;
+      return '🚚 ' + tr('Solar masuk') + ': ' + tr(Math.round(v).toLocaleString('id-ID') + ' L');
+    };
+    // [Fase 56 T4] ketuk/klik titik → tombol "Buka Laporan …" untuk tanggal itu
+    opt.onClick = function (evt, els, chart) {
+      const pts = chart.getElementsAtEventForMode(evt, 'index', { intersect: false }, false);
+      if (pts && pts.length) trendDrillTampil(chart, pts[0].index); else trendDrillTutup();
+    };
+    opt.onHover = function (evt, els, chart) {
+      const bisa = els && els.length && !(typeof isUserGuest === 'function' && isUserGuest()) && trendTanggalTitik(els[0].index);
+      chart.canvas.style.cursor = bisa ? 'pointer' : 'default';
     };
     trendChart.options = opt;
     trendChart.update('none');
@@ -14408,7 +14536,7 @@ function initCharts() {
           { label: 'LV/Support', data: restore(prev.trend, 3) } // [Fase 54 G4] nama sama dengan tombol
         ]
       },
-      plugins: [v7RevealPlugin, v7TrendStatsPlugin],
+      plugins: [v7RevealPlugin, v7TrendStatsPlugin, v7TrendSupplierPlugin],
       options: {}
     });
   }
