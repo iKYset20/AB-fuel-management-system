@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <!-- [Fase 8] Versi GitHub Pages: adaptor google.script.run → API Apps Script /exec -->
     <script>window.AB_FUEL_API_URL = "https://script.google.com/macros/s/AKfycby8CA01xy7WNR1mBk8DDeHZVkokSHg0293wS74LH_5ZUG9panRtLetD4vbjUQkBdSl2/exec";</script>
-    <script src="./gas-adapter.js?v=33ce118c3f"></script>
-    <script src="./pages-offline-ui.js?v=33ce118c3f" defer></script>
-    <script src="./pages-install.js?v=33ce118c3f" defer></script>
+    <script src="./gas-adapter.js?v=b54fe7f5f4"></script>
+    <script src="./pages-offline-ui.js?v=b54fe7f5f4" defer></script>
+    <script src="./pages-install.js?v=b54fe7f5f4" defer></script>
     <title>AB - Fuel Management System</title>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 
@@ -3882,6 +3882,27 @@
     .tren-batang .series-dot--dt { background: var(--gauge-arc); }
     .tren-batang .series-dot--lv { background: var(--tone-amber); }
     .tren-batang .series-dot--site { background: var(--text-secondary); }
+    /* [Fase 58] chip sapaan di Kelola User + contoh sapaan di modal */
+    .user-flag--sapaan { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border-subtle); background: var(--brand-soft);
+        color: var(--brand-text); cursor: pointer; font: inherit; font-size: 0.62rem; font-weight: 700; }
+    .user-flag--sapaan.is-kosong { background: transparent; color: var(--text-muted); border-style: dashed; }
+    .user-flag--sapaan:hover, .user-flag--sapaan:focus-visible { border-color: var(--brand-primary); }
+    .sapaan-contoh { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--bg-inset); }
+    .sapaan-contoh-teks { font-size: 0.95rem; font-weight: 800; color: var(--text-primary); }
+    /* [Fase 59] Kartu Tren di HP: M1 tombol kelompok bisa digeser (ujung dipudarkan) + Garis/Batang jadi ikon di pojok judul,
+       M6 grafik lebih tinggi. Kartu sempit = container dashchart < 560px */
+    #trendSeriesGroup.bisa-geser { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+    #trendSeriesGroup.bisa-geser.sudah-geser { -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 40px), transparent); }
+    #trendSeriesGroup.sudah-geser:not(.bisa-geser) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px); mask-image: linear-gradient(90deg, transparent, #000 32px); }
+    @container dashchart (max-width: 559.98px) {
+        .dash-chart-card .dash-card-head { position: relative; }
+        .dash-chart-card .dash-card-title { padding-right: 92px; min-height: 36px; }
+        .dash-chart-card #trendBentukGroup { position: absolute; top: -4px; right: 0; width: auto; }
+        .dash-chart-card #trendBentukGroup .bentuk-teks { display: none; }
+        .dash-chart-card #trendBentukGroup > .btn { padding: 5px 11px; }
+        .dash-chart-card #trendBentukGroup > .btn > i { margin-right: 0 !important; }
+        .dash-chart-card .chart-box-lg { height: 260px; }
+    }
     .trend-drill-btn { background: var(--brand-primary); color: var(--on-brand-primary); border: 0; border-radius: var(--radius-pill);
         padding: 6px 14px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); }
     .trend-drill-btn:hover, .trend-drill-btn:focus-visible { background: var(--brand-primary); color: var(--on-brand-primary); filter: brightness(1.06); }
@@ -4218,8 +4239,8 @@
                         </div>
                         <!-- [Fase 57 T5] bentuk grafik: Garis (bawaan) / Batang bertumpuk; pilihan diingat per perangkat -->
                         <div class="segmented-pill" role="group" id="trendBentukGroup" aria-label="Pilih bentuk grafik">
-                            <button type="button" class="btn active" data-bentuk="garis" aria-pressed="true" onclick="setTrendBentuk('garis')"><i class="fa fa-chart-area me-1" aria-hidden="true"></i>Garis</button>
-                            <button type="button" class="btn" data-bentuk="batang" aria-pressed="false" onclick="setTrendBentuk('batang')"><i class="fa fa-chart-bar me-1" aria-hidden="true"></i>Batang</button>
+                            <button type="button" class="btn active" data-bentuk="garis" aria-pressed="true" aria-label="Garis" title="Garis" onclick="setTrendBentuk('garis')"><i class="fa fa-chart-area me-1" aria-hidden="true"></i><span class="bentuk-teks">Garis</span></button>
+                            <button type="button" class="btn" data-bentuk="batang" aria-pressed="false" aria-label="Batang" title="Batang" onclick="setTrendBentuk('batang')"><i class="fa fa-chart-bar me-1" aria-hidden="true"></i><span class="bentuk-teks">Batang</span></button>
                         </div>
                     </div>
                 </div>
@@ -9697,6 +9718,16 @@
                 </select>
                 <span class="field-hint" id="addRoleHint">Dapat menginput transaksi lewat Scan to Fill dan melihat semua laporan; Database Master hanya dilihat.</span>
             </div>
+            <!-- [Fase 58] sapaan Dashboard (Bapak / Ibu / tanpa sapaan) -->
+            <div class="mb-3">
+                <label class="field-label" for="addSapaan">SAPAAN</label>
+                <select id="addSapaan" class="form-select form-pill">
+                    <option value="" selected>Tanpa sapaan</option>
+                    <option value="Bapak">Bapak</option>
+                    <option value="Ibu">Ibu</option>
+                </select>
+                <span class="field-hint">Dipakai untuk sapaan di Dashboard, mis. "Selamat Pagi, Bapak Eka".</span>
+            </div>
             <div class="mb-1">
                 <label class="field-label">SITE AREA</label>
                 <div class="site-pilih" id="addSiteArea" role="group" aria-label="Site Area"></div>
@@ -9708,6 +9739,31 @@
             <button type="submit" class="btn btn-sm btn-brand fw-bold px-3"><i class="fa fa-save me-1"></i>Buat User</button>
           </div>
       </form>
+    </div>
+  </div>
+</div>
+
+<!-- [Fase 58] MODAL UBAH SAPAAN (Master Admin) -->
+<div class="modal fade" id="modalSapaan" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content glass-modal">
+      <div class="modal-header py-2">
+        <h6 class="modal-title fw-bold"><i class="fa fa-user-tag me-2 text-brand"></i>Ubah Sapaan</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body py-3">
+        <div class="field-hint mb-2" id="sapaanUserText">-</div>
+        <div class="site-pilih" id="editSapaan" role="radiogroup" aria-label="Sapaan">
+          <label class="site-opt"><input type="radio" name="editSapaanPilih" value="Bapak"><span>Bapak</span></label>
+          <label class="site-opt"><input type="radio" name="editSapaanPilih" value="Ibu"><span>Ibu</span></label>
+          <label class="site-opt"><input type="radio" name="editSapaanPilih" value=""><span>Tanpa sapaan</span></label>
+        </div>
+        <div class="sapaan-contoh mt-3"><span class="field-label mb-0">Sapaan di Dashboard</span><span class="sapaan-contoh-teks" id="sapaanContoh">-</span></div>
+      </div>
+      <div class="modal-footer py-2 justify-content-between">
+        <button type="button" class="btn btn-sm btn-ghost px-3" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-sm btn-brand fw-bold px-3" id="btnSimpanSapaan" onclick="simpanSapaan()"><i class="fa fa-save me-1"></i>Simpan</button>
+      </div>
     </div>
   </div>
 </div>
@@ -10527,12 +10583,59 @@
             .setUserSiteArea(SITE_AREA_TARGET, site, getAuthToken());
     }
 
+    /* [Fase 58] SAPAAN per akun (Bapak / Ibu / tanpa sapaan) — diatur Master Admin dari tabel Kelola User */
+    let SAPAAN_TARGET = { username: '', nama: '' };
+    function contohSapaan() {
+        const on = document.querySelector('#editSapaan input:checked');
+        const el = document.getElementById('sapaanContoh');
+        if (!el) return;
+        const v = on ? on.value : '';
+        el.textContent = v ? (typeof sapaanDenganNama === 'function' ? sapaanDenganNama(v, SAPAAN_TARGET.nama) : v) : (SAPAAN_TARGET.nama || '-');
+    }
+    function openSapaanModal(username, nama, nilai) {
+        SAPAAN_TARGET = { username: username, nama: nama || username };
+        const info = document.getElementById('sapaanUserText');
+        if (info) info.textContent = (nama || username) + ' · @' + username;
+        document.querySelectorAll('#editSapaan input').forEach((c) => { c.checked = c.value === (nilai || ''); });
+        const box = document.getElementById('editSapaan');
+        if (box) box.onchange = contohSapaan;
+        contohSapaan();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('modalSapaan')).show();
+    }
+    function simpanSapaan() {
+        const on = document.querySelector('#editSapaan input:checked');
+        const sapaan = on ? on.value : '';
+        if (!(typeof google !== 'undefined' && google.script && google.script.run)) return;
+        const btn = document.getElementById('btnSimpanSapaan');
+        if (btn) btn.disabled = true;
+        google.script.run
+            .withSuccessHandler(function (res) {
+                if (btn) btn.disabled = false;
+                if (handleSessionExpired(res)) return;
+                showToast(res && res.message ? res.message : 'Gagal menyimpan.', res && res.success ? 'success' : 'error');
+                if (!(res && res.success)) return;
+                // akun sendiri → sapaan Dashboard langsung ikut berubah
+                try {
+                    const s = JSON.parse(localStorage.getItem('darkpan_user_session') || '{}');
+                    if (s.username && String(s.username).toLowerCase() === String(SAPAAN_TARGET.username).toLowerCase()) {
+                        s.sapaan = res.sapaan || ''; localStorage.setItem('darkpan_user_session', JSON.stringify(s));
+                        if (typeof updateDashboardGreeting === 'function') updateDashboardGreeting();
+                    }
+                } catch (e) {}
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('modalSapaan')).hide();
+                loadUserManagementTable();
+            })
+            .withFailureHandler(function () { if (btn) btn.disabled = false; showToast('Tidak dapat terhubung ke server.', 'error'); })
+            .setUserSapaan(SAPAAN_TARGET.username, sapaan, getAuthToken());
+    }
+
     function submitTambahUser() {
         const u = document.getElementById('addUsername').value.trim();
         const p = document.getElementById('addPassword').value.trim();
         const n = document.getElementById('addFullName').value.trim();
         const r = document.getElementById('addRole').value;
         const site = nilaiSitePicker('addSiteArea'); // [Fase 51]
+        const sapaan = (document.getElementById('addSapaan') || {}).value || ''; // [Fase 58]
         if (!site) { showToast("Pilih minimal satu Site Area.", "warning"); return; }
 
         if (!u || !p || !n) {
@@ -10552,7 +10655,7 @@
                         loadUserManagementTable();
                     }
                 })
-                .addNewUser(u, p, n, r, getAuthToken(), site);
+                .addNewUser(u, p, n, r, getAuthToken(), site, sapaan);
         } else {
             showToast("User baru berhasil ditambahkan!", "success");
             loadUserManagementTable();
@@ -10686,6 +10789,8 @@
             const badgeRole = isMaster ? '<span class="badge role-badge">Master Admin</span>'
                 : (u.role === 'VIEWER' ? '<span class="badge role-badge role-badge--viewer">Viewer</span>' : '<span class="badge role-badge role-badge--sub">Sub Admin</span>');
             const site = u.siteArea || SITE_AREA_BAWAAN;
+            // [Fase 58] chip sapaan (ketuk → ubah); kosong → "Atur sapaan"
+            const chipSapaan = `<button type="button" class="user-flag user-flag--sapaan${u.sapaan ? '' : ' is-kosong'}" onclick="openSapaanModal(${jsArg(u.username)}, ${jsArg(u.fullName || u.username)}, ${jsArg(u.sapaan || '')})" title="Ubah sapaan" aria-label="Ubah sapaan"><i class="fa fa-user-tag" aria-hidden="true"></i>${escapeHtml(u.sapaan || 'Atur sapaan')}</button>`;
             const tombolSite = `<button type="button" class="icon-action icon-action--sm" onclick="openSiteAreaModal(${jsArg(u.username)}, ${jsArg(site)})" title="Ubah Site Area" aria-label="Ubah Site Area"><i class="fa fa-pen"></i></button>`;
             let badgeStatus;
             if (u.status === 'ACTIVE') badgeStatus = '<span class="status-pill status-pill--ok"><span class="status-dot"></span>Aktif</span>';
@@ -10707,7 +10812,7 @@
                             <span class="user-avatar${isMaster ? ' user-avatar--master' : ''}" aria-hidden="true">${escapeHtml(userInitials(u.fullName || u.username))}</span>
                             <div class="min-w-0">
                                 <div class="user-name text-truncate">${escapeHtml(u.fullName || u.username)}${u.isSelf ? ' <span class="user-flag">Anda</span>' : ''}</div>
-                                <div class="user-handle text-truncate">@${escapeHtml(u.username)} ${flags}</div>
+                                <div class="user-handle text-truncate">@${escapeHtml(u.username)} ${chipSapaan}${flags}</div>
                                 <div class="user-last">Login terakhir: ${u.lastLoginAt ? escapeHtml(formatWaktuWita(u.lastLoginAt)) : 'belum pernah'}</div>
                                 <div class="user-site user-site--inline d-md-none"><i class="fa fa-map-marker-alt" aria-hidden="true"></i><span class="user-site-text">${escapeHtml(site)}</span>${tombolSite}</div>
                             </div>
@@ -11273,7 +11378,10 @@
     'Rata-rata / minggu': 'Average / week', 'Rata-rata / bulan': 'Average / month', 'Rata-rata / tahun': 'Average / year', 'Rata-rata / titik': 'Average / point',
     'tanpa hari ini': 'excl. today', 'tanpa minggu berjalan': 'excl. current week', 'tanpa bulan berjalan': 'excl. current month', 'tanpa tahun berjalan': 'excl. current year',
     'Periode & lokasi grafik tren': 'Trend chart period & location',
-    'Solar masuk': 'Fuel received', 'Garis': 'Line', 'Batang': 'Bar', 'Pilih bentuk grafik': 'Choose chart style',
+    'Solar masuk': 'Fuel received', 'Pemakaian solar (liter) seluruh site dan tiap kelompok unit.': 'Fuel usage (litres) for the whole site and each unit group.',
+    'SAPAAN': 'GREETING', 'Sapaan': 'Greeting', 'Tanpa sapaan': 'No title', 'Bapak': 'Mr.', 'Ibu': 'Ms.', 'Ubah Sapaan': 'Change Greeting', 'Ubah sapaan': 'Change greeting',
+    'Atur sapaan': 'Set greeting', 'Sapaan di Dashboard': 'Dashboard greeting', 'Sapaan tidak dikenal.': 'Unknown greeting.',
+    'Dipakai untuk sapaan di Dashboard, mis. "Selamat Pagi, Bapak Eka".': 'Used for the Dashboard greeting, e.g. "Good Morning, Mr. Eka".', 'Garis': 'Line', 'Batang': 'Bar', 'Pilih bentuk grafik': 'Choose chart style',
     'Pemakaian solar (liter) selama periode terpilih. Batang menunjukkan porsi tiap kelompok unit, garis menunjukkan seluruh site.': 'Fuel usage (litres) over the selected period. Bars show each unit group\'s share; the line shows the whole site.', 'Buka Laporan Harian': 'Open Daily Report', 'Buka Laporan Mingguan': 'Open Weekly Report', 'Buka Laporan Bulanan': 'Open Monthly Report', 'Puncak': 'Peak', 'Terendah': 'Lowest',
     'Daily': 'Daily', 'Weekly': 'Weekly', 'Monthly': 'Monthly', 'Yearly': 'Yearly', 'Storage Tank Utama': 'Main Storage Tank', 'Stok terhadap kapasitas 16.000 L': 'Stock vs 16,000 L capacity',
     'Min kritis': 'Critical min', 'Kapasitas max': 'Max capacity', 'Estimasi habis': 'Runs out in', 'Rata-rata pemakaian 7 hari:': '7-day average usage:',
@@ -11588,6 +11696,8 @@
   pola(/^akhir (\d{1,2} \S+ \d{4})$/, 'end $1'); pola(/^mis\. (.+)$/, function (m, a) { return 'e.g. ' + T(a); });
   pola(/^KARTU STOK BBM UNIT (.+)$/, 'UNIT FUEL STOCK CARD $1');
   pola(/^Buka Laporan (Harian|Bulanan) (.+)$/, function (m, a, b) { return 'Open ' + (a === 'Harian' ? 'Daily' : 'Monthly') + ' Report ' + T(b); }); // [Fase 56 T4]
+  pola(/^Bapak ([A-Za-z.\x27-]+)$/, 'Mr. $1'); pola(/^Ibu ([A-Za-z.\x27-]+)$/, 'Ms. $1'); // [Fase 58] sapaan Dashboard
+  pola(/^Sapaan user (.+) berhasil diperbarui\.$/, 'Greeting for user $1 updated.');
   pola(/^Contoh: (.+)$/, function (m, a) { return 'Example: ' + T(a); }); pola(/^tertinggi (.+)$/, 'highest $1'); pola(/^(.+) vs standar (.+)$/, '$1 vs standard $2');
   pola(/^berjalan, data s\/d (.+)$/, 'in progress, data to $1');
   pola(/^Menampilkan ([\d.,]+) transaksi$/, 'Showing $1 transactions');
@@ -14244,9 +14354,11 @@ const v7TrendStatsPlugin = {
     c.stroke();
     c.setLineDash([]);
     c.globalAlpha = 1;
-    c.font = "700 10.5px 'Plus Jakarta Sans', sans-serif";
-    const w = c.measureText(teks).width, padX = 7, h = 18;
-    const x = area.right - w - padX * 2 - 4;
+    // [Fase 59 M4] label lebih kecil & di tepi KIRI (sisi kanan biasanya paling padat: hari-hari terakhir)
+    const hp = chart.width < 520;
+    c.font = "700 " + (hp ? 9 : 10) + "px 'Plus Jakarta Sans', sans-serif";
+    const padX = hp ? 5 : 6, h = hp ? 15 : 17, w = c.measureText(teks).width;
+    const x = area.left + 4;
     const atas = py - h - 4 >= area.top ? py - h - 4 : py + 4;
     c.fillStyle = t.surfaceSolid;
     c.globalAlpha = 0.92;
@@ -14271,8 +14383,10 @@ function v7TrendSegmenBerjalan(dashAsli) {
   };
 }
 
-// [Fase 56 T3] Tanda kedatangan solar ke tangki utama (seluruh site; data = supplySiteData.masuk dari server):
-// bulatan kuning bergambar truk di dasar grafik + jumlah singkat di atas ("8 rb L") + garis tegak tipis.
+// [Fase 56 T3] Tanda kedatangan solar ke tangki utama (seluruh site; data = supplySiteData.masuk dari server).
+// [Fase 59] Penanda baru (tanpa emoji): bulatan emas bercincin + ikon tetes BBM; garis bantu tipis.
+// Jumlah ("+10 rb L") hanya di layar lebar & tidak saling menimpa (lebar tulisan diukur); di HP cukup penanda,
+// jumlahnya tetap ada di keterangan saat titik disentuh.
 const v7TrendSupplierPlugin = {
   id: 'v7TrendSupplier',
   afterDatasetsDraw: function (chart) {
@@ -14283,8 +14397,11 @@ const v7TrendSupplierPlugin = {
     const t = getThemeTokens(), c = chart.ctx;
     const en = !!(window.I18N && typeof I18N.bahasa === 'function' && I18N.bahasa() === 'en');
     const loc = en ? 'en-US' : 'id-ID';
-    const singkat = (v) => v >= 1000 ? (v / 1000).toLocaleString(loc, { maximumFractionDigits: 1 }) + (en ? 'k L' : ' rb L') : Math.round(v).toLocaleString(loc) + ' L';
-    let labelX = -1e9;
+    const singkat = (v) => '+' + (v >= 1000 ? (v / 1000).toLocaleString(loc, { maximumFractionDigits: 1 }) + (en ? 'k L' : ' rb L') : Math.round(v).toLocaleString(loc) + ' L');
+    const hp = chart.width < 520;
+    const r = hp ? 5.5 : 7.5, cy = a.bottom - r - 3;
+    chart.$abSupplierLabel = 0;
+    let kananLabel = -1e9;
     c.save();
     m.forEach((v, i) => {
       v = Number(v) || 0;
@@ -14292,18 +14409,32 @@ const v7TrendSupplierPlugin = {
       const px = x.getPixelForValue(i);
       if (px < a.left - 1 || px > a.right + 1) return;
       chart.$abSupplier++;
-      c.strokeStyle = t.toneAmber; c.globalAlpha = 0.35; c.setLineDash([2, 3]); c.lineWidth = 1;
-      c.beginPath(); c.moveTo(px, a.top + 14); c.lineTo(px, a.bottom - 18); c.stroke();
+      // garis bantu tipis dari atas ke penanda
+      c.strokeStyle = t.toneAmber; c.globalAlpha = 0.28; c.setLineDash([2, 4]); c.lineWidth = 1;
+      c.beginPath(); c.moveTo(px, hp ? a.top : a.top + 16); c.lineTo(px, cy - r - 2); c.stroke();
       c.setLineDash([]); c.globalAlpha = 1;
-      c.fillStyle = t.toneAmber;
-      c.beginPath(); c.arc(px, a.bottom - 9, 9, 0, Math.PI * 2); c.fill();
-      c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.font = '11px sans-serif';
-      c.fillText('🚚', px, a.bottom - 8.5);
-      if (px - labelX >= 44) {
+      // cincin warna permukaan → penanda terpisah rapi dari garis/batang di belakangnya
+      c.fillStyle = t.surfaceSolid; c.beginPath(); c.arc(px, cy, r + 1.6, 0, Math.PI * 2); c.fill();
+      c.fillStyle = t.toneAmber; c.beginPath(); c.arc(px, cy, r, 0, Math.PI * 2); c.fill();
+      // ikon tetes BBM
+      const s = r * 0.62;
+      c.fillStyle = t.surfaceSolid;
+      c.beginPath();
+      c.moveTo(px, cy - s);
+      c.bezierCurveTo(px + s * 0.9, cy - s * 0.05, px + s * 0.75, cy + s, px, cy + s);
+      c.bezierCurveTo(px - s * 0.75, cy + s, px - s * 0.9, cy - s * 0.05, px, cy - s);
+      c.fill();
+      if (!hp) {
+        const teks = singkat(v);
         c.font = "700 9.5px 'Plus Jakarta Sans', sans-serif";
-        c.fillText(singkat(v), Math.max(a.left + 20, Math.min(a.right - 20, px)), a.top + 6);
-        labelX = px;
+        const w = c.measureText(teks).width;
+        const lx = Math.max(a.left + w / 2 + 2, Math.min(a.right - w / 2 - 2, px));
+        if (lx - w / 2 >= kananLabel + 8) {
+          c.fillStyle = t.toneAmber; c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.fillText(teks, lx, a.top + 6);
+          kananLabel = lx + w / 2;
+          chart.$abSupplierLabel++;
+        }
       }
     });
     c.restore();
@@ -14372,7 +14503,8 @@ function bukaLaporanDariTren() {
 // [Fase 57 T5] Tombol Garis / Batang + titik warna + keterangan kartu mengikuti bentuk grafik
 const TREND_SUB = {
   garis: 'Pemakaian solar (liter) selama periode terpilih. Area hijau menunjukkan seluruh site, garis berwarna menunjukkan tiap kelompok unit.',
-  batang: 'Pemakaian solar (liter) selama periode terpilih. Batang menunjukkan porsi tiap kelompok unit, garis menunjukkan seluruh site.'
+  batang: 'Pemakaian solar (liter) selama periode terpilih. Batang menunjukkan porsi tiap kelompok unit, garis menunjukkan seluruh site.',
+  singkat: 'Pemakaian solar (liter) seluruh site dan tiap kelompok unit.' // [Fase 59 M5] kartu sempit (HP)
 };
 function v7SyncTrendBentukUI() {
   const cv = document.getElementById('trendChartCanvas'), kartu = cv && cv.closest('.dash-chart-card');
@@ -14383,7 +14515,29 @@ function v7SyncTrendBentukUI() {
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
   const sub = document.getElementById('trendSubText');
-  if (sub && sub.textContent !== TREND_SUB[TREND_BENTUK]) sub.textContent = TREND_SUB[TREND_BENTUK];
+  // [Fase 59 M5] kartu sempit (HP) → keterangan singkat 1–2 baris
+  const sempit = !!(kartu && kartu.clientWidth && kartu.clientWidth < 560);
+  const teks = sempit ? TREND_SUB.singkat : TREND_SUB[TREND_BENTUK];
+  if (sub && sub.textContent !== teks) sub.textContent = teks;
+  v7TrendSeriGeserUI();
+}
+
+// [Fase 59 M1] Tombol kelompok yang tidak muat → bisa digeser; ujung kanan dipudarkan sebagai tanda masih ada tombol
+function v7TrendSeriGeserUI() {
+  const g = document.getElementById('trendSeriesGroup');
+  if (!g) return;
+  const cek = () => {
+    const lebih = g.scrollWidth > g.clientWidth + 1;
+    g.classList.toggle('bisa-geser', lebih && g.scrollLeft + g.clientWidth < g.scrollWidth - 4);
+    g.classList.toggle('sudah-geser', lebih && g.scrollLeft > 4);
+  };
+  if (!g._geserOn) {
+    g._geserOn = true;
+    g.addEventListener('scroll', cek, { passive: true });
+    let jeda = null;
+    window.addEventListener('resize', () => { clearTimeout(jeda); jeda = setTimeout(v7SyncTrendBentukUI, 150); });
+  }
+  cek();
 }
 
 // Buat ulang grafik (data & pilihan seri tetap) — dipakai saat ganti Garis/Batang & ganti tema di mode Batang
@@ -14473,13 +14627,13 @@ function applyV7ChartTheme() {
       const s = g + ' ini masih berjalan';
       return (window.I18N && typeof I18N.tr === 'function') ? I18N.tr(s) : s;
     };
-    // [Fase 56 T3] hari ada solar masuk ke tangki utama → baris "🚚 Solar masuk: 8.000 L"
+    // [Fase 56 T3] hari ada solar masuk ke tangki utama → baris "Solar masuk: 8.000 L"
     opt.plugins.tooltip.callbacks.afterFooter = function (items) {
       const it = items && items[0], m = supplySiteData && supplySiteData.masuk;
       const v = (it && Array.isArray(m)) ? (Number(m[it.dataIndex]) || 0) : 0;
       if (v <= 0) return '';
       const tr = (s) => (window.I18N && typeof I18N.tr === 'function') ? I18N.tr(s) : s;
-      return '🚚 ' + tr('Solar masuk') + ': ' + tr(Math.round(v).toLocaleString('id-ID') + ' L');
+      return tr('Solar masuk') + ': ' + tr(Math.round(v).toLocaleString('id-ID') + ' L'); // [Fase 59] tanpa emoji
     };
     // [Fase 56 T4] ketuk/klik titik → tombol "Buka Laporan …" untuk tanggal itu
     opt.onClick = function (evt, els, chart) {
@@ -14764,6 +14918,12 @@ function openDashboardFromTank() {
   if (typeof switchTab === 'function') switchTab('DASHBOARD', btn);
 }
 
+// [Fase 58] "Bapak" + nama depan: "Eka Saputra (Manajer)" → "Bapak Eka"
+function sapaanDenganNama(sapaan, nama) {
+  const kata = String(nama || '').trim().split(/\s+/).map((w) => w.replace(/[^A-Za-z.\x27-]/g, '')).filter((w) => /[A-Za-z]/.test(w));
+  return kata.length ? sapaan + ' ' + kata[0] : sapaan;
+}
+
 // --- 5. Greeting Hero dinamis (WITA / Asia/Makassar) ---
 function updateDashboardGreeting() {
   const gEl = document.getElementById('dashGreetingText');
@@ -14786,6 +14946,8 @@ function updateDashboardGreeting() {
     const s = JSON.parse(localStorage.getItem('darkpan_user_session') || '{}');
     if (s && (s.fullName || s.username)) name = s.fullName || s.username;
     if (s && s.username && s.role === 'VIEWER') name = 'Bapak/Ibu'; // [Fase 51b] sapaan hormat untuk manajer/atasan
+    // [Fase 58] sapaan per akun (diatur Master Admin, semua peran) → "Bapak Eka" / "Ibu Yuli"
+    if (s && s.username && (s.sapaan === 'Bapak' || s.sapaan === 'Ibu')) name = sapaanDenganNama(s.sapaan, s.fullName || s.username);
   } catch (e) { /* sesi tidak valid -> Guest */ }
 
   const hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -15487,6 +15649,16 @@ document.addEventListener('DOMContentLoaded', function() {
             google.script.run
                 .withSuccessHandler(function(res) {
                     if (res && !res.success) { handleSessionExpired(res); return; }
+                    // [Fase 58] sapaan diubah Master Admin → Dashboard ikut tanpa login ulang
+                    if (res && typeof res.sapaan === 'string') {
+                        try {
+                            const s = JSON.parse(localStorage.getItem('darkpan_user_session') || '{}');
+                            if (s.username && (s.sapaan || '') !== res.sapaan) {
+                                s.sapaan = res.sapaan; localStorage.setItem('darkpan_user_session', JSON.stringify(s));
+                                if (typeof updateDashboardGreeting === 'function') updateDashboardGreeting();
+                            }
+                        } catch (e) { /* abaikan */ }
+                    }
                     refreshPresence(); // kehadiran diri sendiri baru saja tercatat
                 })
                 .keepAliveSession(tok);
