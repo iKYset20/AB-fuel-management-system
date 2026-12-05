@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <!-- [Fase 8] Versi GitHub Pages: adaptor google.script.run → API Apps Script /exec -->
     <script>window.AB_FUEL_API_URL = "https://script.google.com/macros/s/AKfycby8CA01xy7WNR1mBk8DDeHZVkokSHg0293wS74LH_5ZUG9panRtLetD4vbjUQkBdSl2/exec";</script>
-    <script src="./gas-adapter.js?v=b54fe7f5f4"></script>
-    <script src="./pages-offline-ui.js?v=b54fe7f5f4" defer></script>
-    <script src="./pages-install.js?v=b54fe7f5f4" defer></script>
+    <script src="./gas-adapter.js?v=ffa2d3c2ee"></script>
+    <script src="./pages-offline-ui.js?v=ffa2d3c2ee" defer></script>
+    <script src="./pages-install.js?v=ffa2d3c2ee" defer></script>
     <title>AB - Fuel Management System</title>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 
@@ -3889,6 +3889,14 @@
     .user-flag--sapaan:hover, .user-flag--sapaan:focus-visible { border-color: var(--brand-primary); }
     .sapaan-contoh { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--bg-inset); }
     .sapaan-contoh-teks { font-size: 0.95rem; font-weight: 800; color: var(--text-primary); }
+    /* [Fase 60 S1] konfirmasi: tombol tindakan berbahaya (merah) + baris catatan */
+    .btn.btn-bahaya, .btn.btn-bahaya:focus-visible { background: var(--status-error) !important; color: var(--bg-surface-solid) !important; border-color: transparent !important; }
+    .btn.btn-bahaya:hover { background: var(--status-error) !important; color: var(--bg-surface-solid) !important; filter: brightness(1.08); }
+    #modalGlobalConfirmMessage .konfirmasi-utama { display: block; }
+    #modalGlobalConfirmMessage .konfirmasi-utama b { color: var(--text-primary); font-weight: 700; }
+    #modalGlobalConfirmMessage .konfirmasi-catatan { display: block; margin-top: 6px; }
+    /* [Fase 60 S4] tombol Simpan Scan to Fill selalu 1 baris */
+    #btnSubmitScanFill { white-space: nowrap; }
     /* [Fase 59] Kartu Tren di HP: M1 tombol kelompok bisa digeser (ujung dipudarkan) + Garis/Batang jadi ikon di pojok judul,
        M6 grafik lebih tinggi. Kartu sempit = container dashchart < 560px */
     #trendSeriesGroup.bisa-geser { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
@@ -4016,7 +4024,7 @@
 
                     <div class="sidebar-user-profile">
                         <div class="sidebar-user-avatar">
-                            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="User Avatar" id="sidebarUserAvatar">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Foto pengguna" id="sidebarUserAvatar">
                             <span class="online-status" id="sidebarOnlineStatus"></span>
                         </div>
                         <div class="ms-3 text-truncate">
@@ -8148,7 +8156,7 @@
   function deleteAdminRow(rowIdx) {
     const target = ADMIN_CACHE_ROWS.find(r => r.rowIndex == rowIdx);
     const rowKey = target ? (target.rowKey || '') : '';
-    showConfirmModal("Hapus baris ini dari Database Master?", function() {
+    showConfirmModal("Hapus baris transaksi ini dari Database Master?", function() {
     const clientToken = localStorage.getItem('darkpan_jwt_token');
     if (typeof google !== 'undefined' && google.script && google.script.run) {
       google.script.run
@@ -8212,7 +8220,7 @@
     let h = '<option value="">— Belum ada —</option>';
     UNIT_DEALER_LIST.forEach(d => {
       h += `<option value="${escapeHtml(d.kodeTipe)}">${escapeHtml(d.kodeTipe)}${d.merek ? ' · ' + escapeHtml(d.merek) : ''}</option>`;
-    });
+    }, { bahaya: true, judul: 'Hapus Transaksi', tombol: 'Hapus' });
     sel.innerHTML = h;
     if (current) {
       if (!unitDealerOf(current)) sel.add(new Option(current + ' (tidak ada di Standar Dealer)', current));
@@ -8471,7 +8479,7 @@
     const target = MASTER_UNIT_CACHE.find(u => u.rowIndex == rowIdx);
     const rowKey = target ? (target.rowKey || '') : '';
     fetchMasterUsageNote('UNIT', target ? target.kodeUnit : '', function(note) {
-      showConfirmModal((note ? note + ' ' : '') + "Tetap hapus baris unit " + (target ? target.kodeUnit : '') + "?", function() {
+      showConfirmModal("Hapus unit " + (target ? target.kodeUnit : '') + " dari Master Unit?", function() {
         const clientToken = localStorage.getItem('darkpan_jwt_token');
         if (typeof google !== 'undefined' && google.script && google.script.run) {
           google.script.run
@@ -8482,7 +8490,7 @@
             })
             .deleteMasterUnit(rowIdx, clientToken, rowKey);
         }
-      });
+      }, { bahaya: true, judul: 'Hapus Unit', tombol: 'Hapus', sorot: target ? target.kodeUnit : '', catatan: note || '' });
     });
   }
 
@@ -8540,7 +8548,7 @@
         })
         .withFailureHandler(function() { btn.disabled = false; showToast('Tidak dapat terhubung ke server.', 'error'); })
         .applyMasterUnitMapping(getAuthToken());
-    });
+    }, { judul: 'Terapkan Perubahan', ikon: 'fa fa-check-circle text-brand', tombol: 'Terapkan' });
   }
 
   /* --- 6. SUB TAB: MASTER LOKASI (Fase 11 #9) --- */
@@ -8750,7 +8758,7 @@
           if (typeof loadMasterLokasiDinamis === 'function') loadMasterLokasiDinamis();
         })
         .deleteMasterLokasi(rowIdx, getAuthToken(), rowKey);
-    });
+    }, { bahaya: true, judul: 'Hapus Lokasi', tombol: 'Hapus', catatan: false });
   }
 
   /* --- 3. SUB TAB: MASTER QR --- */
@@ -8884,7 +8892,7 @@
   function deleteQRRow(rowIdx) {
     const target = MASTER_QR_CACHE.find(q => q.rowIndex == rowIdx);
     const rowKey = target ? (target.rowKey || '') : '';
-    showConfirmModal("Apakah Anda yakin ingin menghapus baris QR ini?", function() {
+    showConfirmModal("Hapus stiker QR ini dari daftar?", function() {
       const clientToken = localStorage.getItem('darkpan_jwt_token');
       if (typeof google !== 'undefined' && google.script && google.script.run) {
         google.script.run
@@ -8895,7 +8903,7 @@
           })
           .deleteMasterQR(rowIdx, clientToken, rowKey);
       }
-    });
+    }, { bahaya: true, judul: 'Hapus Stiker QR', tombol: 'Hapus' });
   }
 
   /* --- 4. SUB TAB: MASTER KARYAWAN --- */
@@ -9064,7 +9072,7 @@
           btn.disabled = false;
           if (masterSessionGuard(res)) return;
           if (res && res.needConfirm) {
-            showConfirmModal(res.message, function() { saveKaryawanForm(true); });
+            showConfirmModal(res.message, function() { saveKaryawanForm(true); }, { judul: 'Nama Sudah Terdaftar', tombol: 'Tetap Simpan' });
             return;
           }
           showToast(res.message, res.success ? "success" : "error");
@@ -9080,7 +9088,7 @@
   function deleteKaryawanRow(rowIdx) {
     const target = MASTER_KARYAWAN_CACHE.find(k => k.rowIndex == rowIdx);
     const rowKey = target ? (target.rowKey || '') : '';
-    showConfirmModal("Apakah Anda yakin ingin menghapus baris Karyawan ini?", function() {
+    showConfirmModal("Hapus data karyawan ini?", function() {
       const clientToken = localStorage.getItem('darkpan_jwt_token');
       if (typeof google !== 'undefined' && google.script && google.script.run) {
         google.script.run
@@ -9091,7 +9099,7 @@
           })
           .deleteMasterKaryawan(rowIdx, clientToken, rowKey);
       }
-    });
+    }, { bahaya: true, judul: 'Hapus Karyawan', tombol: 'Hapus' });
   }
 
   /* --- 5. SUB TAB: MASTER STANDAR DEALER --- */
@@ -9257,7 +9265,7 @@
           btn.disabled = false;
           if (masterSessionGuard(res)) return;
           if (res && res.needConfirm) {
-            showConfirmModal(res.message, function() { saveDealerForm(true); });
+            showConfirmModal(res.message, function() { saveDealerForm(true); }, { judul: 'Konfirmasi Perubahan' });
             return;
           }
           showToast(res.message, res.success ? "success" : "error");
@@ -9276,7 +9284,7 @@
     const rowKey = target ? (target.rowKey || '') : '';
     // [Fase 18] beri tahu bila tipe masih dipakai unit (standarnya akan hilang)
     fetchMasterUsageNote('TIPE', target ? target.kodeTipe : '', function(note) {
-      showConfirmModal((note ? note + ' ' : '') + "Tetap hapus Standar Dealer " + (target ? target.kodeTipe : '') + "?", function() {
+      showConfirmModal("Hapus standar dealer " + (target ? target.kodeTipe : '') + "?", function() {
         const clientToken = localStorage.getItem('darkpan_jwt_token');
         if (typeof google !== 'undefined' && google.script && google.script.run) {
           google.script.run
@@ -9288,7 +9296,7 @@
             })
             .deleteMasterStandarDealer(rowIdx, clientToken, rowKey);
         }
-      });
+      }, { bahaya: true, judul: 'Hapus Standar Dealer', tombol: 'Hapus', sorot: target ? target.kodeTipe : '', catatan: note || '' });
     });
   }
 </script>
@@ -9322,7 +9330,7 @@
                     <div class="float-field mb-3">
                         <i class="fa fa-user float-icon" aria-hidden="true"></i>
                         <input type="text" id="loginUsername" class="float-input" placeholder=" " oninput="hideLoginAlert()" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60">
-                        <label for="loginUsername" class="float-label">Username</label>
+                        <label for="loginUsername" class="float-label">Nama pengguna</label>
                     </div>
 
                     <!-- INPUT PASSWORD + TOMBOL LIHAT/SEMBUNYIKAN -->
@@ -9341,7 +9349,7 @@
                     <div class="login-meta">
                         <label class="login-remember" for="loginRememberUser">
                             <input type="checkbox" id="loginRememberUser">
-                            <span>Ingat username</span>
+                            <span>Ingat nama pengguna</span>
                         </label>
                         <a href="#" class="link-brand small" onclick="openLupaPasswordModal(); return false;">Lupa kata sandi?</a>
                     </div>
@@ -9544,7 +9552,7 @@
                         </ul>
 
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
-                            <span class="field-hint"><i class="fa fa-lock me-1"></i>Hindari kata sandi umum, tanggal lahir, atau username.</span>
+                            <span class="field-hint"><i class="fa fa-lock me-1"></i>Hindari kata sandi umum, tanggal lahir, atau nama pengguna.</span>
                             <button type="submit" id="btnSavePassword" class="btn btn-sm btn-brand fw-bold px-4">
                                 <i class="fa fa-save me-1"></i>Simpan Kata Sandi Baru
                             </button>
@@ -9596,7 +9604,7 @@
             </div>
         </div>
 
-        <!-- Panel Kelola User: selebar penuh agar tabel lega di semua ukuran layar -->
+        <!-- Panel Kelola Pengguna: selebar penuh agar tabel lega di semua ukuran layar -->
         <div class="row grid-align-row g-3 mt-0">
             <div class="col-12">
                 <div id="panelUserManagement" class="glass-card no-lift profil-card d-none stagger-item" style="--stagger-idx: 3;">
@@ -9604,19 +9612,19 @@
                         <div class="profil-card-head mb-0">
                             <span class="profil-card-icon"><i class="fa fa-users-cog" aria-hidden="true"></i></span>
                             <div>
-                                <h6 class="dash-card-title mb-0">Panel Kelola User</h6>
+                                <h6 class="dash-card-title mb-0">Panel Kelola Pengguna</h6>
                                 <span class="dash-card-sub">Khusus Master Admin</span>
                             </div>
                         </div>
                         <button type="button" class="btn btn-sm btn-brand fw-bold" onclick="openTambahUserModal()">
-                            <i class="fa fa-user-plus me-1"></i>Tambah User
+                            <i class="fa fa-user-plus me-1"></i>Tambah Pengguna
                         </button>
                     </div>
 
                     <!-- [Fase 11 #7] Ringkasan user: tiap kartu bisa diklik untuk menyaring tabel (klik lagi = semua) -->
-                    <div class="user-stats" role="group" aria-label="Ringkasan & saring user">
+                    <div class="user-stats" role="group" aria-label="Ringkasan & saring pengguna">
                         <button type="button" class="user-stat is-active" data-user-filter="all" aria-pressed="true">
-                            <span class="user-stat-head"><span class="user-stat-label">Total user</span><i class="fa fa-users" aria-hidden="true"></i></span>
+                            <span class="user-stat-head"><span class="user-stat-label">Total pengguna</span><i class="fa fa-users" aria-hidden="true"></i></span>
                             <span class="user-stat-value tabular-nums" id="userStatTotal">0</span>
                             <span class="user-stat-foot" id="userStatTotalHint">Semua akun terdaftar</span>
                         </button>
@@ -9639,14 +9647,14 @@
 
                     <div class="profil-search mb-2">
                         <i class="fa fa-search" aria-hidden="true"></i>
-                        <input type="search" id="searchMasterUser" class="form-control form-pill" placeholder="Cari username atau nama operator…" autocomplete="off" aria-label="Cari user">
+                        <input type="search" id="searchMasterUser" class="form-control form-pill" placeholder="Cari nama pengguna atau operator…" autocomplete="off" aria-label="Cari pengguna">
                     </div>
 
                     <div class="table-responsive">
                         <table class="table table-clean w-100">
                             <thead>
                                 <tr>
-                                    <th>USER</th>
+                                    <th>PENGGUNA</th>
                                     <th class="d-none d-sm-table-cell">ROLE</th>
                                     <th class="d-none d-md-table-cell">SITE AREA</th>
                                     <th>STATUS</th>
@@ -9669,7 +9677,7 @@
   <div class="modal-dialog modal-dialog-centered modal-sm">
     <div class="modal-content glass-modal">
       <div class="modal-header py-2">
-        <h6 class="modal-title fw-bold"><i class="fa fa-edit me-2 text-brand"></i>Edit Nama Profil</h6>
+        <h6 class="modal-title fw-bold"><i class="fa fa-edit me-2 text-brand"></i>Ubah Nama Profil</h6>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body py-3">
@@ -9691,19 +9699,19 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content glass-modal">
       <div class="modal-header py-2">
-        <h6 class="modal-title fw-bold"><i class="fa fa-user-plus me-2 text-brand"></i>Tambah User Baru</h6>
+        <h6 class="modal-title fw-bold"><i class="fa fa-user-plus me-2 text-brand"></i>Tambah Pengguna Baru</h6>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <form id="formTambahUser" onsubmit="event.preventDefault(); submitTambahUser();">
           <div class="modal-body py-3">
             <div class="mb-3">
-                <label class="field-label" for="addUsername">USERNAME</label>
+                <label class="field-label" for="addUsername">NAMA PENGGUNA</label>
                 <input type="text" id="addUsername" class="form-control form-pill" placeholder="Contoh: subadmin2" required>
             </div>
             <div class="mb-3">
-                <label class="field-label" for="addPassword">PASSWORD</label>
+                <label class="field-label" for="addPassword">KATA SANDI AWAL</label>
                 <input type="password" id="addPassword" class="form-control form-pill" placeholder="Min. 8 karakter, huruf & angka" required minlength="8" autocomplete="new-password">
-                <span class="field-hint">User akan diminta mengganti kata sandi ini saat login pertama.</span>
+                <span class="field-hint">Pengguna akan diminta mengganti kata sandi ini saat login pertama.</span>
             </div>
             <div class="mb-3">
                 <label class="field-label" for="addFullName">NAMA OPERATOR / LENGKAP</label>
@@ -9736,7 +9744,7 @@
           </div>
           <div class="modal-footer py-2 justify-content-between">
             <button type="button" class="btn btn-sm btn-ghost px-3" data-bs-dismiss="modal">Batal</button>
-            <button type="submit" class="btn btn-sm btn-brand fw-bold px-3"><i class="fa fa-save me-1"></i>Buat User</button>
+            <button type="submit" class="btn btn-sm btn-brand fw-bold px-3"><i class="fa fa-save me-1"></i>Buat Pengguna</button>
           </div>
       </form>
     </div>
@@ -9793,13 +9801,13 @@
   <div class="modal-dialog modal-dialog-centered modal-sm">
     <div class="modal-content glass-modal">
       <div class="modal-header py-2">
-        <h6 class="modal-title fw-bold"><i class="fa fa-key me-2 text-brand"></i>Lupa Password</h6>
+        <h6 class="modal-title fw-bold"><i class="fa fa-key me-2 text-brand"></i>Lupa Kata Sandi</h6>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body py-3">
-        <p class="text-muted small mb-3">Masukkan Username Anda. Permintaan reset password akan dikirimkan ke Master Admin Site untuk di-reset ke <strong>password sementara</strong> yang akan diberikan oleh Master Admin.</p>
+        <p class="text-muted small mb-3">Masukkan nama pengguna Anda. Permintaan atur ulang kata sandi akan dikirimkan ke Master Admin Site untuk diatur ulang ke <strong>kata sandi sementara</strong> yang akan diberikan oleh Master Admin.</p>
         <div class="mb-3">
-            <label class="field-label" for="lupaUsernameInput">USERNAME AKUN</label>
+            <label class="field-label" for="lupaUsernameInput">NAMA PENGGUNA AKUN</label>
             <input type="text" id="lupaUsernameInput" class="form-control form-pill" placeholder="Contoh: subadmin" required>
         </div>
       </div>
@@ -10094,7 +10102,7 @@
         const passVal = passEl.value.trim();
 
         if (!userVal || !passVal) {
-            setLoginAlert('info', !userVal ? 'Mohon isi username Anda terlebih dahulu.' : 'Mohon isi kata sandi Anda terlebih dahulu.');
+            setLoginAlert('info', !userVal ? 'Mohon isi nama pengguna Anda terlebih dahulu.' : 'Mohon isi kata sandi Anda terlebih dahulu.');
             (!userVal ? userEl : passEl).focus();
             return;
         }
@@ -10224,7 +10232,7 @@
         updateAttemptsUI();
 
         // Sisa percobaan ditampilkan di chip bawah tombol (tidak diulang di pesan)
-        setLoginAlert('warn', msg || 'Username atau kata sandi belum sesuai. Silakan periksa kembali.');
+        setLoginAlert('warn', msg || 'Nama pengguna atau kata sandi belum sesuai. Silakan periksa kembali.');
         const passEl = document.getElementById('loginPassword');
         if (passEl) { passEl.value = ''; passEl.focus(); }
     }
@@ -10511,10 +10519,10 @@
         if (!l.length) { const sel = document.getElementById('selectLokasiPit'); if (sel) l = [...sel.options].map(o => o.value).filter(v => v && v !== 'Semua Lokasi'); }
         return l.filter(x => SITE_DISEMBUNYIKAN.indexOf(String(x).trim().toLowerCase()) === -1);
     }
-    // [Fase 51b] keterangan hak akses mengikuti peran yang dipilih di form Tambah User
+    // [Fase 51b] keterangan hak akses mengikuti peran yang dipilih di form Tambah Pengguna
     const ROLE_HINT = {
         SUB_ADMIN: 'Dapat menginput transaksi lewat Scan to Fill dan melihat semua laporan; Database Master hanya dilihat.',
-        ADMIN_MASTER: 'Akses penuh: semua data, Master Data, dan kelola user.',
+        ADMIN_MASTER: 'Akses penuh: semua data, Master Data, dan kelola pengguna.',
         VIEWER: 'Dapat melihat semua laporan, mencetak & mengirim WA; tidak dapat menginput atau mengubah data.'
     };
     function setRoleHint() {
@@ -10657,7 +10665,7 @@
                 })
                 .addNewUser(u, p, n, r, getAuthToken(), site, sapaan);
         } else {
-            showToast("User baru berhasil ditambahkan!", "success");
+            showToast("Pengguna baru berhasil ditambahkan!", "success");
             loadUserManagementTable();
             const modalEl = document.getElementById('modalTambahUser');
             let bsModal = bootstrap.Modal.getInstance(modalEl);
@@ -10667,7 +10675,7 @@
 
     function toggleUserStatus(targetUsername) {
     // Menggunakan Modal Konfirmasi Global (V7)
-    showConfirmModal(`Ubah status aktif/nonaktif user '${targetUsername}'?`, function() {
+    showConfirmModal(`Ubah status aktif/nonaktif pengguna '${targetUsername}'?`, function() {
         // Logika ini baru akan berjalan setelah user klik "Ya, Lanjutkan" di modal
         if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
@@ -10678,13 +10686,14 @@
                     })
                     .toggleUserStatus(targetUsername, getAuthToken());
             } else {
-                showToast(`Status user '${targetUsername}' berhasil diubah.`, "success");
+                showToast(`Status pengguna '${targetUsername}' berhasil diubah.`, "success");
             }
         });
     }
 
     function deleteSubAdmin(targetUsername) {
-        showConfirmModal(`Apakah Anda yakin ingin MENGHAPUS PERMANEN akun '${targetUsername}'?`, function() {
+        const namaAkun = ((USER_MGMT_CACHE || []).find((x) => x.username === targetUsername) || {}).fullName || '';
+        showConfirmModal(`Hapus akun ${targetUsername}${namaAkun ? ' (' + namaAkun + ')' : ''} secara permanen?`, function() {
             const clientToken = localStorage.getItem('darkpan_jwt_token');
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
@@ -10695,9 +10704,9 @@
                     })
                     .deleteUserAccount(targetUsername, clientToken);
             } else {
-                showToast(`User '${targetUsername}' berhasil dihapus.`, "success");
+                showToast(`Pengguna '${targetUsername}' berhasil dihapus.`, "success");
             }
-        });
+        }, { bahaya: true, judul: 'Hapus Pengguna', tombol: 'Hapus', sorot: targetUsername });
     }
 
     function openLupaPasswordModal() {
@@ -10719,7 +10728,7 @@
                 })
                 .requestPasswordReset(username);
         } else {
-            showToast("Permintaan reset password berhasil dikirim.", "success");
+            showToast("Permintaan atur ulang kata sandi berhasil dikirim.", "success");
         }
     }
 
@@ -10738,7 +10747,7 @@
     document.addEventListener('click', function(e) {
         const card = e.target.closest && e.target.closest('.user-stat[data-user-filter]');
         if (card) setUserStatFilter(card.getAttribute('data-user-filter'));
-    });
+    }, { judul: 'Ubah Status Pengguna', ikon: 'fa fa-user-cog text-warning', tombol: 'Ya, Ubah' });
 
     function userInitials(name) {
         const parts = String(name || '?').trim().split(/\s+/).filter(Boolean);
@@ -10780,7 +10789,7 @@
         };
         const rows = list.filter(u => byStat(u) && (!keyword || String(u.username).toLowerCase().includes(keyword) || String(u.fullName).toLowerCase().includes(keyword)));
         if (!rows.length) {
-            tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-4">${list.length ? (USER_STAT_FILTER !== 'all' ? 'Tidak ada user pada kategori ini.' : 'Tidak ada user yang cocok dengan pencarian.') : 'Belum ada user.'}</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-4">${list.length ? (USER_STAT_FILTER !== 'all' ? 'Tidak ada pengguna pada kategori ini.' : 'Tidak ada pengguna yang cocok dengan pencarian.') : 'Belum ada pengguna.'}</td></tr>`;
             return;
         }
 
@@ -10802,7 +10811,7 @@
                           (u.resetRequested ? '<span class="user-flag user-flag--info">Minta reset</span>' : '');
 
             const inactive = u.status !== 'ACTIVE';
-            const toggleTitle = u.autoLocked ? 'Buka jeda & aktifkan' : (inactive ? 'Aktifkan User' : 'Nonaktifkan User');
+            const toggleTitle = u.autoLocked ? 'Buka jeda & aktifkan' : (inactive ? 'Aktifkan Pengguna' : 'Nonaktifkan Pengguna');
             const selfDis = u.isSelf ? ' disabled title="Tidak dapat dilakukan pada akun Anda sendiri"' : '';
 
             return `
@@ -10829,7 +10838,7 @@
                             <button class="icon-action icon-action--labeled icon-action--warning" onclick="resetUserPassword(${jsArg(u.username)})" title="Reset ke kata sandi sementara (acak)" aria-label="Reset kata sandi">
                                 <i class="fa fa-redo"></i><span class="icon-action-label">Reset sandi</span>
                             </button>
-                            <button class="icon-action icon-action--labeled icon-action--danger" onclick="deleteSubAdmin(${jsArg(u.username)})" title="Hapus User" aria-label="Hapus user"${selfDis}>
+                            <button class="icon-action icon-action--labeled icon-action--danger" onclick="deleteSubAdmin(${jsArg(u.username)})" title="Hapus Pengguna" aria-label="Hapus pengguna"${selfDis}>
                                 <i class="fa fa-trash"></i><span class="icon-action-label">Hapus</span>
                             </button>
                         </div>
@@ -10937,7 +10946,7 @@
                 })
                 .withFailureHandler(function() { showToast('Tidak dapat terhubung ke server. Silakan coba lagi.', 'error'); })
                 .logoutOtherSession(getAuthToken(), sid);
-        });
+        }, { bahaya: true, judul: 'Keluarkan Perangkat', ikon: 'fa fa-sign-out-alt text-danger', tombol: 'Keluarkan', ikonTombol: 'fa fa-sign-out-alt', catatan: false });
     }
 
     document.addEventListener('DOMContentLoaded', function() {
@@ -10947,7 +10956,7 @@
 
     // L1: keluar dari semua perangkat
     function logoutAllDevices() {
-        showConfirmModal('Akhiri sesi akun Anda di SEMUA perangkat, termasuk perangkat ini? Anda perlu login kembali.', function() {
+        showConfirmModal('Akhiri sesi akun Anda di semua perangkat, termasuk perangkat ini? Anda perlu login kembali.', function() {
             if (!(typeof google !== 'undefined' && google.script && google.script.run)) return;
             google.script.run
                 .withSuccessHandler(function(res) {
@@ -10956,18 +10965,18 @@
                 })
                 .withFailureHandler(function() { showToast('Tidak dapat terhubung ke server. Silakan coba lagi.', 'error'); })
                 .logoutAllSessions(getAuthToken());
-        });
+        }, { bahaya: true, judul: 'Keluar di Semua Perangkat', ikon: 'fa fa-power-off text-danger', tombol: 'Keluar Semua', ikonTombol: 'fa fa-power-off', catatan: false });
     }
 
     function resetUserPassword(targetUsername) {
-        showConfirmModal(`Apakah Anda yakin ingin me-reset password user '${targetUsername}'? Sistem akan membuat password sementara acak.`, function() {
+        showConfirmModal(`Atur ulang kata sandi pengguna '${targetUsername}'? Sistem akan membuat kata sandi sementara acak.`, function() {
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
                     .withSuccessHandler(function(res) {
                         if (handleSessionExpired(res)) return;
                         if (res && res.success) {
                             // Modal (bukan toast 3 detik) agar admin sempat mencatat password sementara
-                            showAlertModal(res.message, "Password Di-reset", "success");
+                            showAlertModal(res.message, "Kata Sandi Diatur Ulang", "success");
                         } else {
                             showToast(res.message, "error");
                         }
@@ -10977,7 +10986,7 @@
             } else {
                 showToast("Server tidak tersedia.", "error");
             }
-        });
+        }, { judul: 'Atur Ulang Kata Sandi', ikon: 'fa fa-key text-warning', tombol: 'Atur Ulang' });
     }
 
     // FIX: tombol "Keluar (Logout ke Guest)" memanggil handleProfilLogout() yang
@@ -11244,7 +11253,7 @@
                 <button type="button" class="btn btn-sm btn-ghost px-3" data-bs-dismiss="modal">Batal</button>
                 <!-- btn-danger dipertahankan: di-toggle runAnomalyCheck() (btn-danger <-> btn-secondary); dijembatani ke CTA mint -->
                 <button type="submit" id="btnSubmitScanFill" class="btn btn-sm btn-danger fw-bold px-4">
-                  <i class="fa fa-paper-plane me-1"></i>Simpan Transaksi
+                  <i class="fa fa-paper-plane me-1"></i>Simpan
                 </button>
               </div>
             </form>
@@ -11684,6 +11693,81 @@
 
   /* ===================== 2. POLA (kalimat berisi angka / nama) ===================== */
   var P = [];
+  // [Fase 60] S1 konfirmasi seragam, S2 pesan tanggal, S3 istilah "pengguna" & "kata sandi"
+  kamus({
+    'Tindakan ini tidak dapat dibatalkan.': 'This cannot be undone.',
+    'Hapus Transaksi': 'Delete Transaction',
+    'Hapus Unit': 'Delete Unit',
+    'Terapkan Perubahan': 'Apply Changes',
+    'Hapus Lokasi': 'Delete Location',
+    'Hapus Stiker QR': 'Delete QR Sticker',
+    'Nama Sudah Terdaftar': 'Name Already Registered',
+    'Tetap Simpan': 'Save Anyway',
+    'Hapus Karyawan': 'Delete Employee',
+    'Konfirmasi Perubahan': 'Confirm Change',
+    'Hapus Standar Dealer': 'Delete Dealer Standard',
+    'Ubah Status Pengguna': 'Change User Status',
+    'Ya, Ubah': 'Yes, change',
+    'Hapus Pengguna': 'Delete User',
+    'Keluarkan Perangkat': 'Sign Out Device',
+    'Keluarkan': 'Sign out',
+    'Keluar di Semua Perangkat': 'Sign Out of All Devices',
+    'Keluar Semua': 'Sign out all',
+    'Atur Ulang Kata Sandi': 'Reset Password',
+    'Atur Ulang': 'Reset',
+    'Hapus baris transaksi ini dari Database Master?': 'Delete this transaction row from the Master Database?',
+    'Hapus stiker QR ini dari daftar?': 'Delete this QR sticker from the list?',
+    'Hapus data karyawan ini?': 'Delete this employee record?',
+    'Akhiri sesi akun Anda di semua perangkat, termasuk perangkat ini? Anda perlu login kembali.': 'End your account session on all devices, including this one? You will need to sign in again.',
+    'Periksa Tanggal': 'Check the Dates',
+    'Tanggal awal tidak boleh setelah tanggal akhir. Silakan periksa kembali.': 'The start date must not be after the end date. Please check again.',
+    'Nama pengguna': 'Username',
+    'Ingat nama pengguna': 'Remember username',
+    'Hindari kata sandi umum, tanggal lahir, atau nama pengguna.': 'Avoid common passwords, birth dates, or your username.',
+    'Panel Kelola Pengguna': 'User Management Panel',
+    'Tambah Pengguna': 'Add User',
+    'Tambah Pengguna Baru': 'Add New User',
+    'Ringkasan & saring pengguna': 'User summary & filter',
+    'Total pengguna': 'Total users',
+    'Cari nama pengguna atau operator…': 'Search username or operator…',
+    'Cari pengguna': 'Search users',
+    'PENGGUNA': 'USER',
+    'NAMA PENGGUNA': 'USERNAME',
+    'NAMA PENGGUNA AKUN': 'ACCOUNT USERNAME',
+    'KATA SANDI AWAL': 'INITIAL PASSWORD',
+    'Pengguna akan diminta mengganti kata sandi ini saat login pertama.': 'The user will be asked to change this password on first sign-in.',
+    'Buat Pengguna': 'Create User',
+    'Lupa Kata Sandi': 'Forgot Password',
+    'Mohon isi nama pengguna Anda terlebih dahulu.': 'Please enter your username first.',
+    'Nama pengguna atau kata sandi belum sesuai. Silakan periksa kembali.': 'The username or password is not correct. Please check again.',
+    'Akses penuh: semua data, Master Data, dan kelola pengguna.': 'Full access: all data, Master Data and user management.',
+    'Pengguna baru berhasil ditambahkan!': 'New user added!',
+    'Permintaan atur ulang kata sandi berhasil dikirim.': 'Password reset request sent.',
+    'Aktifkan Pengguna': 'Activate User',
+    'Nonaktifkan Pengguna': 'Deactivate User',
+    'Hapus pengguna': 'Delete user',
+    'Kata Sandi Diatur Ulang': 'Password Reset',
+    'Tidak ada pengguna pada kategori ini.': 'No users in this category.',
+    'Tidak ada pengguna yang cocok dengan pencarian.': 'No users match the search.',
+    'Belum ada pengguna.': 'No users yet.',
+    'Ubah Nama Profil': 'Edit Profile Name',
+    'Foto pengguna': 'User photo',
+    'Silakan login dengan nama pengguna & kata sandi Admin terlebih dahulu untuk mengakses menu Master Data.': 'Please sign in with an admin username & password to open Master Data.',
+    'Login PIN sudah tidak digunakan. Silakan login dengan nama pengguna & kata sandi di menu Profil.': 'PIN login is no longer used. Please sign in with your username & password in Profile.',
+    'Nama pengguna tidak ditemukan!': 'Username not found!',
+    'Mohon isi nama pengguna dan kata sandi terlebih dahulu.': 'Please enter the username and password first.',
+    'Nama pengguna target tidak ditemukan.': 'Target username not found.',
+    'Gagal menghapus pengguna.': 'Could not delete the user.',
+    'Pengguna tidak ditemukan!': 'User not found!',
+    'Nama pengguna 3–30 karakter, hanya huruf, angka, titik, garis bawah, atau strip.': 'Username 3–30 characters: letters, numbers, dot, underscore or dash only.',
+    'Gagal menambahkan pengguna.': 'Could not add the user.',
+    'Gagal mengubah status pengguna.': 'Could not change the user status.',
+    'Jika nama pengguna terdaftar, permintaan atur ulang kata sandi telah diteruskan ke Master Admin.': 'If the username is registered, the password reset request has been forwarded to the Master Admin.',
+    'Gagal mengatur ulang kata sandi.': 'Could not reset the password.',
+    'Gagal memuat daftar pengguna.': 'Could not load the user list.',
+    'Tidak ada pengguna.': 'No users.',
+    'Kata sandi tidak boleh memuat nama pengguna.': 'The password must not contain the username.',
+  });
   function pola(re, fn) { P.push([re, fn]); }
   function T(s) { return trInti(s); }
   pola(/^Menampilkan ([\d.,–-]+) dari ([\d.,]+) (transaksi|unit|karyawan|stiker|tipe|lokasi|baris|data|user)(.*)$/, function (m, a, b, c, d) {
@@ -11756,6 +11840,17 @@
   pola(/^Ubah status aktif\/nonaktif user \x27(.+)\x27\?$/, "Change the active/inactive status of user '$1'?"); pola(/^Status user \x27(.+)\x27 berhasil diubah\.$/, "User '$1' status changed.");
   pola(/^User \x27(.+)\x27 berhasil dihapus\.$/, "User '$1' deleted."); pola(/^Keluarkan akun Anda dari \x22(.+)\x22\? Perangkat itu harus login ulang\.$/, 'Sign your account out of "$1"? That device will need to sign in again.');
   pola(/^Password untuk \x27(.+)\x27 berhasil di-reset\. Password sementara: (.+)$/, "Password for '$1' was reset. Temporary password: $2");
+  // [Fase 60] kalimat konfirmasi & pesan baru
+  pola(/^Hapus unit (.+) dari Master Unit\?$/, 'Delete unit $1 from Master Unit?'); pola(/^Hapus standar dealer (.+)\?$/, 'Delete dealer standard $1?');
+  pola(/^Hapus akun (.+) secara permanen\?$/, 'Permanently delete the account $1?');
+  pola(/^Ubah status aktif\/nonaktif pengguna \x27(.+)\x27\?$/, "Change the active/inactive status of user '$1'?"); pola(/^Status pengguna \x27(.+)\x27 berhasil diubah\.$/, "User '$1' status changed.");
+  pola(/^Pengguna \x27(.+)\x27 berhasil dihapus[.!]$/, "User '$1' deleted.");
+  pola(/^Atur ulang kata sandi pengguna \x27(.+)\x27\? Sistem akan membuat kata sandi sementara acak\.$/, "Reset the password of user '$1'? The system will create a random temporary password.");
+  pola(/^Kata sandi (\S+) berhasil diatur ulang\. Kata sandi sementara: (\S+) — sampaikan ke pengguna dan minta segera menggantinya\.$/, 'The password for $1 was reset. Temporary password: $2 — give it to the user and ask them to change it right away.');
+  pola(/^Nama pengguna \x27(.+)\x27 sudah digunakan\. Pilih nama pengguna lain!$/, "The username '$1' is already in use. Please choose another one!");
+  pola(/^Pengguna \x27(.+)\x27 berhasil ditambahkan! Pengguna akan diminta mengganti kata sandi saat login pertama\.$/, "User '$1' added! They will be asked to change the password on first sign-in.");
+  pola(/^Pengguna (\S+) berhasil (diaktifkan|dinonaktifkan)!$/, function (m, a, b) { return 'User ' + a + ' ' + (b === 'diaktifkan' ? 'activated' : 'deactivated') + '!'; });
+  pola(/^Sapaan pengguna (.+) berhasil diperbarui\.$/, 'Greeting for user $1 updated.'); pola(/^Site Area pengguna \x27(.+)\x27 berhasil diperbarui\.$/, "User '$1' Site Area updated.");
   pola(/^Kata sandi lama belum sesuai\. Sisa (.+) kali percobaan\.$/, 'The old password is not correct. $1 attempts left.');
   pola(/^Demi keamanan, fitur ubah kata sandi dijeda sementara\. Silakan coba lagi dalam ± (.+) menit\.$/, 'For security, password change is paused. Please try again in ± $1 minutes.');
   pola(/^(\d+) akun terdaftar$/, '$1 registered accounts'); pola(/^Sisa percobaan: (.+)$/, 'Attempts left: $1');
@@ -12040,11 +12135,44 @@
         toastTimeout = setTimeout(() => { toastEl.classList.remove('show'); }, 3000);
     }
 
-    function showConfirmModal(message, onConfirmCallback) {
-        document.getElementById('modalGlobalConfirmMessage').textContent = (message === null || message === undefined) ? '' : String(message); // anti-XSS
+    /* [Fase 60 S1] opsi (boleh kosong = tampilan lama: ikon tanya, tombol mint "Ya, Lanjutkan"):
+       { judul, ikon, tombol, ikonTombol, bahaya, sorot, catatan }
+       bahaya → ikon & tombol merah + baris "Tindakan ini tidak dapat dibatalkan." (opsi.catatan: baris tambahan sebelum itu)
+       sorot → potongan teks (mis. nama akun) yang ditebalkan. Semua teks tetap ditulis lewat textContent (anti-XSS). */
+    function showConfirmModal(message, onConfirmCallback, opsi) {
+        opsi = opsi || {};
+        const tr = (s) => (window.I18N && typeof I18N.tr === 'function') ? I18N.tr(s) : s;
+        const msgEl = document.getElementById('modalGlobalConfirmMessage');
+        const teks = (message === null || message === undefined) ? '' : String(message);
+        msgEl.textContent = '';
+        const utama = document.createElement('span');
+        utama.className = 'konfirmasi-utama';
+        const sorot = opsi.sorot ? String(opsi.sorot) : '';
+        const terjemah = sorot ? tr(teks) : teks; // diterjemahkan utuh dulu (bila bahasa Inggris), baru nama ditebalkan
+        const pos = sorot ? terjemah.indexOf(sorot) : -1;
+        if (pos >= 0) {
+            const b = document.createElement('b');
+            b.textContent = sorot;
+            utama.append(terjemah.slice(0, pos), b, terjemah.slice(pos + sorot.length));
+        } else utama.textContent = teks;
+        msgEl.appendChild(utama);
+        const baris = [].concat(opsi.catatan || [], (opsi.bahaya && opsi.catatan !== false) ? ['Tindakan ini tidak dapat dibatalkan.'] : []).filter(Boolean);
+        baris.forEach((c) => { const s = document.createElement('span'); s.className = 'konfirmasi-catatan'; s.textContent = String(c); msgEl.appendChild(s); });
+        const modalKonf = document.getElementById('modalGlobalConfirm');
+        const ikonJudul = modalKonf.querySelector('.modal-title i'), teksJudul = modalKonf.querySelector('.modal-title span');
+        if (ikonJudul) ikonJudul.className = opsi.ikon || (opsi.bahaya ? 'fa fa-trash-alt text-danger' : 'fa fa-question-circle text-warning');
+        if (teksJudul) teksJudul.textContent = opsi.judul || 'Konfirmasi Tindakan';
         const btnAction = document.getElementById('btnConfirmAction');
-        const newBtn = btnAction.cloneNode(true);
+        const newBtn = btnAction.cloneNode(false);
         btnAction.parentNode.replaceChild(newBtn, btnAction);
+        newBtn.classList.toggle('btn-bahaya', !!opsi.bahaya);
+        if (opsi.bahaya || opsi.ikonTombol) {
+            const ib = document.createElement('i');
+            ib.className = (opsi.ikonTombol || 'fa fa-trash-alt') + ' me-1';
+            ib.setAttribute('aria-hidden', 'true');
+            newBtn.appendChild(ib);
+        }
+        newBtn.appendChild(document.createTextNode(opsi.tombol || 'Ya, Lanjutkan'));
         
         newBtn.addEventListener('click', function() {
             const modalEl = document.getElementById('modalGlobalConfirm');
@@ -12477,7 +12605,7 @@
         if ((back || spike) && meterSpikeConfirmedFor !== String(payload.hmKm)) {
             meterSpikeConfirmedFor = String(payload.hmKm);
             $('#anomalyWarningBox').removeClass('d-none');
-            $('#anomalyWarningMsg').html(escapeHtml(back ? meterBackMessage(back) : meterSpikeMessage(spike)) + '<br>Bila angka sudah benar, tekan <b>Simpan Transaksi</b> sekali lagi.');
+            $('#anomalyWarningMsg').html(escapeHtml(back ? meterBackMessage(back) : meterSpikeMessage(spike)) + '<br>Bila angka sudah benar, tekan <b>Simpan</b> sekali lagi.');
             return;
         }
 
@@ -12486,7 +12614,7 @@
         try {
             await saveTransactionToVault(payload);
             
-            $('#btnSubmitScanFill').prop('disabled', false).html('<i class="fa fa-paper-plane me-1"></i>Simpan Transaksi');
+            $('#btnSubmitScanFill').prop('disabled', false).html('<i class="fa fa-paper-plane me-1"></i>Simpan');
             $('#modalScanToFill').modal('hide');
             showToast("Transaksi berhasil disimpan ke Local Vault!", "success");
 
@@ -12496,7 +12624,7 @@
                 loadLiveDashboardData();
             }
         } catch (err) {
-            $('#btnSubmitScanFill').prop('disabled', false).html('<i class="fa fa-paper-plane me-1"></i>Simpan Transaksi');
+            $('#btnSubmitScanFill').prop('disabled', false).html('<i class="fa fa-paper-plane me-1"></i>Simpan');
             $('#scanAlertMsg').removeClass('d-none alert-info alert-success').addClass('alert-danger').text('Gagal menyimpan transaksi: ' + err);
         }
     }
@@ -13272,11 +13400,9 @@ function validateGranularityOptions() {
   
   // Proteksi: Tgl Awal tidak boleh lebih besar dari Tgl Akhir
   if (d1 > d2) {
-      if(typeof showToast === 'function') {
-          showToast("Tanggal Awal tidak boleh mendahului Tanggal Akhir!", "error");
-      } else {
-          alert("Tanggal Awal tidak boleh mendahului Tanggal Akhir!");
-      }
+      // [Fase 60 S2] pop-up aplikasi (bukan jendela bawaan browser)
+      if (typeof showAlertModal === 'function') showAlertModal('Tanggal awal tidak boleh setelah tanggal akhir. Silakan periksa kembali.', 'Periksa Tanggal', 'tanggal');
+      else if (typeof showToast === 'function') showToast('Tanggal awal tidak boleh setelah tanggal akhir. Silakan periksa kembali.', 'warning');
       
       const todayStr = new Date().toISOString().split('T')[0];
       document.getElementById('inputTglAwal').value = todayStr;
@@ -15420,6 +15546,9 @@ document.addEventListener('DOMContentLoaded', function() {
             } else if (type === 'info') {
                 if (headerIcon) headerIcon.className = 'fa fa-info-circle text-info';
                 if (bodyIcon) bodyIcon.className = 'fa fa-clock text-info fa-3x mb-2';
+            } else if (type === 'tanggal') { // [Fase 60 S2] masalah isian tanggal
+                if (headerIcon) headerIcon.className = 'fa fa-calendar-alt text-warning';
+                if (bodyIcon) bodyIcon.className = 'fa fa-calendar-times text-warning fa-3x mb-2';
             } else if (type === 'success') {
                 if (headerIcon) headerIcon.className = 'fa fa-check-circle text-success';
                 if (bodyIcon) bodyIcon.className = 'fa fa-user-check text-success fa-3x mb-2';
@@ -15506,7 +15635,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
                 setTimeout(() => {
                     if (typeof switchTab === 'function') switchTab('PROFIL', btn);
-                    showAlertModal("Silakan Login dengan Username & Password Admin terlebih dahulu untuk mengakses menu Master Data.", "Akses Terbatas", "lock");
+                    showAlertModal("Silakan login dengan nama pengguna & kata sandi Admin terlebih dahulu untuk mengakses menu Master Data.", "Akses Terbatas", "lock");
                 }, 200);
                 return;
             }
@@ -15543,7 +15672,7 @@ document.addEventListener('DOMContentLoaded', function() {
            Fungsi & elemen modal dipertahankan (ID/onclick terkunci), tetapi kini hanya mengarahkan
            pengguna ke login Username + Password di Tab Profil. */
         function verifyAdminPin() {
-            showPinError('Login PIN sudah tidak digunakan. Silakan login dengan Username & Password di menu Profil.');
+            showPinError('Login PIN sudah tidak digunakan. Silakan login dengan nama pengguna & kata sandi di menu Profil.');
         }
 
         function showPinError(customMsg) {
