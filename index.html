@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <!-- [Fase 8] Versi GitHub Pages: adaptor google.script.run → API Apps Script /exec -->
     <script>window.AB_FUEL_API_URL = "https://script.google.com/macros/s/AKfycby8CA01xy7WNR1mBk8DDeHZVkokSHg0293wS74LH_5ZUG9panRtLetD4vbjUQkBdSl2/exec";</script>
-    <script src="./gas-adapter.js?v=1be14151cb"></script>
-    <script src="./pages-offline-ui.js?v=1be14151cb" defer></script>
-    <script src="./pages-install.js?v=1be14151cb" defer></script>
+    <script src="./gas-adapter.js?v=3573d4d02b"></script>
+    <script src="./pages-offline-ui.js?v=3573d4d02b" defer></script>
+    <script src="./pages-install.js?v=3573d4d02b" defer></script>
     <title>AB - Fuel Management System</title>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 
@@ -3871,6 +3871,10 @@
     .v7-menu-item--lang:active { background: transparent; }
     .bahasa-seg--mini { flex-shrink: 0; padding: 2px; gap: 2px; }
     .bahasa-seg--mini .bahasa-btn { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.06em; padding: 3px 9px; }
+
+    /* ===== [Fase 54] Kartu Tren Konsumsi: label periode grafik (G1) + catatan mini-stat (G2/G3) ===== */
+    .trend-period { display: flex; width: max-content; max-width: 100%; margin-top: 6px; }
+    #trendStatAvgNote:empty { display: none; }
 </style>
 
 
@@ -4190,14 +4194,16 @@
                     <div>
                         <h6 class="dash-card-title">Tren Konsumsi BBM Site</h6>
                         <span class="dash-card-sub">Liter per periode filter · area hijau = total site, garis = tiap kelompok unit</span>
+                        <!-- [Fase 54 G1] periode & lokasi grafik (bisa berbeda dari periode KPI) -->
+                        <span class="audit-period trend-period" id="trendPeriodText" title="Periode & lokasi grafik tren"><i class="fa fa-calendar-alt me-1" aria-hidden="true"></i>–</span>
                     </div>
                     <div class="dash-card-tools">
                         <!-- Toggle seri grafik (presentasi saja; v7FocusTrendSeries). [Fase 21] titik warna = warna seri; + LV/Support -->
                         <div class="segmented-pill" role="group" id="trendSeriesGroup" aria-label="Pilih seri grafik">
                             <button type="button" class="btn active" onclick="v7FocusTrendSeries('all', this)">Semua</button>
-                            <button type="button" class="btn" onclick="v7FocusTrendSeries(2, this)"><span class="series-dot series-dot--site" aria-hidden="true"></span>Site</button>
+                            <button type="button" class="btn" onclick="v7FocusTrendSeries(2, this)"><span class="series-dot series-dot--site" aria-hidden="true"></span>Total Site</button>
                             <button type="button" class="btn" onclick="v7FocusTrendSeries(1, this)"><span class="series-dot series-dot--ab" aria-hidden="true"></span>Alat Berat</button>
-                            <button type="button" class="btn" onclick="v7FocusTrendSeries(0, this)"><span class="series-dot series-dot--dt" aria-hidden="true"></span>Dumptruck</button>
+                            <button type="button" class="btn" onclick="v7FocusTrendSeries(0, this)"><span class="series-dot series-dot--dt" aria-hidden="true"></span>Dump Truck</button>
                             <button type="button" class="btn" onclick="v7FocusTrendSeries(3, this)"><span class="series-dot series-dot--lv" aria-hidden="true"></span>LV/Support</button>
                         </div>
                     </div>
@@ -4207,8 +4213,8 @@
                 </div>
                 <!-- Mini-stat dihitung dari seri "Konsumsi BBM Site" (v7UpdateTrendMiniStats) -->
                 <div class="chart-mini-stats">
-                    <div class="chart-mini-stat"><span class="chart-mini-label">Total periode</span><span class="chart-mini-value" id="trendStatTotal">0 L</span></div>
-                    <div class="chart-mini-stat"><span class="chart-mini-label" id="trendStatAvgLabel">Rata-rata / hari</span><span class="chart-mini-value" id="trendStatAvg">0 L</span></div>
+                    <div class="chart-mini-stat"><span class="chart-mini-label">Total periode</span><span class="chart-mini-value" id="trendStatTotal">0 L</span><span class="chart-mini-delta" id="trendStatSeries">Total Site</span></div>
+                    <div class="chart-mini-stat"><span class="chart-mini-label" id="trendStatAvgLabel">Rata-rata / hari</span><span class="chart-mini-value" id="trendStatAvg">0 L</span><span class="chart-mini-delta" id="trendStatAvgNote"></span></div>
                     <div class="chart-mini-stat"><span class="chart-mini-label">Puncak</span><span class="chart-mini-value" id="trendStatPeak">0 L</span><span class="chart-mini-delta" id="trendStatPeakDate"></span></div>
                     <div class="chart-mini-stat"><span class="chart-mini-label">Terendah</span><span class="chart-mini-value" id="trendStatLow">0 L</span><span class="chart-mini-delta" id="trendStatLowDate"></span></div>
                 </div>
@@ -11244,7 +11250,10 @@
     'Diperbarui:': 'Updated:', 'Tren Konsumsi BBM Site': 'Site Fuel Consumption Trend',
     'Liter per periode filter · area hijau = total site, garis = tiap kelompok unit': 'Litres per filter period · green area = site total, lines = each unit group',
     'Pilih seri grafik': 'Choose chart series', 'Total Site': 'Site Total', 'Alat Berat': 'Heavy Equipment', 'Dump Truck': 'Dump Truck', 'Dumptruck': 'Dump Truck',
-    'LV / Support': 'LV / Support', 'LV/Support': 'LV/Support', 'Total periode': 'Period total', 'Rata-rata / hari': 'Average / day', 'Puncak': 'Peak', 'Terendah': 'Lowest',
+    'LV / Support': 'LV / Support', 'LV/Support': 'LV/Support', 'Total periode': 'Period total', 'Rata-rata / hari': 'Average / day',
+    'Rata-rata / minggu': 'Average / week', 'Rata-rata / bulan': 'Average / month', 'Rata-rata / tahun': 'Average / year', 'Rata-rata / titik': 'Average / point',
+    'tanpa hari ini': 'excl. today', 'tanpa minggu berjalan': 'excl. current week', 'tanpa bulan berjalan': 'excl. current month', 'tanpa tahun berjalan': 'excl. current year',
+    'Periode & lokasi grafik tren': 'Trend chart period & location', 'Puncak': 'Peak', 'Terendah': 'Lowest',
     'Daily': 'Daily', 'Weekly': 'Weekly', 'Monthly': 'Monthly', 'Yearly': 'Yearly', 'Storage Tank Utama': 'Main Storage Tank', 'Stok terhadap kapasitas 16.000 L': 'Stock vs 16,000 L capacity',
     'Min kritis': 'Critical min', 'Kapasitas max': 'Max capacity', 'Estimasi habis': 'Runs out in', 'Rata-rata pemakaian 7 hari:': '7-day average usage:',
     'AMAN': 'SAFE', 'SIAGA': 'ALERT', 'KRITIS': 'CRITICAL', 'PANTAU': 'MONITOR', 'Konsumsi Hari Ini': "Today's Consumption", 'Pengeluaran unit hari ini (WITA)': 'Unit fuel issued today (WITA)',
@@ -13272,6 +13281,8 @@ function renderDashboardUI(data) {
   if (typeof updateDashMapConsumption === 'function') updateDashMapConsumption(data);
   // [Fase 14] Keterangan periode & lokasi pada kartu Audit Deviasi
   if (typeof updateAuditPeriodLabel === 'function') updateAuditPeriodLabel(data);
+  // [Fase 54 G1] Keterangan periode & lokasi pada kartu Tren Konsumsi (periode grafik ≠ periode KPI)
+  if (typeof updateTrendPeriodLabel === 'function') updateTrendPeriodLabel(data);
 
   // 1. KPI DATA
   const todayCons = data.kpiTodayCons || (data.kpi && data.kpi.todayCons) || '0 L';
@@ -13576,6 +13587,34 @@ function updateAuditPeriodLabel(data) {
   const lokasi = (document.getElementById('selectLokasiPit') || {}).value || 'Semua Lokasi';
   el.innerHTML = '<i class="fa fa-calendar-alt me-1" aria-hidden="true"></i>' +
     escapeHtml(fmt(awal, showYear) + ' – ' + fmt(akhir, showYear) + ' · ' + lokasi);
+}
+
+// [Fase 54 G1] "1 Nov – 5 Des · Semua Lokasi" — periode GRAFIK dari server (defaultTglAwal = tglAwalChartStr):
+// bawaan = tgl 1 bulan lalu bila hari ini < tgl 15, selain itu tgl 1 bulan ini; filter kustom = tanggal filter.
+let TREND_TGL_AKHIR = '';
+function updateTrendPeriodLabel(data) {
+  const el = document.getElementById('trendPeriodText');
+  const BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const parse = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+  const now = new Date();
+  TREND_TGL_AKHIR = String((data && data.defaultTglAkhir) || '');
+  if (!el) return;
+  const akhir = parse(TREND_TGL_AKHIR) || now;
+  let awal = parse(data && data.defaultTglAwal);
+  if (!awal) awal = now.getDate() < 15 ? new Date(now.getFullYear(), now.getMonth() - 1, 1) : new Date(now.getFullYear(), now.getMonth(), 1);
+  const fmt = (d, withYear) => d.getDate() + ' ' + BLN[d.getMonth()] + (withYear ? ' ' + d.getFullYear() : '');
+  const showYear = awal.getFullYear() !== akhir.getFullYear() || akhir.getFullYear() !== now.getFullYear();
+  const lokasi = (document.getElementById('selectLokasiPit') || {}).value || 'Semua Lokasi';
+  el.innerHTML = '<i class="fa fa-calendar-alt me-1" aria-hidden="true"></i>' +
+    escapeHtml(fmt(awal, showYear) + ' – ' + fmt(akhir, showYear) + ' · ' + lokasi);
+}
+
+// [Fase 54 G3] Titik terakhir grafik = periode yang masih berjalan bila tanggal akhir = hari ini (WITA)
+function trendPeriodeBerjalan() {
+  if (!TREND_TGL_AKHIR) return false;
+  let hariIni = '';
+  try { hariIni = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Makassar', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { return false; }
+  return TREND_TGL_AKHIR === hariIni;
 }
 
 function renderTableAuditDeviasi(items) {
@@ -14114,12 +14153,18 @@ function v7ReplayChartReveal() {
   [trendChart, supplyChart].forEach(c => { if (c && (c.data.labels || []).length) v7StartReveal(c); });
 }
 
-// Plugin: mini-stat di bawah grafik tren (Total / Rata-rata / Puncak / Terendah) dari seri Site
+// Plugin: mini-stat di bawah grafik tren (Total / Rata-rata / Puncak / Terendah)
+// [Fase 54 G2] mengikuti seri yang dipilih (satu seri tampil → seri itu; "Semua" → Total Site)
+// [Fase 54 G3] periode berjalan (hari/minggu/bulan ini belum selesai) tidak dihitung untuk Rata-rata & Terendah;
+// tetap masuk Total & Puncak, dan tetap tampil di grafik.
 const v7TrendStatsPlugin = {
   id: 'v7TrendStats',
   afterUpdate: function (chart) {
-    const ds = chart.data.datasets[2] || chart.data.datasets[0];
-    const vals = ((ds && ds.data) || []).map(Number).filter(v => !isNaN(v));
+    const semua = chart.data.datasets || [];
+    const tampil = semua.map((d, i) => i).filter(i => semua[i] && !semua[i].hidden);
+    const ds = semua[tampil.length === 1 ? tampil[0] : 2] || semua[0];
+    const raw = ((ds && ds.data) || []).map(Number);
+    const pts = raw.map((v, i) => ({ v: v, i: i })).filter(p => !isNaN(p.v));
     const fmt = (n) => Math.round(n).toLocaleString('id-ID') + ' L';
     const set = (id, n) => {
       const el = document.getElementById(id);
@@ -14127,22 +14172,27 @@ const v7TrendStatsPlugin = {
       const txt = fmt(n);
       if (el.textContent !== txt) animateCountUp(el, txt);
     };
-    if (!vals.length) return;
-    const total = vals.reduce((a, b) => a + b, 0);
-    const peak = Math.max.apply(null, vals), low = Math.min.apply(null, vals);
-    set('trendStatTotal', total);
-    set('trendStatAvg', total / vals.length);
-    set('trendStatPeak', peak);
-    set('trendStatLow', low);
+    const txt = (id, s) => { const el = document.getElementById(id); if (el && el.textContent !== s) el.textContent = s; };
+    txt('trendStatSeries', (ds && ds.label) || 'Total Site');
+    if (!pts.length) return;
+    const berjalan = pts.length > 1 && pts[pts.length - 1].i === raw.length - 1 && trendPeriodeBerjalan();
+    const selesai = berjalan ? pts.slice(0, -1) : pts;
+    const jumlah = (arr) => arr.reduce((s, p) => s + p.v, 0);
+    const pilih = (arr, lebih) => arr.reduce((m, p) => ((lebih ? p.v > m.v : p.v < m.v) ? p : m), arr[0]);
+    const peak = pilih(pts, true), low = pilih(selesai, false);
+    set('trendStatTotal', jumlah(pts));
+    set('trendStatAvg', jumlah(selesai) / selesai.length);
+    set('trendStatPeak', peak.v);
+    set('trendStatLow', low.v);
     // [Fase 21] kapan puncak/terendah terjadi + satuan rata-rata mengikuti granularitas filter
     const labels = chart.data.labels || [];
-    const when = (v) => labels[ds.data.map(Number).indexOf(v)] || '';
-    const txt = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
-    txt('trendStatPeakDate', when(peak));
-    txt('trendStatLowDate', when(low));
+    txt('trendStatPeakDate', String(labels[peak.i] || ''));
+    txt('trendStatLowDate', String(labels[low.i] || ''));
     const per = { daily: 'hari', weekly: 'minggu', monthly: 'bulan', yearly: 'tahun' };
     const g = (typeof CURRENT_GRANULARITY !== 'undefined' && per[String(CURRENT_GRANULARITY).toLowerCase()]) || 'titik';
     txt('trendStatAvgLabel', 'Rata-rata / ' + g);
+    const catatan = { hari: 'tanpa hari ini', minggu: 'tanpa minggu berjalan', bulan: 'tanpa bulan berjalan', tahun: 'tanpa tahun berjalan' };
+    txt('trendStatAvgNote', berjalan ? (catatan[g] || '') : '');
   }
 };
 
@@ -14295,7 +14345,7 @@ function initCharts() {
           { label: 'Dump Truck', data: restore(prev.trend, 0) },
           { label: 'Alat Berat', data: restore(prev.trend, 1) },
           { label: 'Total Site', data: restore(prev.trend, 2) },
-          { label: 'LV / Support', data: restore(prev.trend, 3) }
+          { label: 'LV/Support', data: restore(prev.trend, 3) } // [Fase 54 G4] nama sama dengan tombol
         ]
       },
       plugins: [v7RevealPlugin, v7TrendStatsPlugin],
