@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <!-- [Fase 8] Versi GitHub Pages: adaptor google.script.run → API Apps Script /exec -->
     <script>window.AB_FUEL_API_URL = "https://script.google.com/macros/s/AKfycby8CA01xy7WNR1mBk8DDeHZVkokSHg0293wS74LH_5ZUG9panRtLetD4vbjUQkBdSl2/exec";</script>
-    <script src="./gas-adapter.js?v=955a42fda6"></script>
-    <script src="./pages-offline-ui.js?v=955a42fda6" defer></script>
-    <script src="./pages-install.js?v=955a42fda6" defer></script>
+    <script src="./gas-adapter.js?v=bb52b0e3de"></script>
+    <script src="./pages-offline-ui.js?v=bb52b0e3de" defer></script>
+    <script src="./pages-install.js?v=bb52b0e3de" defer></script>
     <title>AB - Fuel Management System</title>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 
@@ -532,7 +532,7 @@
     .btn-outline-warning { color: var(--status-warning) !important; }
     .btn-secondary:disabled { opacity: 0.6; }
 
-    .btn-xs { padding: 2px 8px; font-size: 0.68rem; border-radius: var(--radius-pill); }
+    .btn-xs { padding: 2px 8px; font-size: 11px; border-radius: var(--radius-pill); }
 
     /* Form controls (inset) */
     .form-control, .form-select, .input-group-text,
@@ -662,11 +662,11 @@
     .brand-mark.sm { width: 36px; height: 36px; font-size: 0.85rem; }
     .brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
     .brand-title { color: var(--sidebar-text-strong); font-weight: 700; font-size: 0.98rem; letter-spacing: -0.02em; }
-    .brand-sub { color: var(--sidebar-text-muted); font-size: 0.68rem; font-weight: 500; }
+    .brand-sub { color: var(--sidebar-text-muted); font-size: 11px; font-weight: 500; }
 
     .sidebar-section-label {
         color: var(--sidebar-text-muted);
-        font-size: 0.6rem; font-weight: 700;
+        font-size: 11px; font-weight: 700;
         letter-spacing: 0.12em; text-transform: uppercase;
         padding: 14px 10px 6px;
     }
@@ -741,10 +741,10 @@
         background: rgba(255, 255, 255, 0.12);
         border: 1px solid rgba(255, 255, 255, 0.14);
         color: var(--sidebar-text-strong);
-        font-size: 0.62rem; font-weight: 700;
+        font-size: 11px; font-weight: 700;
     }
     .nav-lock-badge {
-        font-size: 0.55rem; padding: 3px 8px;
+        font-size: 11px; padding: 3px 8px;
         background: var(--sidebar-danger-bg) !important;
         color: var(--sidebar-danger) !important;
         border: 1px solid rgba(240, 122, 114, 0.22);
@@ -789,7 +789,7 @@
     }
     .sidebar-progress-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; min-height: 18px; }
     .sidebar-progress-title { color: var(--sidebar-text-strong); font-size: 0.78rem; font-weight: 600; }
-    .sidebar-progress-meta { color: var(--sidebar-text-muted); font-size: 0.66rem; font-variant-numeric: tabular-nums; }
+    .sidebar-progress-meta { color: var(--sidebar-text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
     .sidebar-progress-track { height: 4px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.12); overflow: hidden; }
     .sidebar-progress-bar {
         display: block; height: 100%; width: 0%;
@@ -834,7 +834,7 @@
         border-radius: 50%;
     }
     .sidebar-user-name { color: var(--sidebar-text-strong); font-size: 0.8rem; font-weight: 700; }
-    .sidebar-user-role { color: var(--sidebar-text-muted); font-size: 0.68rem; }
+    .sidebar-user-role { color: var(--sidebar-text-muted); font-size: 11px; }
 
     /* PANEL KONTEN UTAMA mengambang */
     .content {
@@ -979,7 +979,7 @@
         border: 1px solid var(--shell-border-strong);
         background: rgba(255, 255, 255, 0.05);
         color: var(--sidebar-text-muted);
-        font-family: inherit; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em;
+        font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
         box-shadow: none;
     }
     .topbar-search:focus-within .topbar-kbd { opacity: 0; }
@@ -1009,7 +1009,7 @@
     .net-status-pill .badge {
         min-width: 26px; height: 26px;
         display: inline-flex; align-items: center; justify-content: center;
-        padding: 0 7px; font-size: 0.66rem;
+        padding: 0 7px; font-size: 11px;
         background: rgba(255, 255, 255, 0.12) !important;
         color: var(--sidebar-text-strong) !important;
     }
@@ -1037,7 +1037,7 @@
     }
     .topbar-avatar[aria-expanded="true"]::after { transform: rotate(-135deg); margin-top: 3px; border-color: var(--sidebar-text-strong); }
     .topbar-avatar-text { flex-direction: column; line-height: 1.2; min-width: 0; }
-    .topbar-avatar-role { font-size: 0.66rem; font-weight: 500; color: var(--sidebar-text-muted); white-space: nowrap; }
+    .topbar-avatar-role { font-size: 11px; font-weight: 500; color: var(--sidebar-text-muted); white-space: nowrap; }
     .topbar-avatar img {
         width: 40px; height: 40px; object-fit: cover; border-radius: 50%;
         background: #4E8F7C;
@@ -1046,7 +1046,7 @@
     }
     .topbar-avatar:hover img { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4), 0 0 0 5px rgba(78, 143, 124, 0.35); }
     .topbar-avatar-name { font-size: 0.8rem; font-weight: 600; color: var(--sidebar-text-strong); }
-    .badge-admin { font-size: 0.58rem; }
+    .badge-admin { font-size: 11px; }
 
     /* PANEL KONTEN — kaca besar bergradasi hijau → amber (video V7) */
     .main-views {
@@ -1112,13 +1112,13 @@
     .kpi-label { color: var(--text-muted); font-size: 0.7rem; margin-bottom: 2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
     .kpi-value-white { color: var(--text-primary); font-size: 1.35rem; font-weight: 800; margin: 0; line-height: 1.2; letter-spacing: -0.02em; }
     .kpi-value-red   { color: var(--brand-text);   font-size: 1.35rem; font-weight: 800; margin: 0; line-height: 1.2; letter-spacing: -0.02em; }
-    .kpi-subtext-muted { color: var(--text-muted); font-size: 0.68rem; margin-top: 2px; display: block; font-weight: 600; }
-    .kpi-subtext-red   { color: var(--brand-text); font-size: 0.68rem; margin-top: 2px; display: block; font-weight: 700; }
+    .kpi-subtext-muted { color: var(--text-muted); font-size: 11px; margin-top: 2px; display: block; font-weight: 600; }
+    .kpi-subtext-red   { color: var(--brand-text); font-size: 11px; margin-top: 2px; display: block; font-weight: 700; }
 
     .stat-trend {
         display: inline-flex; align-items: center; gap: 4px;
         padding: 2px 8px; border-radius: 8px;
-        font-size: 0.66rem; font-weight: 700;
+        font-size: 11px; font-weight: 700;
         background: var(--status-success-bg); color: var(--status-success);
     }
     .stat-trend.is-down { background: var(--status-error-bg); color: var(--status-error); }
@@ -1287,7 +1287,7 @@
         font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
         border-bottom: none !important;
         padding-top: 8px; padding-bottom: 8px;
-        font-size: 0.68rem;
+        font-size: 11px;
         background: transparent;
     }
     .table-clean tbody tr {
@@ -1548,7 +1548,7 @@
 
     /* Elemen form modal Scan-to-Fill & PIN */
     .field-label { color: var(--text-muted); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 4px; }
-    .field-hint { color: var(--text-muted); font-size: 0.66rem; }
+    .field-hint { color: var(--text-muted); font-size: 11px; }
     .pill-input-group { border-radius: var(--radius-pill); overflow: hidden; flex-wrap: nowrap; }
     .pill-input-group .input-group-text { border-radius: var(--radius-pill) 0 0 var(--radius-pill) !important; color: var(--brand-text) !important; }
     .pill-input-group .form-control { border-radius: 0 !important; }
@@ -1622,7 +1622,7 @@
     }
     .mobile-nav-btn {
         display: flex; flex-direction: column; align-items: center; justify-content: center;
-        color: var(--sidebar-text-muted); font-size: 0.62rem; font-weight: 600;
+        color: var(--sidebar-text-muted); font-size: 11px; font-weight: 600;
         background: transparent; border: 1px solid transparent;
         padding: 6px 8px; border-radius: 16px;
         transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
@@ -1643,7 +1643,7 @@
         transition: transform 0.25s var(--ease-spring);
     }
     .mobile-nav-btn.scan-center:active .scan-circle-icon { transform: scale(0.92); }
-    .scan-label { color: var(--sidebar-text-strong); font-weight: 800; font-size: 0.6rem; margin-top: 2px; }
+    .scan-label { color: var(--sidebar-text-strong); font-weight: 800; font-size: 11px; margin-top: 2px; }
     .lock-badge-guest {
         position: absolute; top: 2px; right: calc(50% - 20px);
         font-size: 0.5rem; color: var(--status-error);
@@ -1972,8 +1972,8 @@
     }
     [data-theme="dark"] .live-chip { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.16); color: #EEF4F1; }
     .live-chip .pulse-dot-green { width: 7px; height: 7px; box-shadow: 0 0 0 3px var(--status-success-bg); background: var(--status-success); }
-    .dash-hero-eyebrow { font-size: 0.68rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: inherit; }
-    .dash-hero-sync { font-size: 0.68rem; font-weight: 500; color: inherit; opacity: 0.72; }
+    .dash-hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0; text-transform: none; color: inherit; }
+    .dash-hero-sync { font-size: 11px; font-weight: 500; color: inherit; opacity: 0.72; }
     .dash-hero-sync::before { content: '·'; margin-right: 6px; opacity: 0.6; }
     .dash-hero-title {
         font-size: clamp(1.6rem, 2.7vw, 2.15rem); font-weight: 700; margin: 0 0 6px;
@@ -2027,7 +2027,7 @@
         border: 1px solid var(--border-glass);
         min-width: 0;
     }
-    .chart-mini-label { display: block; font-size: 0.64rem; font-weight: 600; color: var(--text-muted); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chart-mini-label { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .chart-mini-value { display: block; font-size: 0.92rem; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap; }
     .chart-box { position: relative; width: 100%; }
     .chart-box-lg { height: 270px; }
@@ -2038,7 +2038,7 @@
         transform: translate(-50%, -50%);
         text-align: center; pointer-events: none; z-index: 2;
     }
-    .doughnut-center-label { display: block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+    .doughnut-center-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
     .doughnut-center-value { margin: 0; font-size: clamp(0.95rem, 1.4vw, 1.2rem); font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; }
 
     /* Row 2 kanan — Radial Semi-Circle Tank Gauge */
@@ -2085,12 +2085,12 @@
         text-align: center;
         display: flex; flex-direction: column-reverse; gap: 2px; min-width: 0;
     }
-    .gauge-metric-label { font-size: 0.62rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+    .gauge-metric-label { font-size: 11px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
     .gauge-metric-value { font-size: 0.92rem; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
     .gauge-metric #wrapperEstimasi h5, .gauge-metric #tankDaysLeftText { font-size: 0.92rem !important; font-weight: 700 !important; }
     .gauge-foot { margin-top: 10px; font-size: 0.7rem; color: var(--text-muted); text-align: center; }
     /* Chip status (video: "● On pace") */
-    .status-chip.badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; font-size: 0.64rem; letter-spacing: 0.02em; border-radius: var(--radius-pill); }
+    .status-chip.badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; font-size: 11px; letter-spacing: 0.02em; border-radius: var(--radius-pill); }
     .status-chip.badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
     /* Row 3 — Glass StatCard (video: ikon pastel bulat + chip tren, angka besar, label tebal) */
@@ -2173,7 +2173,7 @@
     }
     .v7-limit-select { width: auto !important; min-width: 120px; font-size: 0.78rem !important; cursor: pointer; }
     .v7-legend { display: inline-flex; gap: 6px; flex-wrap: wrap; }
-    .v7-legend .badge { font-size: 0.62rem; }
+    .v7-legend .badge { font-size: 11px; }
 
     .unit-chip {
         display: inline-flex; align-items: center;
@@ -2196,7 +2196,7 @@
     .tier-value { margin: 2px 0 6px; font-size: 2.3rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
     .tier-meta { font-size: 0.72rem; color: var(--text-muted); }
     .tier-tag {
-        font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+        font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
         padding: 4px 10px; border-radius: var(--radius-pill);
         border: 1px solid var(--border-subtle); color: var(--text-muted);
     }
@@ -2205,7 +2205,7 @@
         display: inline-flex; align-items: center; gap: 6px;
         padding: 5px 12px; border-radius: var(--radius-pill);
         background: var(--brand-primary); color: var(--on-brand-primary);
-        font-size: 0.64rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+        font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
         box-shadow: var(--shadow-brand);
     }
     .tier-progress { height: 6px; border-radius: var(--radius-pill); background: var(--bg-inset); overflow: hidden; }
@@ -2262,7 +2262,7 @@
         display: flex; flex-direction: column; gap: 4px;
     }
     .lap-stat--final { border-color: var(--brand-primary); background: var(--brand-soft); }
-    .lap-stat-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.05em; color: var(--text-muted); }
+    .lap-stat-label { font-size: 11px; font-weight: 700; letter-spacing: 0.01em; color: var(--text-muted); } /* [Fase 62 C] 11 px → spasi huruf dirapatkan agar label tidak terlipat 3 baris */
     .lap-stat-value { font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 
     /* Login card */
@@ -2375,7 +2375,7 @@
     }
     .float-input:focus ~ .float-label,
     .float-input:not(:placeholder-shown) ~ .float-label {
-        top: 15px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em; color: var(--brand-text);
+        top: 15px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--brand-text);
     }
     .float-field:focus-within .float-icon { color: var(--brand-text); }
 
@@ -2398,7 +2398,7 @@
     .role-badge {
         background: var(--brand-primary) !important;
         color: var(--on-brand-primary) !important;
-        font-size: 0.66rem; padding: 4px 10px;
+        font-size: 11px; padding: 4px 10px;
     }
     .role-badge--sub {
         background: var(--brand-soft) !important;
@@ -2453,7 +2453,7 @@
     .profil-avatar--xl { width: 92px; height: 92px; }
     .profil-avatar--xl img { box-shadow: 0 0 0 3px var(--bg-surface-solid), 0 0 0 6px var(--brand-primary), 0 14px 30px -12px rgba(6, 14, 10, 0.55); }
     .profil-avatar--xl .profil-avatar-dot { width: 16px; height: 16px; right: 4px; bottom: 4px; box-shadow: 0 0 0 3px var(--brand-soft); }
-    .profil-eyebrow { display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-text); margin-bottom: 2px; }
+    .profil-eyebrow { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-text); margin-bottom: 2px; }
     .profil-name { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
     .profil-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
     .profil-meta-chip {
@@ -2562,7 +2562,7 @@
     }
     .profil-live {
         display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
-        font-size: 0.68rem; font-weight: 800; color: var(--status-success);
+        font-size: 11px; font-weight: 800; color: var(--status-success);
         padding: 4px 10px; border-radius: var(--radius-pill); background: var(--status-success-bg);
     }
     .profil-live-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: profilPulse 1.8s ease-in-out infinite; }
@@ -2606,7 +2606,7 @@
     .user-stat--warn { border-top-color: var(--status-warning); }
     .user-stat--info { border-top-color: var(--brand-text); }
     .user-stat-value { display: block; font-size: 1.25rem; font-weight: 800; color: var(--text-primary); line-height: 1.1; }
-    .user-stat-label { display: block; font-size: 0.66rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.03em; }
+    .user-stat-label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.03em; }
     .profil-search { position: relative; }
     .profil-search .fa { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.8rem; pointer-events: none; }
     .profil-search .form-control { padding-left: 40px; }
@@ -2620,10 +2620,10 @@
     .user-avatar--master { background: var(--brand-primary); color: var(--on-brand-primary); }
     .user-name { font-weight: 700; font-size: 0.86rem; color: var(--text-primary); }
     .user-handle { font-size: 0.72rem; color: var(--text-muted); }
-    .user-last { font-size: 0.66rem; color: var(--text-muted); opacity: 0.85; margin-top: 1px; }
+    .user-last { font-size: 11px; color: var(--text-muted); opacity: 0.85; margin-top: 1px; }
     .user-flag {
         display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: var(--radius-pill);
-        font-size: 0.6rem; font-weight: 800; letter-spacing: 0.02em; vertical-align: middle;
+        font-size: 11px; font-weight: 800; letter-spacing: 0.02em; vertical-align: middle;
         background: var(--brand-soft); color: var(--brand-text);
     }
     .user-flag--warn { background: var(--status-warning-bg); color: var(--status-warning); }
@@ -2631,7 +2631,7 @@
     .status-pill {
         display: inline-flex; align-items: center; gap: 6px;
         padding: 3px 10px; border-radius: var(--radius-pill);
-        font-size: 0.68rem; font-weight: 800;
+        font-size: 11px; font-weight: 800;
     }
     .status-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
     .status-pill--ok { background: var(--status-success-bg); color: var(--status-success); }
@@ -2681,7 +2681,7 @@
     }
 
     /* Badge hak akses (diset syncMasterDataRBACUI) */
-    .role-notice { font-size: 0.68rem; padding: 6px 12px; }
+    .role-notice { font-size: 11px; padding: 6px 12px; }
     .role-notice--master { background: var(--brand-primary) !important; color: var(--on-brand-primary) !important; }
     .role-notice--sub { background: var(--status-warning-bg) !important; color: var(--status-warning) !important; }
     .role-notice--guest { background: var(--bg-elevated) !important; color: var(--text-muted) !important; border: 1px solid var(--border-subtle); }
@@ -2711,7 +2711,7 @@
         background-color: rgba(255, 255, 255, 0.72) !important;
         border: 1px solid rgba(255, 255, 255, 0.8);
         height: 26px; display: inline-flex; align-items: center; padding: 0 12px;
-        font-size: 0.64rem;
+        font-size: 11px;
     }
     [data-theme="dark"] .dash-hero-status .badge { background-color: rgba(255, 255, 255, 0.10) !important; border-color: rgba(255, 255, 255, 0.16); }
 
@@ -2769,7 +2769,7 @@
     .presence-btn:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
     .presence-stack { display: inline-flex; align-items: center; }
     .presence-stack:empty { display: none; }
-    .presence-stack .presence-avatar { width: 28px; height: 28px; font-size: 0.6rem; box-shadow: 0 0 0 2px var(--shell-control); }
+    .presence-stack .presence-avatar { width: 28px; height: 28px; font-size: 11px; box-shadow: 0 0 0 2px var(--shell-control); }
     .presence-stack .presence-avatar + .presence-avatar { margin-left: -9px; }
     .presence-count { display: inline-flex; align-items: center; gap: 6px; }
     .presence-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #6FD0A0; box-shadow: 0 0 0 3px rgba(111, 208, 160, 0.22); }
@@ -2777,7 +2777,7 @@
         position: relative; flex-shrink: 0;
         width: 34px; height: 34px; border-radius: 50%;
         display: inline-flex; align-items: center; justify-content: center;
-        font-size: 0.68rem; font-weight: 800; letter-spacing: 0.02em;
+        font-size: 11px; font-weight: 800; letter-spacing: 0.02em;
         background: var(--brand-soft); color: var(--brand-text);
     }
     .presence-avatar.is-master { background: var(--brand-primary); color: var(--on-brand-primary); }
@@ -2794,7 +2794,7 @@
         background: var(--bg-inset); border: 1px solid var(--border-glass);
     }
     .presence-head strong { display: block; font-size: 0.88rem; color: var(--text-primary); }
-    .presence-head small { display: block; font-size: 0.68rem; color: var(--text-muted); }
+    .presence-head small { display: block; font-size: 11px; color: var(--text-muted); }
     .presence-head-count {
         min-width: 30px; height: 30px; padding: 0 8px; border-radius: var(--radius-pill);
         display: inline-flex; align-items: center; justify-content: center;
@@ -2806,10 +2806,10 @@
     .presence-item:hover { background: var(--bg-inset); }
     .presence-id { display: flex; flex-direction: column; min-width: 0; }
     .presence-name { font-size: 0.82rem; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .presence-meta { font-size: 0.68rem; color: var(--text-muted); }
+    .presence-meta { font-size: 11px; color: var(--text-muted); }
     .presence-self {
         display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: var(--radius-pill);
-        font-size: 0.58rem; font-weight: 800; vertical-align: middle;
+        font-size: 11px; font-weight: 800; vertical-align: middle;
         background: var(--brand-soft); color: var(--brand-text);
     }
     .presence-empty { padding: 14px 10px; font-size: 0.76rem; color: var(--text-muted); text-align: center; }
@@ -2843,7 +2843,7 @@
     .profile-menu-chips { display: flex; gap: 6px; margin-top: 5px; }
     .profile-menu-chips .badge {
         display: inline-flex; align-items: center; gap: 5px;
-        padding: 3px 9px; font-size: 0.58rem; letter-spacing: 0.06em;
+        padding: 3px 9px; font-size: 11px; letter-spacing: 0.06em;
         border-radius: var(--radius-pill);
     }
     .profile-menu-chips .badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
@@ -2870,11 +2870,11 @@
     .v7-menu-item:hover .v7-menu-icon { transform: scale(1.08) rotate(-6deg); }
     .v7-menu-text { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
     .v7-menu-label { font-size: 0.84rem; font-weight: 600; color: var(--text-primary); }
-    .v7-menu-sub { font-size: 0.68rem; font-weight: 500; color: var(--text-muted); }
+    .v7-menu-sub { font-size: 11px; font-weight: 500; color: var(--text-muted); }
     .v7-menu-state {
         flex-shrink: 0;
         padding: 3px 9px; border-radius: var(--radius-pill);
-        font-size: 0.6rem; font-weight: 800; letter-spacing: 0.06em;
+        font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
         background: var(--status-success-bg); color: var(--status-success);
     }
     .v7-menu-state.is-off { background: var(--bg-elevated); color: var(--text-muted); }
@@ -2963,7 +2963,7 @@
         .dash-hero-status .dash-hero-eyebrow { display: none; }       /* titik hijau = live */
         .dash-hero-status .dash-hero-sync { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; opacity: 0.85; }
         .dash-hero-status .dash-hero-sync::before { content: none; }
-        .dash-hero-status #alertBadge { flex-shrink: 0; height: 26px; display: inline-flex; align-items: center; font-size: 0.6rem; padding: 0 10px; }
+        .dash-hero-status #alertBadge { flex-shrink: 0; height: 26px; display: inline-flex; align-items: center; font-size: 11px; padding: 0 10px; }
         .dash-hero-status #alertBadge.d-none { display: none !important; }
         .dash-hero-title { font-size: 1.55rem; margin-bottom: 4px; }
         .dash-hero-sub { font-size: 0.78rem; }
@@ -2981,7 +2981,7 @@
         .dash-filter > #granularityGroup { display: flex; width: 100%; }
         .dash-filter > #granularityGroup > .btn { flex: 1 1 0; padding-left: 4px !important; padding-right: 4px !important; }
         .dash-filter > .dash-filter-actions { display: flex; gap: 8px; margin: 0; }
-        .dash-filter > .dash-filter-actions > .btn:first-child { flex: 1 1 auto; justify-content: center; }
+        .dash-filter > .dash-filter-actions > .btn.btn-brand { flex: 1 1 auto; justify-content: center; } /* [Fase 62 B2] Terapkan kini di kanan */
     }
 
     /* #6 Sesi & Perangkat: daftar semua perangkat yang sedang masuk */
@@ -3000,7 +3000,7 @@
     .profil-session small { display: block; font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
     .profil-session-tag {
         display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: var(--radius-pill);
-        font-size: 0.6rem; font-weight: 800; letter-spacing: 0.04em; vertical-align: 2px;
+        font-size: 11px; font-weight: 800; letter-spacing: 0.04em; vertical-align: 2px;
         background: var(--brand-soft); color: var(--brand-text);
     }
     .profil-session-out { flex-shrink: 0; height: 30px; padding: 0 12px !important; font-size: 0.72rem !important; border-radius: var(--radius-pill) !important; }
@@ -3034,7 +3034,7 @@
     #kartuStokContainer .kpi-stat .kpi-label,
     #kalibrasiContainer .tier-card .kpi-label {
         grid-area: label; margin: 0; order: 0;
-        font-size: 0.66rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+        font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
         color: var(--text-secondary); line-height: 1.25;
     }
     #kartuStokContainer .kpi-stat .kpi-value-white,
@@ -3066,7 +3066,7 @@
     #kalibrasiContainer .tier-card .tier-badge {
         grid-area: tag; justify-self: end;
         padding: 3px 9px; border: 0; box-shadow: none;
-        font-size: 0.56rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+        font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
         background: var(--bg-inset); color: var(--text-muted);
     }
     #kalibrasiContainer .tier-card .tier-badge { background: var(--tone-green-bg); color: var(--tone-green); }
@@ -3094,13 +3094,13 @@
         #kartuStokContainer .kpi-stat .kpi-stat-icon,
         #kalibrasiContainer .tier-card .kpi-stat-icon { width: 26px; height: 26px; border-radius: 8px; font-size: 0.7rem; }
         #kartuStokContainer .kpi-stat .kpi-label,
-        #kalibrasiContainer .tier-card .kpi-label { font-size: 0.58rem; letter-spacing: 0.05em; }
+        #kalibrasiContainer .tier-card .kpi-label { font-size: 11px; letter-spacing: 0.05em; }
         #kartuStokContainer .kpi-stat .kpi-value-white,
         #kartuStokContainer .kpi-stat .kpi-value-red,
         #kalibrasiContainer .tier-card .tier-value { font-size: 1.3rem; margin-top: 4px; }
         #kartuStokContainer .kpi-stat .kpi-stat-foot,
         #kalibrasiContainer .tier-card .tier-meta {
-            font-size: 0.64rem;
+            font-size: 11px;
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
         }
         /* Kartu Kalibrasi sempit: label penuh di baris ikon, chip tag dipindah ke bawah angka */
@@ -3138,10 +3138,10 @@
     .user-stat--ok .user-stat-head i { color: var(--status-success); }
     .user-stat--warn.has-alert .user-stat-head i { color: var(--status-warning); }
     .user-stat--info.has-alert .user-stat-head i { color: var(--brand-text); }
-    .user-stat .user-stat-label { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-stat .user-stat-label { font-size: 11px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .user-stat .user-stat-value { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
     .user-stat--warn.has-alert .user-stat-value { color: var(--status-warning); }
-    .user-stat-foot { display: flex; align-items: center; gap: 8px; min-height: 16px; font-size: 0.66rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-stat-foot { display: flex; align-items: center; gap: 8px; min-height: 16px; font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .user-stat-bar { flex: 1 1 auto; height: 4px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--text-muted) 18%, transparent); overflow: hidden; }
     .user-stat-bar > span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--status-success); transition: width var(--dur-gauge, 0.9s) var(--ease-gauge, ease); }
     @media (max-width: 767.98px) {
@@ -3211,8 +3211,8 @@
     .dash-hero-status { grid-area: status; justify-self: end; align-self: end; margin: 0; flex-wrap: nowrap; }
     .dash-hero-actions { grid-area: actions; justify-self: end; }
     .dash-hero-status .live-chip { height: 22px; padding: 0 10px 0 8px; gap: 6px; }
-    .dash-hero-status .dash-hero-eyebrow, .dash-hero-status .dash-hero-sync { font-size: 0.6rem; }
-    .dash-hero-status #alertBadge { height: 22px; display: inline-flex; align-items: center; padding: 0 9px; font-size: 0.55rem; letter-spacing: 0.04em; }
+    .dash-hero-status .dash-hero-eyebrow, .dash-hero-status .dash-hero-sync { font-size: 11px; }
+    .dash-hero-status #alertBadge { height: 22px; display: inline-flex; align-items: center; padding: 0 9px; font-size: 11px; letter-spacing: 0.04em; }
 
     /* Hero Dashboard — HP: ucapan paling atas, chip IKON SAJA di bawahnya (teks lengkap = tooltip),
        tombol Audio Siren disembunyikan (sudah ada lonceng di top bar) → tersisa tombol Filter. */
@@ -3241,7 +3241,7 @@
         flex-shrink: 0; align-self: flex-start;
         padding: 4px 10px; border-radius: var(--radius-pill);
         background: var(--bg-inset); color: var(--text-secondary);
-        font-size: 0.66rem; font-weight: 700; font-variant-numeric: tabular-nums;
+        font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
     }
     .dash-map-wrap { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--border-subtle); }
     .dash-map { height: 380px; width: 100%; background: var(--bg-inset); }
@@ -3270,7 +3270,7 @@
     .leaflet-control-attribution { font-size: 0.6rem !important; background: rgba(255, 255, 255, 0.72) !important; }
     .dash-map-pop strong { display: block; font-size: 0.86rem; margin-bottom: 2px; }
     .dash-map-pop span { display: block; font-size: 0.74rem; color: var(--text-secondary); }
-    .dash-map-pop small { display: block; font-size: 0.66rem; color: var(--text-muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .dash-map-pop small { display: block; font-size: 11px; color: var(--text-muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
     .dash-map-tip { font-weight: 700; font-size: 0.7rem; border-radius: 8px; }
     @media print { .dash-map-card, .lokasi-picker-map { display: none !important; } }
 
@@ -3305,7 +3305,7 @@
         .dash-v7 .kpi-stat .kpi-value-white,
         .dash-v7 .kpi-stat .kpi-value-red { font-size: 1.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .dash-v7 .kpi-stat .kpi-label { font-size: 0.72rem; }
-        .dash-v7 .kpi-stat .kpi-stat-foot { font-size: 0.62rem; line-height: 1.35; }
+        .dash-v7 .kpi-stat .kpi-stat-foot { font-size: 11px; line-height: 1.35; }
     }
 
     /* HP: pil status jaringan (titik hijau) presisi di tengah saat label tersembunyi & antrean kosong */
@@ -3329,7 +3329,7 @@
     .audit-top-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
     .audit-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .audit-top-unit { font-size: 0.8rem; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .audit-top-chip { flex-shrink: 0; padding: 2px 8px; border-radius: var(--radius-pill); font-size: 0.66rem; font-weight: 800; }
+    .audit-top-chip { flex-shrink: 0; padding: 2px 8px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 800; }
     .audit-top-chip.is-danger { background: var(--status-error-bg); color: var(--status-error); }
     .audit-top-chip.is-warn { background: var(--status-warning-bg); color: var(--status-warning); }
     .audit-top-bar { display: block; height: 3px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--text-muted) 16%, transparent); overflow: hidden; }
@@ -3340,14 +3340,14 @@
     .audit-top-empty.is-ok { color: var(--status-success); font-weight: 600; }
 
     /* [Fase 16] Keterangan kecil di tabel kartu Dashboard (porsi site, keterangan cek meteran, sub-baris pop-up) */
-    .dash-cell-pct { margin-left: 6px; font-size: 0.68rem; font-weight: 600; color: var(--text-secondary); }
+    .dash-cell-pct { margin-left: 6px; font-size: 11px; font-weight: 600; color: var(--text-secondary); }
     .dash-table-card thead th,
     .dash-table-card tbody td.text-end,
     #tbodyMeteranRusak td:first-child { white-space: nowrap; }
     /* Kartu 4 kolom di desktop (≥1200px) sempit: porsi site turun ke baris kecil di bawah liter */
     @media (min-width: 1200px) and (max-width: 1599.98px) {
         #tbodyTopKonsumsi .dash-cell-pct { display: block; margin: 1px 0 0; }
-        #tbodyMeteranRusak .dash-cell-note { max-width: 112px; padding-left: 4px; font-size: 0.68rem; }
+        #tbodyMeteranRusak .dash-cell-note { max-width: 112px; padding-left: 4px; font-size: 11px; }
     }
     .dash-cell-note { max-width: 130px; font-size: 0.72rem; font-weight: 600; color: var(--status-warning); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dash-cell-sub { display: block; margin-top: 2px; font-size: 0.7rem; font-weight: 500; color: var(--text-secondary); white-space: normal; }
@@ -3388,7 +3388,7 @@
     .v7-pager-btn:disabled { opacity: 0.4; cursor: default; }
     .v7-pager-gap { color: var(--text-muted); font-size: 0.74rem; padding: 0 2px; }
     /* Master Unit: teks standar di bawah Kode Tipe & chip status */
-    .unit-std-hint { display: block; margin-top: 4px; font-size: 0.68rem; font-weight: 600; color: var(--text-muted); line-height: 1.3; }
+    .unit-std-hint { display: block; margin-top: 4px; font-size: 11px; font-weight: 600; color: var(--text-muted); line-height: 1.3; }
     .unit-std-hint.is-warn { color: var(--status-warning); }
     /* [Fase 24] Serial No: monospace kecil agar nomor rangka mudah dibaca & dicocokkan */
     .unit-serial { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; letter-spacing: 0.02em; white-space: nowrap; color: var(--text-muted); }
@@ -3417,7 +3417,7 @@
     }
     .ks-unit-group {
         position: sticky; top: -6px; background: var(--modal-solid);
-        font-size: 0.64rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+        font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
         color: var(--text-muted); padding: 8px 10px 4px;
     }
     .ks-unit-opt {
@@ -3426,15 +3426,15 @@
     }
     .ks-unit-opt:hover, .ks-unit-opt.is-active { background: color-mix(in srgb, var(--brand-primary) 16%, transparent); }
     .ks-unit-opt.is-selected { color: var(--brand-primary); }
-    .ks-unit-status { font-size: 0.66rem; font-weight: 700; color: var(--status-warning); }
-    .ks-unit-jenis { margin-left: auto; font-size: 0.66rem; font-weight: 500; color: var(--text-muted); }
+    .ks-unit-status { font-size: 11px; font-weight: 700; color: var(--status-warning); }
+    .ks-unit-jenis { margin-left: auto; font-size: 11px; font-weight: 500; color: var(--text-muted); }
     .ks-unit-empty { padding: 10px; font-size: 0.78rem; color: var(--text-muted); }
     /* [Fase 30] kotak ketik di dalam modal (Nama Operator Scan-to-Fill): modal memotong isi yang keluar → daftar lebih pendek */
     .type-combo .form-control { font-size: 0.8rem; }
     .type-combo-list { max-height: min(232px, 38vh); }
     .unit-stnk.is-soon { color: var(--status-warning); font-weight: 600; }
     .unit-stnk.is-expired { color: var(--status-error); font-weight: 700; }
-    .unit-status { display: inline-block; padding: 2px 8px; border-radius: var(--radius-pill); font-size: 0.66rem; font-weight: 700; background: var(--bg-inset); color: var(--text-secondary); }
+    .unit-status { display: inline-block; padding: 2px 8px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 700; background: var(--bg-inset); color: var(--text-secondary); }
     .unit-status--active { background: var(--status-success-bg); color: var(--status-success); }
     .unit-status--breakdown { background: var(--status-error-bg); color: var(--status-error); }
     /* [Fase 21] Titik warna seri di tombol grafik tren (sama dengan warna area/garis) */
@@ -3446,14 +3446,14 @@
     .series-dot--dt { background: var(--tone-blue); }
     .series-dot--lv { background: var(--tone-rose); }
     /* [Fase 20b] Ringkasan Supplier vs Site: perubahan stok di bawah Stok Akhir — naik hijau / turun kuning */
-    .chart-mini-delta { display: block; margin-top: 1px; font-size: 0.66rem; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: normal; line-height: 1.3; }
+    .chart-mini-delta { display: block; margin-top: 1px; font-size: 11px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: normal; line-height: 1.3; }
     .chart-mini-delta.is-up { color: var(--status-success); }
     .chart-mini-delta.is-down { color: var(--status-warning); }
     .audit-period {
         align-self: flex-start; display: inline-flex; align-items: center;
         padding: 3px 10px; border-radius: var(--radius-pill);
         background: var(--bg-inset); color: var(--text-secondary);
-        font-size: 0.64rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+        font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
     }
 
     /* Peta: tombol muat ulang / tampilkan semua lokasi (di bawah pilihan Satelit/Jalan) */
@@ -3498,7 +3498,7 @@
 
         /* Form input 2 kolom: label ringkas satu baris, kontrol setinggi seragam */
         #masterDataContainer .v7-form-grid { --bs-gutter-x: 10px; --bs-gutter-y: 10px; }
-        #masterDataContainer .v7-form-grid .field-label { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.6rem; letter-spacing: 0.04em; margin-bottom: 4px; }
+        #masterDataContainer .v7-form-grid .field-label { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; letter-spacing: 0.04em; margin-bottom: 4px; }
         #masterDataContainer .v7-form-grid .form-control,
         #masterDataContainer .v7-form-grid .form-select { height: 36px; }
         #masterDataContainer .v7-form-grid > .col-12.d-flex .btn { height: 38px; }
@@ -3697,7 +3697,7 @@
     #sidebarTankCard:focus-visible { outline: 2px solid #6EE7BE; outline-offset: 2px; }
     #sidebarTankCard .sidebar-progress-title { display: inline-flex; align-items: center; gap: 7px; }
     .sidebar-tank-dot { display: none; width: 7px; height: 7px; border-radius: 50%; flex: none; }
-    .sidebar-tank-chip { font-size: 0.56rem; font-weight: 800; letter-spacing: 0.06em; padding: 2px 7px; border-radius: var(--radius-pill); }
+    .sidebar-tank-chip { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; padding: 2px 7px; border-radius: var(--radius-pill); }
     .sidebar-tank-foot { display: flex; justify-content: space-between; gap: 6px; margin-top: 8px; }
     .sidebar-tank-foot:has(#sidebarTankDays:empty) { justify-content: flex-start; }
     #sidebarTankCard[data-level] .sidebar-tank-dot { display: inline-block; }
@@ -3746,7 +3746,7 @@
     #tbodyAdminMaster tr.db-row-baru > td:first-child { box-shadow: inset 3px 0 0 var(--brand-primary); }
     .db-baru-tag {
         display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: var(--radius-pill);
-        font-size: 0.56rem; font-weight: 800; letter-spacing: 0.05em; vertical-align: 1px;
+        font-size: 11px; font-weight: 800; letter-spacing: 0.05em; vertical-align: 1px;
         background: var(--bg-surface-solid); color: var(--brand-text); border: 1px solid var(--brand-primary);
     }
 
@@ -3770,9 +3770,9 @@
     .lp-donut-box { position: relative; width: 150px; height: 150px; flex: none; }
     .lp-donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
     .lp-donut-center strong { font-size: 1.02rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text-primary); }
-    .lp-donut-center span { font-size: 0.66rem; color: var(--text-muted); }
+    .lp-donut-center span { font-size: 11px; color: var(--text-muted); }
     .lp-table-wrap { width: 100%; overflow-x: auto; }
-    .lp-table th { font-size: 0.64rem; letter-spacing: 0.05em; white-space: nowrap; }
+    .lp-table th { font-size: 11px; letter-spacing: 0.05em; white-space: nowrap; }
     .lp-table td { font-size: 0.8rem; white-space: nowrap; }
     .lp-table tfoot td { font-weight: 800; background: var(--bg-inset); }
     .lp-dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
@@ -3788,7 +3788,7 @@
     .lp-list li:first-child { border-top: 0; }
     .lp-list li > div { min-width: 0; display: flex; flex-direction: column; }
     .lp-list strong { font-size: 0.82rem; color: var(--text-primary); }
-    .lp-list small { font-size: 0.68rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lp-list small { font-size: 11px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .lp-list-val { font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-primary); }
     .lp-empty { margin: 0; font-size: 0.76rem; color: var(--text-muted); font-style: italic; }
     .lp-unit-wrap { overflow-x: auto; }
@@ -3796,7 +3796,7 @@
     .lp-unit-table td { font-size: 0.78rem; }
     .lp-unit-table th { white-space: normal; vertical-align: bottom; line-height: 1.25; }
     .lp-unit-table td.lp-c-tipe { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
-    .lp-unit-table td .badge { font-size: 0.62rem; }
+    .lp-unit-table td .badge { font-size: 11px; }
 
     @container lpwrap (max-width: 1099.98px) {
         .lp-row2 { grid-template-columns: minmax(0, 1fr); }
@@ -3815,7 +3815,7 @@
             background: var(--bg-inset); border: 1px solid var(--border-subtle);
         }
         .lp-unit-table tbody td { display: flex; flex-direction: column; text-align: left !important; padding: 2px 0 !important; border: 0 !important; white-space: normal; background: transparent !important; }
-        .lp-unit-table tbody td::before { content: attr(data-label); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+        .lp-unit-table tbody td::before { content: attr(data-label); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
         .lp-unit-table tbody td.lp-c-no { display: none; }
         .lp-unit-table tbody td.lp-c-unit { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 8px; font-size: 0.95rem; }
         .lp-unit-table tbody td.lp-c-unit::before { content: none; }
@@ -3870,7 +3870,7 @@
     .v7-menu-item--lang { cursor: default; }
     .v7-menu-item--lang:active { background: transparent; }
     .bahasa-seg--mini { flex-shrink: 0; padding: 2px; gap: 2px; }
-    .bahasa-seg--mini .bahasa-btn { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.06em; padding: 3px 9px; }
+    .bahasa-seg--mini .bahasa-btn { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; padding: 3px 9px; }
 
     /* ===== [Fase 54] Kartu Tren Konsumsi: label periode grafik (G1) + catatan mini-stat (G2/G3) ===== */
     .trend-period { display: flex; width: max-content; max-width: 100%; margin-top: 6px; }
@@ -3884,7 +3884,7 @@
     .tren-batang .series-dot--site { background: var(--text-secondary); }
     /* [Fase 58] chip sapaan di Kelola User + contoh sapaan di modal */
     .user-flag--sapaan { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border-subtle); background: var(--brand-soft);
-        color: var(--brand-text); cursor: pointer; font: inherit; font-size: 0.62rem; font-weight: 700; }
+        color: var(--brand-text); cursor: pointer; font: inherit; font-size: 11px; font-weight: 700; }
     .user-flag--sapaan.is-kosong { background: transparent; color: var(--text-muted); border-style: dashed; }
     .user-flag--sapaan:hover, .user-flag--sapaan:focus-visible { border-color: var(--brand-primary); }
     .sapaan-contoh { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--bg-inset); }
@@ -3921,6 +3921,73 @@
         .table-clean td .btn.btn-xs { width: 36px; height: 36px; min-height: 36px; padding: 0; font-size: 0; border-radius: 12px; }
         .table-clean td .btn.btn-xs i { font-size: 0.9rem; margin: 0 !important; }
     }
+
+    /* [Fase 62] Kartu Tangki Utama Varian B — 4 kotak info mengisi rongga bawah (data yang sudah ada) */
+    #tankContainer { display: flex; flex-direction: column; }
+    .tk-info { margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .tk-row { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 14px; background: var(--bg-inset); border: 1px solid var(--border-glass); min-width: 0; }
+    .tk-row > i { width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.74rem; flex: 0 0 26px;
+        background: color-mix(in srgb, var(--brand-primary) 16%, transparent); color: var(--brand-primary); }
+    .tk-row.is-merah > i { background: color-mix(in srgb, var(--status-error) 16%, transparent); color: var(--status-error); }
+    .tk-row.is-kuning > i, .tk-row.is-emas > i { background: color-mix(in srgb, var(--status-warning) 18%, transparent); color: var(--status-warning); }
+    .tk-row > div { display: flex; flex-direction: column; min-width: 0; }
+    .tk-row span { font-size: 11px; color: var(--text-muted); line-height: 1.3; }
+    .tk-row b { font-size: 0.82rem; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tk-row.is-merah b { color: var(--status-error); }
+    /* kartu sempit (HP, layar ±1366): ikon kotak disembunyikan agar angka tampil utuh */
+    #tankContainer { container: tankcard / inline-size; }
+    @container tankcard (max-width: 379.98px) {
+        .tk-row { padding: 8px 12px; }
+        .tk-row > i { display: none; }
+    }
+
+    /* [Fase 62 B2] tinggi tombol di halaman seragam 38 px (pop-up 44 px; tombol kecil di judul kartu, tabel, pilihan bersegmen & nomor halaman tetap ringkas) */
+    .tab-view .btn.btn-sm:not(.btn-xs):not(.v7-pager-btn):not(.dash-card-head .btn):not(td .btn):not(.segmented-pill .btn):not(.btn-group .btn):not(#masterDataContainer .v7-section-head .btn):not(.dash-hero-actions .btn) {
+        min-height: 38px; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .tab-view .btn.btn-sm.d-none { display: none !important; }
+    /* [Fase 62 B3] nomor halaman 36 px; pilihan "Baris" & kotak isian filter/formulir 38 px = setinggi tombol (B2) agar satu baris rata */
+    .v7-pager-btn { min-width: 36px; height: 36px; }
+    .dash-filter-input, .v7-limit-select, .v7-filter-card .form-control, .v7-filter-card .form-select { min-height: 38px; }
+    .lp-filter .form-control, .lp-filter .form-select, .lp-filter .lp-f-actions > .btn { height: 38px; }
+    #masterDataContainer .v7-form-grid .form-control, #masterDataContainer .v7-form-grid .form-select { height: 38px; }
+
+    /* [Fase 62 B6] sub-menu Master Data yang tidak muat: ujung memudar sebagai tanda bisa digeser (sama dg kartu Tren) */
+    .master-switcher.bisa-geser { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
+    .master-switcher.bisa-geser.sudah-geser { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 44px), transparent); }
+    .master-switcher.sudah-geser:not(.bisa-geser) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px); mask-image: linear-gradient(90deg, transparent, #000 36px); }
+
+    /* [Fase 62 D Varian A] tabel lebar di HP: judul kolom 1 baris, kolom pertama tetap di kiri, ujung kanan memudar + petunjuk geser */
+    .v7-geser-hint { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-muted); margin: 0 0 6px 2px; }
+    .v7-geser-hint.d-none { display: none !important; }
+    .v7-table-scroll.bisa-geser { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+    @media (max-width: 767.98px) {
+        .v7-table-scroll .table-clean thead th { white-space: nowrap; }
+        .v7-table-scroll .table-clean td.tabular-nums { white-space: nowrap; } /* angka + satuan tidak terlipat ("150 L") */
+        /* left -4px: wadah tabel punya padding 4px → tanpa ini kolom lain "mengintip" di kiri kolom terkunci */
+        .v7-table-scroll:not(.kolom1-bebas) .table-clean tbody td:first-child:not([colspan]) { position: sticky; left: -4px; z-index: 1; background: var(--bg-surface-solid); }
+        .v7-table-scroll:not(.kolom1-bebas) .table-clean thead th:first-child { left: -4px; z-index: 3; }
+        #viewKalibrasi .v7-table-foot .v7-limit-select { width: auto !important; } /* [Fase 62 S6] pilihan Baris ringkas, sama dg Master Data */
+    }
+
+    /* [Fase 62 F] tombol bawah pop-up seragam: 1 tombol = rata kanan di komputer & selebar penuh di HP;
+       2 tombol = Batal kiri, aksi kanan, sama lebar */
+    .modal-content .modal-footer:not(.justify-content-center) { justify-content: flex-end; }
+    .modal-content .modal-footer:has(> .btn + .btn) { justify-content: space-between; }
+    .modal-content .modal-footer:has(> .btn + .btn) > .btn { flex: 1 1 0; min-width: 0; padding: 0 12px !important; white-space: nowrap; }
+    @media (max-width: 767.98px) { .modal-content .modal-footer > .btn { flex: 1 1 0; } }
+
+    /* [Fase 62 S5] Kartu Stok: Cetak / PDF di bawah isian — rata kanan di komputer, selebar penuh di HP */
+    @media (max-width: 767.98px) { .ks-print-col > .v7-print-btn { width: 100%; } }
+
+    /* [Fase 62 S8] pesan data kosong seragam: ikon + kalimat bertitik, tetap di tengah layar walau tabel lebar (tidak terpotong di HP) */
+    .table-clean tbody td.v7-kosong-td { padding: 0 !important; text-align: center; white-space: normal; }
+    .v7-kosong { position: sticky; left: 0; width: calc(100vw - 96px); max-width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px;
+        padding: 22px 10px; color: var(--text-muted); white-space: normal; text-align: center; font-size: 0.8rem; }
+    .v7-kosong > i { font-size: 1.3rem; opacity: .7; }
+
+    /* [Fase 62 C] huruf terkecil 11 px — lencana Bootstrap (0,75em) di tabel sempat 9,4 px */
+    .badge { font-size: max(11px, 0.75em); }
 </style>
 
 
@@ -4184,7 +4251,7 @@
                 <span id="alertBadge" class="badge bg-danger glow-alert">ADA ANOMALI</span>
             </div>
             <h2 class="dash-hero-title"><span id="dashGreetingText">Selamat Datang</span>, <span id="dashGreetingName" class="text-brand">Tamu</span></h2>
-            <p class="dash-hero-sub mb-0"><span id="dashGreetingDate">Memuat waktu WITA...</span></p>
+            <p class="dash-hero-sub mb-0"><span id="dashGreetingDate">Memuat…</span></p>
         </div>
         <div class="dash-hero-actions">
             <button class="btn btn-sm btn-ghost px-3" onclick="toggleFilterPanel()">
@@ -4220,12 +4287,13 @@
                 <button type="button" class="btn btn-outline-danger btn-granularity" id="btnGranMonthly" onclick="setChartGranularity('monthly', this)">Monthly</button>
                 <button type="button" class="btn btn-outline-danger btn-granularity" id="btnGranYearly" onclick="setChartGranularity('yearly', this)">Yearly</button>
             </div>
+            <!-- [Fase 62 B2] tombol ulang (ikon) selalu di kiri, tombol utama di kanan — sama dg formulir Master Data & pop-up -->
             <div class="dash-filter-actions">
-                <button class="btn btn-sm btn-brand px-3" onclick="applyDashboardFilter()">
-                    <i class="fa fa-check me-1"></i> <span>Terapkan</span>
-                </button>
                 <button class="btn btn-sm btn-ghost px-3" onclick="resetDashboardFilter()" title="Reset Filter">
                     <i class="fa fa-undo"></i>
+                </button>
+                <button class="btn btn-sm btn-brand px-3" onclick="applyDashboardFilter()">
+                    <i class="fa fa-check me-1"></i> <span>Terapkan</span>
                 </button>
             </div>
         </div>
@@ -4349,7 +4417,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="gauge-foot">Rata-rata pemakaian 7 hari: <span id="tankAvgConsText" class="fw-bold">0 L/Hari</span></div>
+                <!-- [Fase 62] Varian B: 4 info tambahan (data yang sudah ada) mengisi rongga bawah kartu; #tankAvgConsText dipindah ke kotak ke-4 -->
+                <div class="tk-info" id="tankInfoGrid">
+                    <div class="tk-row" id="tankInfoHabis"><i class="fa fa-hourglass-half" aria-hidden="true"></i><div><b id="tankHabisText">–</b><span>Perkiraan habis</span></div></div>
+                    <div class="tk-row is-emas" id="tankInfoMasuk"><i class="fa fa-tint" aria-hidden="true"></i><div><b id="tankMasukText">–</b><span>BBM terakhir masuk</span></div></div>
+                    <div class="tk-row"><i class="fa fa-fill-drip" aria-hidden="true"></i><div><b id="tankRuangText">–</b><span>Ruang kosong (bisa diisi)</span></div></div>
+                    <div class="tk-row"><i class="fa fa-chart-line" aria-hidden="true"></i><div><b id="tankAvgConsText">0 L/hari</b><span>Rata-rata 7 hari</span></div></div>
+                </div>
             </div>
         </div>
     </div>
@@ -4419,7 +4493,7 @@
                             <tr><th>#</th><th>KODE UNIT</th><th class="text-end" title="Selisih rata-rata aktual terhadap standar unit">VS STANDAR</th></tr>
                         </thead>
                         <tbody id="tbodyTopIrit">
-                            <tr><td colspan="3" class="text-center text-muted small py-3">Memuat data…</td></tr>
+                            <tr><td colspan="3" class="py-3"><!-- [Fase 62 S7] kotak abu berdenyut saat memuat --><div class="d-flex flex-column gap-3 w-100 px-3"><div class="skeleton-box skel-text w-100"></div><div class="skeleton-box skel-text w-75 mx-auto"></div></div><span class="visually-hidden">Memuat data…</span></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -4441,7 +4515,7 @@
                             <tr><th>#</th><th>KODE UNIT</th><th class="text-end">TOTAL LITER</th></tr>
                         </thead>
                         <tbody id="tbodyTopKonsumsi">
-                            <tr><td colspan="3" class="text-center text-muted small py-3">Memuat data…</td></tr>
+                            <tr><td colspan="3" class="py-3"><!-- [Fase 62 S7] kotak abu berdenyut saat memuat --><div class="d-flex flex-column gap-3 w-100 px-3"><div class="skeleton-box skel-text w-100"></div><div class="skeleton-box skel-text w-75 mx-auto"></div></div><span class="visually-hidden">Memuat data…</span></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -4486,7 +4560,7 @@
                             <tr><th>KODE UNIT</th><th class="text-end">KETERANGAN</th></tr>
                         </thead>
                         <tbody id="tbodyMeteranRusak">
-                            <tr><td colspan="2" class="text-center text-muted small py-3">Memuat data…</td></tr>
+                            <tr><td colspan="2" class="py-3"><!-- [Fase 62 S7] kotak abu berdenyut saat memuat --><div class="d-flex flex-column gap-3 w-100 px-3"><div class="skeleton-box skel-text w-100"></div><div class="skeleton-box skel-text w-75 mx-auto"></div></div><span class="visually-hidden">Memuat data…</span></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -4719,10 +4793,6 @@
                 <h6 class="dash-card-title"><i class="fa fa-sliders-h me-2"></i>Filter Unit &amp; Periode</h6>
                 <span class="dash-card-sub">Pilih unit &amp; rentang tanggal transaksi</span>
             </div>
-            <!-- [Fase 41] Cetak / PDF kartu stok unit terpilih (semua baris periode) -->
-            <button type="button" class="btn btn-sm btn-brand fw-bold px-3 v7-print-btn" onclick="printKartuStok()">
-                <i class="fa fa-print me-1"></i> Cetak / PDF
-            </button>
         </div>
         <div class="row g-2 align-items-end">
             <div class="col-md-4">
@@ -4739,7 +4809,7 @@
                     <div id="kartuStokUnitList" class="ks-unit-list d-none" role="listbox"></div>
                 </div>
                 <select id="selectKartuStokUnit" class="form-select form-select-sm form-pill fw-bold d-none" onchange="applyKartuStokFilter()" aria-hidden="true" tabindex="-1">
-                    <option value="">Memuat Daftar Unit...</option>
+                    <option value="">Memuat…</option>
                 </select>
             </div>
             <div class="col-6 col-md-3">
@@ -4754,12 +4824,20 @@
                 </label>
                 <input type="date" id="inputKartuStokAkhir" class="form-control form-control-sm form-pill tabular-nums" onclick="try{this.showPicker()}catch(e){}">
             </div>
+            <!-- [Fase 62 B2] tombol ulang di kiri, Terapkan di kanan (seragam) -->
             <div class="col-md-2 d-flex gap-2">
+                <button class="btn btn-sm btn-ghost px-3" onclick="resetKartuStokFilter()" title="Reset Filter">
+                    <i class="fa fa-undo"></i>
+                </button>
                 <button class="btn btn-sm btn-brand w-100 fw-bold" onclick="applyKartuStokFilter()">
                     <i class="fa fa-filter me-1"></i> Terapkan
                 </button>
-                <button class="btn btn-sm btn-ghost px-3" onclick="resetKartuStokFilter()" title="Reset Filter">
-                    <i class="fa fa-undo"></i>
+            </div>
+            <!-- [Fase 41] Cetak / PDF kartu stok unit terpilih (semua baris periode)
+                 [Fase 62 S5] dipindah ke bawah isian (pola filter sama dg Kalibrasi & Laporan) -->
+            <div class="col-12 d-flex justify-content-end ks-print-col">
+                <button type="button" class="btn btn-sm btn-brand fw-bold px-3 v7-print-btn" onclick="printKartuStok()">
+                    <i class="fa fa-print me-1"></i> Cetak / PDF
                 </button>
             </div>
         </div>
@@ -4833,7 +4911,7 @@
                     </tr>
                 </thead>
                 <tbody id="tbodyKartuStok" class="text-center">
-                    <tr><td colspan="7" class="text-center text-muted py-4">Memuat data…</td></tr>
+                    <tr><td colspan="7" class="py-4"><!-- [Fase 62 S7] kotak abu berdenyut saat memuat --><div class="d-flex flex-column gap-3 w-100 px-3"><div class="skeleton-box skel-text w-100"></div><div class="skeleton-box skel-text w-75 mx-auto"></div></div><span class="visually-hidden">Memuat data…</span></td></tr>
                 </tbody>
             </table>
         </div>
@@ -4843,8 +4921,9 @@
         <!-- 4. FOOTER KONTROL BARIS -->
         <div class="v7-table-foot">
             <span id="countKartuStokInfo" class="dash-card-sub tabular-nums">Menampilkan 0 transaksi</span>
-            <div class="d-flex align-items-center gap-2">
-                <label class="field-label mb-0" for="selectKartuStokLimit">TAMPILKAN BARIS</label>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <nav id="kartuStokPager" class="v7-pager" aria-label="Halaman Kartu Stok"></nav><!-- [Fase 62 S6] nomor halaman seperti Master Data -->
+                <label class="field-label mb-0" for="selectKartuStokLimit">BARIS</label>
                 <select id="selectKartuStokLimit" class="form-select form-select-sm form-pill v7-limit-select" onchange="changeKartuStokLimit()">
                     <option value="15" selected>15 Baris</option>
                     <option value="30">30 Baris</option>
@@ -4857,6 +4936,7 @@
 
 <script>
     let cachedKartuStokRows = [];
+    let KS_PAGE = 1; // [Fase 62 S6] halaman tabel Kartu Stok
     let LAST_KARTU_STOK_DATA = null; // [Fase 41] data terakhir untuk Cetak / PDF
 
     document.addEventListener('DOMContentLoaded', function() {
@@ -5080,11 +5160,21 @@
 
         // 4. Cache Data Rows & Render Tabel Sesuai Limit
         cachedKartuStokRows = data.rows || [];
+        KS_PAGE = 1;
         renderKartuStokTableRows();
     }
 
     function changeKartuStokLimit() {
+        KS_PAGE = 1;
         renderKartuStokTableRows();
+    }
+
+    // [Fase 62 S6] nomor halaman (renderV7Pager bersama dari Master Data)
+    function goKartuStokPage(p) {
+        KS_PAGE = p;
+        renderKartuStokTableRows();
+        const sc = document.querySelector('#kartuStokContainer .v7-table-scroll');
+        if (sc) sc.scrollTop = 0;
     }
 
     function renderKartuStokTableRows() {
@@ -5093,22 +5183,25 @@
         if (!tbody) return;
 
         if (!cachedKartuStokRows || cachedKartuStokRows.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">Belum ada data untuk periode ini</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="7" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>Belum ada data untuk periode ini.</span></div></td></tr>';
             if (countInfo) countInfo.innerText = 'Menampilkan 0 dari 0 transaksi';
             const nt0 = document.getElementById('ksDashNote'); if (nt0) nt0.classList.add('d-none');
+            const nav0 = document.getElementById('kartuStokPager'); if (nav0) nav0.innerHTML = '';
             return;
         }
 
         const limitVal = document.getElementById('selectKartuStokLimit') ? document.getElementById('selectKartuStokLimit').value : '15';
-        let displayRows = cachedKartuStokRows;
+        const size = limitVal === 'ALL' ? Infinity : (parseInt(limitVal, 10) || 15);
+        const total = cachedKartuStokRows.length, pages = size === Infinity ? 1 : Math.max(1, Math.ceil(total / size));
+        if (KS_PAGE > pages) KS_PAGE = pages;
+        if (KS_PAGE < 1) KS_PAGE = 1;
+        const displayRows = size === Infinity ? cachedKartuStokRows : cachedKartuStokRows.slice((KS_PAGE - 1) * size, KS_PAGE * size);
 
-        if (limitVal !== 'ALL') {
-            const limitNum = parseInt(limitVal, 10);
-            displayRows = cachedKartuStokRows.slice(0, limitNum);
-        }
-
-        if (countInfo) {
-            countInfo.innerText = `Menampilkan ${displayRows.length} dari ${cachedKartuStokRows.length} transaksi`;
+        if (typeof renderV7Pager === 'function') {
+            renderV7Pager({ navId: 'kartuStokPager', infoId: 'countKartuStokInfo', noun: 'transaksi', total: total, pages: pages, page: KS_PAGE, size: size,
+                go: (p) => `onclick="goKartuStokPage(${p})"` });
+        } else if (countInfo) {
+            countInfo.innerText = `Menampilkan ${displayRows.length} dari ${total} transaksi`;
         }
 
         // [Fase 48] sama dengan cetakan: tanggal Indonesia ringkas, meter tanpa satuan (ada di judul kolom),
@@ -5425,7 +5518,7 @@
           </tr>
         </thead>
         <tbody id="tbodyLaporanHarian" class="text-center">
-          <tr><td colspan="7" class="text-center text-muted py-4">Memuat data…</td></tr>
+          <tr><td colspan="7" class="py-4"><!-- [Fase 62 S7] kotak abu berdenyut saat memuat --><div class="d-flex flex-column gap-3 w-100 px-3"><div class="skeleton-box skel-text w-100"></div><div class="skeleton-box skel-text w-75 mx-auto"></div></div><span class="visually-hidden">Memuat data…</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -5434,7 +5527,7 @@
     <div class="v7-table-foot">
       <span id="countLaporanInfo" class="dash-card-sub tabular-nums">Menampilkan 0 dari 0 transaksi</span>
       <div class="d-flex align-items-center gap-2">
-        <label class="field-label mb-0" for="selectLaporanLimit">TAMPILKAN BARIS</label>
+        <label class="field-label mb-0" for="selectLaporanLimit">BARIS</label>
         <select id="selectLaporanLimit" class="form-select form-select-sm form-pill v7-limit-select" onchange="changeLaporanLimit()">
           <option value="15" selected>15 Baris</option>
           <option value="30">30 Baris</option>
@@ -5631,7 +5724,7 @@
     if (!tbody) return;
 
     if (!cachedLaporanRows || cachedLaporanRows.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">Belum ada data untuk tanggal ini</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>Belum ada data untuk tanggal ini.</span></div></td></tr>';
       if (countInfo) countInfo.innerText = "Menampilkan 0 dari 0 transaksi";
       return;
     }
@@ -6073,7 +6166,7 @@
     const C = 'text-center';
     let ut = '<thead><tr><th class="text-start">NO</th><th class="text-start">UNIT</th><th class="text-start">KODE TIPE</th><th class="' + C + '">LOKASI UTAMA</th><th class="' + C + '">PENGISIAN</th><th class="' + C + '">LITER</th><th class="' + C + '">% TOTAL</th><th class="' + C + '">JAM / JARAK KERJA</th><th class="' + C + '">KONSUMSI</th><th class="' + C + '">STANDAR</th><th class="' + C + '">STATUS</th>' +
       (M ? '<th class="' + C + '">LITER VS ' + escapeHtml(lpBulanLalu(b).toUpperCase()) + '</th>' : '') + '</tr></thead><tbody>';
-    if (!us.length) ut += '<tr class="lp-empty-row"><td colspan="' + cols + '" class="text-center text-muted py-4">Belum ada data untuk periode ini</td></tr>';
+    if (!us.length) ut += '<tr class="lp-empty-row"><td colspan="' + cols + '" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>Belum ada data untuk periode ini.</span></div></td></tr>';
     rows.forEach((x, i) => {
       const sat = lpSat(x), dk = sat === 'KM' ? 2 : 1;
       ut += '<tr>' +
@@ -6333,7 +6426,7 @@
   <div>
     <span class="live-chip v7-page-chip"><i class="fa fa-balance-scale"></i><span class="dash-hero-eyebrow">Laporan &amp; Audit</span></span>
     <h2 class="v7-page-title">Audit Kalibrasi Konsumsi BBM</h2>
-    <p class="v7-page-sub">Evaluasi akurasi pengisian solar berdasar benchmark standar dealer</p>
+    <p class="v7-page-sub">Evaluasi akurasi pengisian solar berdasarkan standar dealer</p>
   </div>
 </header>
 
@@ -6448,7 +6541,7 @@
           </tr>
         </thead>
         <tbody id="tbodyKalibrasi" class="text-center">
-          <tr><td colspan="8" class="text-center text-muted py-4">Memuat data…</td></tr>
+          <tr><td colspan="8" class="py-4"><!-- [Fase 62 S7] kotak abu berdenyut saat memuat --><div class="d-flex flex-column gap-3 w-100 px-3"><div class="skeleton-box skel-text w-100"></div><div class="skeleton-box skel-text w-75 mx-auto"></div></div><span class="visually-hidden">Memuat data…</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -6456,8 +6549,9 @@
     <!-- 4. FOOTER KONTROL BARIS -->
     <div class="v7-table-foot">
       <span id="countKalibrasiInfo" class="dash-card-sub tabular-nums">Menampilkan 0 dari 0 unit</span>
-      <div class="d-flex align-items-center gap-2">
-        <label class="field-label mb-0" for="selectKalibrasiLimit">TAMPILKAN BARIS</label>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <nav id="kalibrasiPager" class="v7-pager" aria-label="Halaman Kalibrasi"></nav><!-- [Fase 62 S6] nomor halaman seperti Master Data -->
+        <label class="field-label mb-0" for="selectKalibrasiLimit">BARIS</label>
         <select id="selectKalibrasiLimit" class="form-select form-select-sm form-pill v7-limit-select" onchange="changeKalibrasiLimit()">
           <option value="15" selected>15 Baris</option>
           <option value="30">30 Baris</option>
@@ -6471,6 +6565,7 @@
 
 <script>
   let cachedKalibrasiRows = [];
+  let KAL_PAGE = 1; // [Fase 62 S6] halaman tabel Kalibrasi
   let LAST_KALIBRASI_DATA = null; // [Fase 41] data terakhir untuk Cetak / PDF
 
   /* [Fase 41] Cetak / PDF Audit Kalibrasi — dokumen bersih A4 (semua unit, bukan hanya yang tampil) */
@@ -6569,11 +6664,21 @@
     setKalibrasiTierPct('kalAnomaliBar', 'kalAnomaliPct', parseFloat(data.anomalyCount) || 0, totalNum);
 
     cachedKalibrasiRows = data.rows || [];
+    KAL_PAGE = 1;
     renderKalibrasiTableRows();
   }
 
   function changeKalibrasiLimit() {
+    KAL_PAGE = 1;
     renderKalibrasiTableRows();
+  }
+
+  // [Fase 62 S6] nomor halaman (renderV7Pager bersama dari Master Data)
+  function goKalibrasiPage(p) {
+    KAL_PAGE = p;
+    renderKalibrasiTableRows();
+    const sc = document.querySelector('#kalibrasiContainer .v7-table-scroll');
+    if (sc) sc.scrollTop = 0;
   }
 
   function renderKalibrasiTableRows() {
@@ -6582,21 +6687,24 @@
     if (!tbody) return;
 
     if (!cachedKalibrasiRows || cachedKalibrasiRows.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted py-4">Belum ada data untuk periode ini</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="8" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>Belum ada data untuk periode ini.</span></div></td></tr>`;
       if (countInfo) countInfo.innerText = "Menampilkan 0 dari 0 unit";
+      const nav0 = document.getElementById('kalibrasiPager'); if (nav0) nav0.innerHTML = '';
       return;
     }
 
     const limitVal = document.getElementById('selectKalibrasiLimit') ? document.getElementById('selectKalibrasiLimit').value : '15';
-    let displayRows = cachedKalibrasiRows;
+    const size = limitVal === 'ALL' ? Infinity : (parseInt(limitVal, 10) || 15);
+    const total = cachedKalibrasiRows.length, pages = size === Infinity ? 1 : Math.max(1, Math.ceil(total / size));
+    if (KAL_PAGE > pages) KAL_PAGE = pages;
+    if (KAL_PAGE < 1) KAL_PAGE = 1;
+    const displayRows = size === Infinity ? cachedKalibrasiRows : cachedKalibrasiRows.slice((KAL_PAGE - 1) * size, KAL_PAGE * size);
 
-    if (limitVal !== 'ALL') {
-      const limitNum = parseInt(limitVal, 10);
-      displayRows = cachedKalibrasiRows.slice(0, limitNum);
-    }
-
-    if (countInfo) {
-      countInfo.innerText = `Menampilkan ${displayRows.length} dari ${cachedKalibrasiRows.length} unit`;
+    if (typeof renderV7Pager === 'function') {
+      renderV7Pager({ navId: 'kalibrasiPager', infoId: 'countKalibrasiInfo', noun: 'unit', total: total, pages: pages, page: KAL_PAGE, size: size,
+        go: (p) => `onclick="goKalibrasiPage(${p})"` });
+    } else if (countInfo) {
+      countInfo.innerText = `Menampilkan ${displayRows.length} dari ${total} unit`;
     }
 
     let html = "";
@@ -6694,7 +6802,7 @@
           <label class="field-label" for="adminJam">JAM TRANSAKSI</label>
           <input type="text" id="adminJam" class="form-control form-control-sm tabular-nums" placeholder="08:00" inputmode="decimal" maxlength="5" autocomplete="off" title="Format jam JJ:MM, contoh 08:30 (boleh ketik 0830)">
         </div>
-        <div class="col-6 col-md-2">
+        <div class="col-12 col-md-2"><!-- [Fase 62 E] selebar penuh di HP agar "PENGELUARAN UNIT" tidak terpotong -->
           <label class="field-label" for="adminJenisTx">JENIS TRANSAKSI</label>
           <select id="adminJenisTx" class="form-select form-select-sm" onchange="toggleSuratJalanField()">
             <option value="PENGELUARAN UNIT" selected>PENGELUARAN UNIT</option>
@@ -6718,11 +6826,11 @@
         </div>
         <div class="col-6 col-md-2">
           <label class="field-label" for="adminHmKm">HM / KM UNIT</label>
-          <input type="number" step="0.1" id="adminHmKm" class="form-control form-control-sm tabular-nums" placeholder="0.0">
+          <input type="number" step="0.1" id="adminHmKm" class="form-control form-control-sm tabular-nums" placeholder="0,0">
         </div>
         <div class="col-6 col-md-2">
           <label class="field-label" for="adminLiter">JUMLAH LITER BBM</label>
-          <input type="number" step="0.1" id="adminLiter" class="form-control form-control-sm input-accent fw-bold tabular-nums" placeholder="0.0">
+          <input type="number" step="0.1" id="adminLiter" class="form-control form-control-sm input-accent fw-bold tabular-nums" placeholder="0,0">
         </div>
 
         <!-- display di-toggle toggleSuratJalanField() via style.display -->
@@ -6746,7 +6854,7 @@
         <div class="col-12 col-md-2 d-flex align-items-end ms-auto gap-2">
           <button onclick="resetAdminForm()" class="btn btn-sm btn-ghost px-3" title="Reset Form"><i class="fa fa-undo"></i></button>
           <button onclick="saveAdminForm()" id="btnSaveAdmin" class="btn btn-sm btn-brand flex-grow-1 fw-bold">
-            <i class="fa fa-save me-1"></i> SIMPAN DATA
+            <i class="fa fa-save me-1"></i> Simpan Data
           </button>
         </div>
       </div>
@@ -6760,7 +6868,7 @@
         <div class="d-flex align-items-center gap-2 flex-wrap">
           <div class="input-group input-group-sm modal-search v7-search v7-search--wide">
             <span class="input-group-text"><i class="fa fa-search"></i></span>
-            <input type="text" id="searchDbMaster" class="form-control" placeholder="Cari Kode Unit, Lokasi, Teks..." onkeyup="filterAdminMasterTable()">
+            <input type="text" id="searchDbMaster" class="form-control" placeholder="Cari unit, lokasi, catatan…" onkeyup="filterAdminMasterTable()">
           </div>
           <!-- [Fase 47] Urutan tabel: terakhir diinput (bawaan) | waktu transaksi -->
           <div class="segmented-pill db-sort-switch" role="group" aria-label="Urutan data" id="dbMasterSortGroup">
@@ -7398,7 +7506,7 @@
             </tr>
           </thead>
           <tbody id="tbodyMasterLokasi" class="text-center align-middle">
-            <tr><td colspan="4" class="py-4 text-muted">Memuat…</td></tr>
+            <tr><td colspan="4" class="py-4"><!-- [Fase 62 S7] kotak abu berdenyut saat memuat --><div class="d-flex flex-column gap-3 w-100 px-3"><div class="skeleton-box skel-text w-100"></div><div class="skeleton-box skel-text w-75 mx-auto"></div></div><span class="visually-hidden">Memuat data…</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -7786,7 +7894,7 @@
     DB_MASTER_VIEW = dataToRender || [];
 
     if (!dataToRender || dataToRender.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="11" class="text-center text-muted py-4">Belum ada data yang cocok</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="11" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>Belum ada data yang cocok.</span></div></td></tr>`;
       renderDbMasterPager(0, 0);
       return;
     }
@@ -7854,7 +7962,7 @@
         const kode = ru.kode || val.toUpperCase();
         const sudah = ADMIN_STATUS_CONFIRMED === kode;
         hint.innerHTML = `<i class="fa fa-exclamation-triangle me-1"></i>Unit <b>${escapeHtml(kode)}</b> berstatus <b>${escapeHtml(st.toUpperCase())}</b> di Master Unit — biasanya tidak diisi BBM. Pastikan kode unit sudah benar.` +
-          (onSave && !sudah ? ' Bila memang benar, tekan <b>SIMPAN DATA</b> sekali lagi.' : '');
+          (onSave && !sudah ? ' Bila memang benar, tekan <b>Simpan Data</b> sekali lagi.' : '');
         hint.classList.remove('d-none');
         if (onSave && !sudah) {
           ADMIN_STATUS_CONFIRMED = kode; // tekan SIMPAN kedua (kode sama) → tetap disimpan
@@ -8112,7 +8220,7 @@
       const originalBtnHtml = btn.innerHTML;
       const isNewInsert = (rowIdxVal == 0 || rowIdxVal === "0");
       
-      btn.innerHTML = `<i class="fa fa-spinner fa-spin me-1"></i> MENYIMPAN...`;
+      btn.innerHTML = `<i class="fa fa-circle-notch fa-spin me-1"></i> Menyimpan…`;
       clearAdminMeterCache(); // [Fase 46] riwayat meter berubah → pemeriksaan berikutnya bertanya ulang
 
       // === OPTIMISTIC UI UPDATE UNTUK INPUT BARU ===
@@ -8329,7 +8437,7 @@
 
     const pageRows = masterPageRows('UNIT', dataToRender);
     if (!dataToRender || dataToRender.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="10" class="text-center text-muted py-4">Belum ada data yang cocok</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="10" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>Belum ada data yang cocok.</span></div></td></tr>';
       return;
     }
 
@@ -8447,7 +8555,7 @@
 
     if (typeof google !== 'undefined' && google.script && google.script.run) {
       const btn = document.getElementById('btnSaveUnit');
-      btn.innerHTML = `<i class="fa fa-spinner fa-spin"></i>`;
+      btn.innerHTML = `<i class="fa fa-circle-notch fa-spin"></i>`;
       btn.disabled = true;
 
       google.script.run
@@ -8597,7 +8705,7 @@
     const activeSession = JSON.parse(localStorage.getItem('darkpan_user_session') || '{}');
     const isMasterAdmin = (activeSession.role === 'ADMIN_MASTER' || activeSession.role === 'Master Admin');
     if (!dataToRender || dataToRender.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">Belum ada data yang cocok</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="4" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>Belum ada data yang cocok.</span></div></td></tr>';
       return;
     }
     tbody.innerHTML = dataToRender.map(l => {
@@ -8703,7 +8811,7 @@
   function useMyLocationForLokasi() {
     if (!navigator.geolocation) { showToast('Perangkat ini tidak mendukung GPS/lokasi.', 'warning'); return; }
     const btn = document.getElementById('btnLokasiGps');
-    if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa fa-spinner fa-spin me-1"></i>Mencari lokasi…'; }
+    if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa fa-circle-notch fa-spin me-1"></i>Mencari lokasi…'; }
     const done = () => { if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa fa-crosshairs me-1"></i>Pakai lokasi saya'; } };
     navigator.geolocation.getCurrentPosition(function(pos) {
       document.getElementById('lokasiLat').value = pos.coords.latitude.toFixed(6);
@@ -8731,7 +8839,7 @@
     if ((dataObj.lat === '') !== (dataObj.lng === '')) { showToast("Isi Latitude & Longitude, atau kosongkan keduanya.", "warning"); return; }
     if (!(typeof google !== 'undefined' && google.script && google.script.run)) return;
     const btn = document.getElementById('btnSaveLokasi');
-    btn.innerHTML = `<i class="fa fa-spinner fa-spin"></i>`;
+    btn.innerHTML = `<i class="fa fa-circle-notch fa-spin"></i>`;
     btn.disabled = true;
     google.script.run
       .withSuccessHandler(function(res) {
@@ -8811,7 +8919,7 @@
 
     const pageRows = masterPageRows('QR', dataToRender);
     if (!dataToRender || dataToRender.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">Belum ada data yang cocok</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>Belum ada data yang cocok.</span></div></td></tr>';
       return;
     }
 
@@ -8881,7 +8989,7 @@
 
     if (typeof google !== 'undefined' && google.script && google.script.run) {
       const btn = document.getElementById('btnSaveQR');
-      btn.innerHTML = `<i class="fa fa-spinner fa-spin"></i>`;
+      btn.innerHTML = `<i class="fa fa-circle-notch fa-spin"></i>`;
       btn.disabled = true;
 
       google.script.run
@@ -9007,7 +9115,7 @@
 
     const pageRows = masterPageRows('KARYAWAN', dataToRender);
     if (!dataToRender || dataToRender.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">Belum ada data yang cocok</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>Belum ada data yang cocok.</span></div></td></tr>';
       return;
     }
 
@@ -9073,7 +9181,7 @@
 
     if (typeof google !== 'undefined' && google.script && google.script.run) {
       const btn = document.getElementById('btnSaveKaryawan');
-      btn.innerHTML = `<i class="fa fa-spinner fa-spin"></i>`;
+      btn.innerHTML = `<i class="fa fa-circle-notch fa-spin"></i>`;
       btn.disabled = true;
 
       google.script.run
@@ -9158,7 +9266,7 @@
 
     const pageRows = masterPageRows('DEALER', dataToRender);
     if (!dataToRender || dataToRender.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="11" class="text-center text-muted py-4">Belum ada data yang cocok</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="11" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>Belum ada data yang cocok.</span></div></td></tr>';
       return;
     }
 
@@ -9266,7 +9374,7 @@
 
     if (typeof google !== 'undefined' && google.script && google.script.run) {
       const btn = document.getElementById('btnSaveDealer');
-      btn.innerHTML = `<i class="fa fa-spinner fa-spin"></i>`;
+      btn.innerHTML = `<i class="fa fa-circle-notch fa-spin"></i>`;
       btn.disabled = true;
 
       google.script.run
@@ -9325,7 +9433,7 @@
                 <div class="text-center mb-4">
                     <span class="brand-mark login-mark"><i class="fa fa-gas-pump"></i></span>
                     <h3 class="login-title">Selamat datang kembali</h3>
-                    <p class="dash-card-sub mb-0">Masuk sebagai Sub Admin atau Master Admin site</p>
+                    <p class="dash-card-sub mb-0">Masuk sebagai Master Admin, Sub Admin, atau Viewer</p>
                 </div>
 
                 <!-- PEMBERITAHUAN LOGIN: nada lembut (data-tone: info | warn | lock), diatur setLoginAlert() -->
@@ -10433,7 +10541,7 @@
 
         const btnSave = document.getElementById('btnSaveAvatar');
         btnSave.disabled = true;
-        btnSave.innerHTML = '<i class="fa fa-spinner fa-spin me-1"></i> Menyimpan...';
+        btnSave.innerHTML = '<i class="fa fa-circle-notch fa-spin me-1"></i> Menyimpan…';
 
         if (typeof google !== 'undefined' && google.script && google.script.run) {
             google.script.run
@@ -10799,7 +10907,7 @@
         };
         const rows = list.filter(u => byStat(u) && (!keyword || String(u.username).toLowerCase().includes(keyword) || String(u.fullName).toLowerCase().includes(keyword)));
         if (!rows.length) {
-            tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-4">${list.length ? (USER_STAT_FILTER !== 'all' ? 'Tidak ada pengguna pada kategori ini.' : 'Tidak ada pengguna yang cocok dengan pencarian.') : 'Belum ada pengguna.'}</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="5" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>${list.length ? (USER_STAT_FILTER !== 'all' ? 'Tidak ada pengguna pada kategori ini.' : 'Tidak ada pengguna yang cocok dengan pencarian.') : 'Belum ada pengguna.'}</span></div></td></tr>`;
             return;
         }
 
@@ -11210,7 +11318,7 @@
 
                 <div class="input-group pill-input-group">
                   <span class="input-group-text"><i class="fa fa-barcode"></i></span>
-                  <input type="text" id="scanUnitCode" class="form-control fw-bold" placeholder="Scan QR atau Ketik Kode Unit" onblur="lookupMasterQR(this.value)" required list="dlUnitCodes" autocomplete="off">
+                  <input type="text" id="scanUnitCode" class="form-control fw-bold" placeholder="Ketik / scan kode unit" onblur="lookupMasterQR(this.value)" required list="dlUnitCodes" autocomplete="off">
                   <!-- [Fase 27] saran kode unit resmi (MASTER_UNIT) — dipakai juga Database Master -->
                   <datalist id="dlUnitCodes"></datalist>
 
@@ -11231,11 +11339,11 @@
               <div class="row g-2 mb-2">
                 <div class="col-6">
                   <label class="field-label">HM / KM SAAT INI</label>
-                  <input type="number" step="0.1" id="scanHmKm" class="form-control form-pill fw-bold tabular-nums" placeholder="0.0" oninput="runAnomalyCheck()" required>
+                  <input type="number" step="0.1" id="scanHmKm" class="form-control form-pill fw-bold tabular-nums" placeholder="0,0" oninput="runAnomalyCheck()" required>
                 </div>
                 <div class="col-6">
                   <label class="field-label">LITER PENGISIAN</label>
-                  <input type="number" step="0.1" id="scanLiter" class="form-control form-pill input-accent fw-bold tabular-nums" placeholder="0.0" oninput="runAnomalyCheck()" required>
+                  <input type="number" step="0.1" id="scanLiter" class="form-control form-pill input-accent fw-bold tabular-nums" placeholder="0,0" oninput="runAnomalyCheck()" required>
                 </div>
               </div>
 
@@ -11785,6 +11893,12 @@
     'Laporan Harian BBM Site': 'Site Daily Fuel Report', 'Semua Shift': 'All Shifts', 'Stasiun BBM Utama': 'Main Fuel Station', 'Menu Data': 'Data Menu', 'Muat Ulang': 'Reload',
     'KODE UNIT / STIKER QR': 'UNIT CODE / QR STICKER', 'TERKUNCI': 'LOCKED', 'Hak cipta dilindungi.': 'All rights reserved.',
   });
+  // [Fase 62] kartu Tangki Varian B, teks login, keseragaman tampilan
+  kamus({
+    'Perkiraan habis': 'Estimated empty', 'BBM terakhir masuk': 'Last fuel delivery', 'Ruang kosong (bisa diisi)': 'Free space (can be filled)',
+    'Rata-rata 7 hari': '7-day average', 'Belum ada data yang cocok.': 'No matching data yet.', 'Unit tidak ditemukan.': 'Unit not found.', 'Menyimpan…': 'Saving…', 'Mencari lokasi…': 'Finding location…', 'Memproses foto QR…': 'Processing QR photo…', 'Ketik / scan kode unit': 'Type / scan the unit code', 'Cari unit, lokasi, catatan…': 'Search unit, location, notes…', 'Geser tabel ke samping untuk kolom lainnya': 'Swipe the table sideways for more columns', 'Evaluasi akurasi pengisian solar berdasarkan standar dealer': 'Evaluates diesel refuelling accuracy against the dealer standard',
+    'Masuk sebagai Master Admin, Sub Admin, atau Viewer': 'Sign in as Master Admin, Sub Admin, or Viewer', '> 2 bulan': '> 2 months', 'Tidak ada BBM masuk pada periode grafik': 'No fuel delivery in the chart period',
+  });
   function pola(re, fn) { P.push([re, fn]); }
   function T(s) { return trInti(s); }
   pola(/^Menampilkan ([\d.,–-]+) dari ([\d.,]+) (transaksi|unit|karyawan|stiker|tipe|lokasi|baris|data|user)(.*)$/, function (m, a, b, c, d) {
@@ -12324,6 +12438,7 @@
         if (typeof triggerStaggerEntrance === 'function') triggerStaggerEntrance(document.querySelector('.tab-view:not(.d-none)'));
         if (tabKey === 'DASHBOARD' && typeof updateDashboardGreeting === 'function') updateDashboardGreeting();
         if (tabKey === 'DASHBOARD' && typeof v7SyncTrendBentukUI === 'function') v7SyncTrendBentukUI(); // [Fase 61 H]
+        if (tabKey === 'MASTER_DATA' && typeof v7TandaGeser === 'function') v7TandaGeser(document.querySelector('.master-switcher')); // [Fase 62 B6]
     }
 
     function syncMobileNav(el) {
@@ -12627,7 +12742,7 @@
             return;
         }
 
-        $('#btnSubmitScanFill').prop('disabled', true).html('<i class="fa fa-spinner fa-spin me-1"></i>Menyimpan...');
+        $('#btnSubmitScanFill').prop('disabled', true).html('<i class="fa fa-circle-notch fa-spin me-1"></i>Menyimpan…');
 
         try {
             await saveTransactionToVault(payload);
@@ -12689,7 +12804,7 @@
         const imageFile = inputEl.files[0];
         const html5QrCode = new Html5Qrcode("qr-reader");
 
-        $('#scanAlertMsg').removeClass('d-none alert-danger alert-success').addClass('alert-info').text('Memproses foto QR...');
+        $('#scanAlertMsg').removeClass('d-none alert-danger alert-success').addClass('alert-info').text('Memproses foto QR…');
 
         html5QrCode.scanFile(imageFile, true)
             .then(decodedText => {
@@ -13062,6 +13177,47 @@ function fmtAngka(n, dg) {
   if (n === null || n === undefined || n === '' || !isFinite(v)) return '–';
   dg = dg || 0;
   return v.toLocaleString('id-ID', { minimumFractionDigits: dg, maximumFractionDigits: dg });
+}
+// [Fase 62] Kartu Tangki Utama — 4 kotak info dari data yang sudah ada (tanpa kolom/sheet baru):
+// perkiraan habis (sekarang + estimasi hari), BBM terakhir masuk (seri chartMasukSite periode grafik, jumlah utuh),
+// ruang kosong (16.000 L − stok), rata-rata 7 hari (#tankAvgConsText, diisi renderDashboardUI).
+const BULAN_PENDEK_ = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+function tglWitaPendek(ms, denganJam) {
+  const d = new Date(ms);
+  let tgl = d.getDate(), bln = d.getMonth(), jam = d.getHours();
+  try {
+    const p = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Makassar', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23' })
+      .formatToParts(d).forEach((x) => { p[x.type] = x.value; });
+    tgl = +p.day; bln = +p.month - 1; jam = +p.hour % 24;
+  } catch (e) {}
+  return tgl + ' ' + BULAN_PENDEK_[bln] + (denganJam ? ' · ±' + String(jam).padStart(2, '0') + ':00' : '');
+}
+function isiInfoTangki(data, hari) {
+  const set = (id, teks, judul) => { const el = document.getElementById(id); if (!el) return; el.textContent = teks; if (judul !== undefined) el.title = judul; };
+  // 1. Perkiraan habis — jam ditampilkan bila kurang dari 3 hari (dibulatkan ke jam terdekat)
+  const h = Number(hari);
+  if (!data || data.daysLeftText === 'N/A' || !isFinite(h) || h < 0) set('tankHabisText', '–');
+  else if (h > 60) set('tankHabisText', '> 2 bulan');
+  else {
+    const ms = Math.round((Date.now() + h * 86400000) / 3600000) * 3600000;
+    set('tankHabisText', tglWitaPendek(ms, h < 3));
+  }
+  // 2. BBM terakhir masuk — kedatangan terakhir di periode grafik, jumlah ditulis utuh ("+9.980 L")
+  const m = data && Array.isArray(data.chartMasukSite) ? data.chartMasukSite : null;
+  let i = m ? m.length - 1 : -1;
+  while (i >= 0 && !(Number(m[i]) > 0)) i--;
+  if (i < 0) set('tankMasukText', '–', 'Tidak ada BBM masuk pada periode grafik');
+  else {
+    const g = String(typeof CURRENT_GRANULARITY !== 'undefined' ? CURRENT_GRANULARITY : 'daily').toLowerCase();
+    const a = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(data.defaultTglAwal || ''));
+    let tgl = String((data.chartLabels || [])[i] || '').trim();
+    if (g === 'daily' && a) { const d = new Date(+a[1], +a[2] - 1, +a[3] + i); tgl = d.getDate() + ' ' + BULAN_PENDEK_[d.getMonth()]; }
+    set('tankMasukText', (tgl ? tgl + ' · ' : '') + '+' + fmtAngka(Math.round(Number(m[i]))) + ' L', '');
+  }
+  // 3. Ruang kosong tangki (kapasitas 16.000 L)
+  const stok = Number(data && data.numTankVal);
+  set('tankRuangText', isFinite(stok) && data.numTankVal !== undefined && data.numTankVal !== null ? fmtAngka(Math.max(0, Math.round(16000 - stok))) + ' L' : '–');
 }
 // [Fase 51] Peran akun: ADMIN_MASTER | SUB_ADMIN | VIEWER (manajer/atasan, lihat saja; disapa "Bapak/Ibu" di Dashboard)
 function peranSesi() { try { return (JSON.parse(localStorage.getItem('darkpan_user_session') || '{}').role) || ''; } catch (e) { return ''; } }
@@ -13604,6 +13760,7 @@ function renderDashboardUI(data) {
 
   if (document.getElementById('tankDaysLeftText')) document.getElementById('tankDaysLeftText').innerText = daysLeftText;
   if (document.getElementById('tankAvgConsText')) document.getElementById('tankAvgConsText').innerText = avgConsText;
+  isiInfoTangki(data, daysLeftNum);
 
   const tankBadge = document.getElementById('tankBadgeAlert');
   const tankContainer = document.getElementById('tankContainer');
@@ -13631,6 +13788,13 @@ function renderDashboardUI(data) {
     if (tankDaysElem) tankDaysElem.className = 'mb-0 fw-bold text-success';
     if (tankContainer) { tankContainer.classList.remove('glow-alert'); tankContainer.dataset.level = 'safe'; }
     if (cardSisaStok) cardSisaStok.classList.remove('glow-alert');
+  }
+  // [Fase 62] kotak "Perkiraan habis" ikut status tangki: merah (kritis) / kuning (siaga) / hijau (aman)
+  const tkHabis = document.getElementById('tankInfoHabis');
+  if (tkHabis && tankContainer) {
+    const lv = tankContainer.dataset.level;
+    tkHabis.classList.toggle('is-merah', lv === 'critical');
+    tkHabis.classList.toggle('is-kuning', lv === 'warning');
   }
 
   // 3. ANOMALI & METERAN RUSAK
@@ -13692,7 +13856,7 @@ function renderTableTopIrit(items) {
   if (!tbody) return;
   tbody.innerHTML = '';
   if (!globalTopIritData || globalTopIritData.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted small py-3">Belum ada data untuk periode ini</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="3" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>Belum ada data untuk periode ini.</span></div></td></tr>';
     return;
   }
 
@@ -13726,7 +13890,7 @@ function renderModalTableTopIrit(dataList) {
   if (!tbody) return;
 
   if (!dataList || dataList.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted py-3">Unit tidak ditemukan</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="3" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>Unit tidak ditemukan.</span></div></td></tr>';
     return;
   }
 
@@ -13774,7 +13938,7 @@ function renderTableTopKonsumsi(items) {
   if (!tbody) return;
   tbody.innerHTML = '';
   if (!globalTopKonsumsiData || globalTopKonsumsiData.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted small py-3">Belum ada data untuk periode ini</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="3" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>Belum ada data untuk periode ini.</span></div></td></tr>';
     return;
   }
 
@@ -13807,7 +13971,7 @@ function renderModalTableTopKonsumsi(dataList) {
   if (!tbody) return;
 
   if (!dataList || dataList.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted py-3">Unit tidak ditemukan</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="3" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>Unit tidak ditemukan.</span></div></td></tr>';
     return;
   }
 
@@ -13962,7 +14126,7 @@ function renderModalTableDeviasi(dataList) {
   if (!tbody) return;
 
   if (!dataList || dataList.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted py-3">Unit tidak ditemukan</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="3" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>Unit tidak ditemukan.</span></div></td></tr>';
     return;
   }
 
@@ -14052,7 +14216,7 @@ function renderModalTableMeteranRusak(dataList) {
   if (!tbody) return;
 
   if (!dataList || dataList.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted py-3">Unit tidak ditemukan</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="3" class="v7-kosong-td"><div class="v7-kosong"><i class="fa fa-inbox" aria-hidden="true"></i><span>Unit tidak ditemukan.</span></div></td></tr>';
     return;
   }
 
@@ -14529,7 +14693,7 @@ function v7TrendSegmenBerjalan(dashAsli) {
 
 // [Fase 56 T3] Tanda kedatangan solar ke tangki utama (seluruh site; data = supplySiteData.masuk dari server).
 // [Fase 59] Penanda baru (tanpa emoji): bulatan emas bercincin + ikon tetes BBM; garis bantu tipis.
-// Jumlah ("+10 rb L") hanya di layar lebar & tidak saling menimpa (lebar tulisan diukur); di HP cukup penanda,
+// Jumlah ("+9.980 L") hanya di layar lebar & tidak saling menimpa (lebar tulisan diukur); di HP cukup penanda,
 // jumlahnya tetap ada di keterangan saat titik disentuh.
 const v7TrendSupplierPlugin = {
   id: 'v7TrendSupplier',
@@ -14541,7 +14705,8 @@ const v7TrendSupplierPlugin = {
     const t = getThemeTokens(), c = chart.ctx;
     const en = !!(window.I18N && typeof I18N.bahasa === 'function' && I18N.bahasa() === 'en');
     const loc = en ? 'en-US' : 'id-ID';
-    const singkat = (v) => '+' + (v >= 1000 ? (v / 1000).toLocaleString(loc, { maximumFractionDigits: 1 }) + (en ? 'k L' : ' rb L') : Math.round(v).toLocaleString(loc) + ' L');
+    // [Fase 62] jumlah ditulis utuh ("+9.980 L"), tidak lagi dibulatkan ke ribuan, agar tidak terkesan beda dg kiriman sebenarnya
+    const singkat = (v) => '+' + Math.round(v).toLocaleString(loc) + ' L';
     const hp = chart.width < 520;
     const r = hp ? 5.5 : 7.5, cy = a.bottom - r - 3;
     chart.$abSupplierLabel = 0;
@@ -14685,6 +14850,51 @@ function v7TrendSeriGeserUI() {
   }
   cek();
 }
+
+// [Fase 62 B6] Tanda "masih ada di kanan/kiri" untuk deretan tombol yang bisa digeser (sub-menu Master Data) — sama dg kartu Tren
+function v7TandaGeser(g, saatCek) {
+  if (!g) return;
+  const cek = () => {
+    if (!g.clientWidth) return; // tab tersembunyi → diperiksa lagi saat tampil
+    const lebih = g.scrollWidth > g.clientWidth + 1;
+    g.classList.toggle('bisa-geser', lebih && g.scrollLeft + g.clientWidth < g.scrollWidth - 4);
+    g.classList.toggle('sudah-geser', lebih && g.scrollLeft > 4);
+    if (typeof saatCek === 'function') saatCek(lebih);
+  };
+  g._geserCek = cek;
+  if (!g._geserOn) {
+    g._geserOn = true;
+    g.addEventListener('scroll', cek, { passive: true });
+    let jeda = null;
+    window.addEventListener('resize', () => { clearTimeout(jeda); jeda = setTimeout(cek, 150); });
+  }
+  cek();
+  requestAnimationFrame(cek);
+}
+
+// [Fase 62 D Varian A] Tabel lebar: judul kolom 1 baris, kolom pertama (pengenal) tetap di kiri saat digeser,
+// ujung kanan memudar + petunjuk "Geser tabel…" hanya bila tabel memang lebih lebar dari layar.
+function v7SiapkanTabelGeser() {
+  document.querySelectorAll('.v7-table-scroll').forEach((sc) => {
+    if (sc._tabelGeser) return;
+    sc._tabelGeser = true;
+    const th = sc.querySelector('thead th');
+    if (th && /^no\.?$/i.test(th.textContent.trim())) sc.classList.add('kolom1-bebas'); // kolom "No" tidak perlu dikunci
+    const hint = document.createElement('div');
+    hint.className = 'v7-geser-hint d-none';
+    hint.innerHTML = '<i class="fa fa-arrows-alt-h" aria-hidden="true"></i> <span>Geser tabel ke samping untuk kolom lainnya</span>';
+    sc.parentNode.insertBefore(hint, sc);
+    v7TandaGeser(sc, (lebih) => hint.classList.toggle('d-none', !lebih));
+    if (typeof ResizeObserver === 'function') {
+      const ro = new ResizeObserver(() => sc._geserCek && sc._geserCek());
+      ro.observe(sc);
+      const tb = sc.querySelector('table');
+      if (tb) ro.observe(tb);
+    }
+  });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', v7SiapkanTabelGeser);
+else v7SiapkanTabelGeser();
 
 // Buat ulang grafik (data & pilihan seri tetap) — dipakai saat ganti Garis/Batang & ganti tema di mode Batang
 function v7BuatUlangGrafik() {
