@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <!-- [Fase 8] Versi GitHub Pages: adaptor google.script.run → API Apps Script /exec -->
     <script>window.AB_FUEL_API_URL = "https://script.google.com/macros/s/AKfycby8CA01xy7WNR1mBk8DDeHZVkokSHg0293wS74LH_5ZUG9panRtLetD4vbjUQkBdSl2/exec";</script>
-    <script src="./gas-adapter.js?v=bb52b0e3de"></script>
-    <script src="./pages-offline-ui.js?v=bb52b0e3de" defer></script>
-    <script src="./pages-install.js?v=bb52b0e3de" defer></script>
+    <script src="./gas-adapter.js?v=82ff48615f"></script>
+    <script src="./pages-offline-ui.js?v=82ff48615f" defer></script>
+    <script src="./pages-install.js?v=82ff48615f" defer></script>
     <title>AB - Fuel Management System</title>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 
@@ -1940,7 +1940,7 @@
         .net-status-pill .net-label { display: none; }
         .badge-admin .text-active { display: none !important; }
 
-        #viewKalibrasi input[type="date"], #viewKalibrasi select { width: 100% !important; max-width: 100% !important; font-size: 0.72rem !important; }
+        #viewKalibrasi input[type="date"], #viewKalibrasi select { width: 100% !important; max-width: 100% !important; } /* [Fase 63] ukuran huruf → aturan isian filter seragam */
     }
 
     /* =========================================================
@@ -3988,6 +3988,24 @@
 
     /* [Fase 62 C] huruf terkecil 11 px — lencana Bootstrap (0,75em) di tabel sempat 9,4 px */
     .badge { font-size: max(11px, 0.75em); }
+
+    /* [Fase 63] 1. Tombol Ubah / Hapus di tabel selalu berdampingan (tidak bertumpuk / miring), jarak 6 px */
+    .table-clean td:has(> .btn-xs) { white-space: nowrap; font-size: 0 !important; }
+    .table-clean td > .btn-xs.me-1 { margin-right: 6px !important; }
+    /* [Fase 63] 2. Kotak tanggal & lokasi di semua filter seragam: 12,8 px tebal, tinggi 38 px, teks di tengah; tanggal rata tengah */
+    #inputTglAwal, #inputTglAkhir, #selectLokasiPit, #filterKalAwal, #filterKalAkhir, #filterKalLokasi, #inputKartuStokAwal, #inputKartuStokAkhir, #filterTglLaporan, #filterLokasiLaporan, #lpPeriodeInput, #filterLokasiPeriode {
+        font-size: 0.8rem !important; font-weight: 700 !important; height: 38px !important; min-height: 38px !important;
+        padding-top: 0 !important; padding-bottom: 0 !important;
+    }
+    #inputTglAwal, #inputTglAkhir, #filterKalAwal, #filterKalAkhir, #inputKartuStokAwal, #inputKartuStokAkhir, #filterTglLaporan, #lpPeriodeInput { text-align: center; }
+    #inputTglAwal::-webkit-date-and-time-value, #inputTglAkhir::-webkit-date-and-time-value, #filterKalAwal::-webkit-date-and-time-value, #filterKalAkhir::-webkit-date-and-time-value,
+    #inputKartuStokAwal::-webkit-date-and-time-value, #inputKartuStokAkhir::-webkit-date-and-time-value, #filterTglLaporan::-webkit-date-and-time-value, #lpPeriodeInput::-webkit-date-and-time-value { text-align: center; margin: 0; }
+    /* iPhone (Safari iOS): kotak tanggal bawaan menaruh teks agak ke atas → tampilan polos + tinggi baris = tinggi kotak agar tepat di tengah */
+    @supports (-webkit-touch-callout: none) {
+        #inputTglAwal, #inputTglAkhir, #filterKalAwal, #filterKalAkhir, #inputKartuStokAwal, #inputKartuStokAkhir, #filterTglLaporan, #lpPeriodeInput { -webkit-appearance: none; appearance: none; display: block; line-height: 36px; }
+    }
+    /* [Fase 63] 3. Kolom kode (QR ID, NIK, Serial No) memakai huruf aplikasi, angka sejajar, tidak terlipat */
+    .table-clean td.font-monospace, .unit-serial { font-family: inherit !important; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; white-space: nowrap; }
 </style>
 
 
@@ -4282,10 +4300,10 @@
             </select>
             <!-- Segmented Pill Granularity (btn-danger/btn-outline-danger di-toggle setChartGranularity) -->
             <div class="segmented-pill" role="group" id="granularityGroup">
-                <button type="button" class="btn btn-danger active btn-granularity" id="btnGranDaily" onclick="setChartGranularity('daily', this)">Daily</button>
-                <button type="button" class="btn btn-outline-danger btn-granularity" id="btnGranWeekly" onclick="setChartGranularity('weekly', this)">Weekly</button>
-                <button type="button" class="btn btn-outline-danger btn-granularity" id="btnGranMonthly" onclick="setChartGranularity('monthly', this)">Monthly</button>
-                <button type="button" class="btn btn-outline-danger btn-granularity" id="btnGranYearly" onclick="setChartGranularity('yearly', this)">Yearly</button>
+                <button type="button" class="btn btn-danger active btn-granularity" id="btnGranDaily" onclick="setChartGranularity('daily', this)">Harian</button>
+                <button type="button" class="btn btn-outline-danger btn-granularity" id="btnGranWeekly" onclick="setChartGranularity('weekly', this)">Mingguan</button>
+                <button type="button" class="btn btn-outline-danger btn-granularity" id="btnGranMonthly" onclick="setChartGranularity('monthly', this)">Bulanan</button>
+                <button type="button" class="btn btn-outline-danger btn-granularity" id="btnGranYearly" onclick="setChartGranularity('yearly', this)">Tahunan</button>
             </div>
             <!-- [Fase 62 B2] tombol ulang (ikon) selalu di kiri, tombol utama di kanan — sama dg formulir Master Data & pop-up -->
             <div class="dash-filter-actions">
@@ -11896,7 +11914,7 @@
   // [Fase 62] kartu Tangki Varian B, teks login, keseragaman tampilan
   kamus({
     'Perkiraan habis': 'Estimated empty', 'BBM terakhir masuk': 'Last fuel delivery', 'Ruang kosong (bisa diisi)': 'Free space (can be filled)',
-    'Rata-rata 7 hari': '7-day average', 'Belum ada data yang cocok.': 'No matching data yet.', 'Unit tidak ditemukan.': 'Unit not found.', 'Menyimpan…': 'Saving…', 'Mencari lokasi…': 'Finding location…', 'Memproses foto QR…': 'Processing QR photo…', 'Ketik / scan kode unit': 'Type / scan the unit code', 'Cari unit, lokasi, catatan…': 'Search unit, location, notes…', 'Geser tabel ke samping untuk kolom lainnya': 'Swipe the table sideways for more columns', 'Evaluasi akurasi pengisian solar berdasarkan standar dealer': 'Evaluates diesel refuelling accuracy against the dealer standard',
+    'Rata-rata 7 hari': '7-day average', 'Tahunan': 'Yearly', 'Belum ada data yang cocok.': 'No matching data yet.', 'Unit tidak ditemukan.': 'Unit not found.', 'Menyimpan…': 'Saving…', 'Mencari lokasi…': 'Finding location…', 'Memproses foto QR…': 'Processing QR photo…', 'Ketik / scan kode unit': 'Type / scan the unit code', 'Cari unit, lokasi, catatan…': 'Search unit, location, notes…', 'Geser tabel ke samping untuk kolom lainnya': 'Swipe the table sideways for more columns', 'Evaluasi akurasi pengisian solar berdasarkan standar dealer': 'Evaluates diesel refuelling accuracy against the dealer standard',
     'Masuk sebagai Master Admin, Sub Admin, atau Viewer': 'Sign in as Master Admin, Sub Admin, or Viewer', '> 2 bulan': '> 2 months', 'Tidak ada BBM masuk pada periode grafik': 'No fuel delivery in the chart period',
   });
   function pola(re, fn) { P.push([re, fn]); }
@@ -14720,7 +14738,7 @@ const v7TrendSupplierPlugin = {
       chart.$abSupplier++;
       // garis bantu tipis dari atas ke penanda
       c.strokeStyle = t.toneAmber; c.globalAlpha = 0.28; c.setLineDash([2, 4]); c.lineWidth = 1;
-      c.beginPath(); c.moveTo(px, hp ? a.top : a.top + 16); c.lineTo(px, cy - r - 2); c.stroke();
+      c.beginPath(); c.moveTo(px, a.top); c.lineTo(px, cy - r - 2); c.stroke();
       c.setLineDash([]); c.globalAlpha = 1;
       // cincin warna permukaan → penanda terpisah rapi dari garis/batang di belakangnya
       c.fillStyle = t.surfaceSolid; c.beginPath(); c.arc(px, cy, r + 1.6, 0, Math.PI * 2); c.fill();
@@ -14737,11 +14755,17 @@ const v7TrendSupplierPlugin = {
         const teks = singkat(v);
         c.font = "700 9.5px 'Plus Jakarta Sans', sans-serif";
         const w = c.measureText(teks).width;
-        const lx = Math.max(a.left + w / 2 + 2, Math.min(a.right - w / 2 - 2, px));
+        const lx = Math.max(a.left + w / 2 + 8, Math.min(a.right - w / 2 - 8, px));
         if (lx - w / 2 >= kananLabel + 8) {
+          // [Fase 63] di ruang atas grafik (di luar area batang) + kapsul latar → selalu terbaca
+          const ly = a.top - 11, ph = 16, pw = w + 12;
+          c.fillStyle = withAlpha(t.toneAmber, 0.16); c.strokeStyle = withAlpha(t.toneAmber, 0.45); c.lineWidth = 1;
+          c.beginPath();
+          if (typeof c.roundRect === 'function') c.roundRect(lx - pw / 2, ly - ph / 2, pw, ph, 8); else c.rect(lx - pw / 2, ly - ph / 2, pw, ph);
+          c.fill(); c.stroke();
           c.fillStyle = t.toneAmber; c.textAlign = 'center'; c.textBaseline = 'middle';
-          c.fillText(teks, lx, a.top + 6);
-          kananLabel = lx + w / 2;
+          c.fillText(teks, lx, ly + 0.5);
+          kananLabel = lx + pw / 2;
           chart.$abSupplierLabel++;
         }
       }
@@ -14959,6 +14983,10 @@ function applyV7ChartTheme() {
     ds.forEach((d, i) => { d.hidden = hidden[i]; });
     const opt = v7CartesianOptions(t);
     opt.plugins.legend = { display: false };
+    // [Fase 63] ruang ±22 px di atas grafik khusus label "+… L" solar masuk → tidak tertimpa batang/garis yang tinggi
+    // (sebelumnya label di dalam area grafik: hilang bila batang hampir setinggi sumbu atau berimpit label rata-rata)
+    opt.layout = { padding: (ctx) => { const c = ctx && ctx.chart, m = supplySiteData && supplySiteData.masuk;
+      return { top: (c && c.width >= 520 && Array.isArray(m) && m.some((v) => Number(v) > 0)) ? 22 : 0 }; } };
     if (batang) { opt.scales.x.stacked = true; opt.scales.x.offset = true; opt.scales.y.stacked = true; } // [Fase 57 T5]
     // Tooltip: Total Site dulu, lalu tiap kelompok + porsinya terhadap total hari itu
     const urutan = { 2: 0, 1: 1, 0: 2, 3: 3 };
