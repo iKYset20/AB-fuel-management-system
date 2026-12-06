@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <!-- [Fase 8] Versi GitHub Pages: adaptor google.script.run → API Apps Script /exec -->
     <script>window.AB_FUEL_API_URL = "https://script.google.com/macros/s/AKfycby8CA01xy7WNR1mBk8DDeHZVkokSHg0293wS74LH_5ZUG9panRtLetD4vbjUQkBdSl2/exec";</script>
-    <script src="./gas-adapter.js?v=ffa2d3c2ee"></script>
-    <script src="./pages-offline-ui.js?v=ffa2d3c2ee" defer></script>
-    <script src="./pages-install.js?v=ffa2d3c2ee" defer></script>
+    <script src="./gas-adapter.js?v=955a42fda6"></script>
+    <script src="./pages-offline-ui.js?v=955a42fda6" defer></script>
+    <script src="./pages-install.js?v=955a42fda6" defer></script>
     <title>AB - Fuel Management System</title>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 
@@ -3914,6 +3914,13 @@
     .trend-drill-btn { background: var(--brand-primary); color: var(--on-brand-primary); border: 0; border-radius: var(--radius-pill);
         padding: 6px 14px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); }
     .trend-drill-btn:hover, .trend-drill-btn:focus-visible { background: var(--brand-primary); color: var(--on-brand-primary); filter: brightness(1.06); }
+    /* [Fase 61 B1] tombol Ubah/Hapus di tabel: komputer = tombol bertulisan lebih besar (34 px);
+       HP = ikon saja 36 × 36 px (teks tetap ada untuk pembaca layar & terjemahan, hanya tidak ditampilkan) */
+    .table-clean td .btn.btn-xs { min-height: 34px; padding: 6px 12px; font-size: 0.74rem; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; vertical-align: middle; }
+    @media (max-width: 767.98px) {
+        .table-clean td .btn.btn-xs { width: 36px; height: 36px; min-height: 36px; padding: 0; font-size: 0; border-radius: 12px; }
+        .table-clean td .btn.btn-xs i { font-size: 0.9rem; margin: 0 !important; }
+    }
 </style>
 
 
@@ -3991,7 +3998,7 @@
                             <span class="icon-circle"><i class="fa fa-lock" id="masterDataLockIcon"></i></span>
                             <span>Master Data</span>
                         </div>
-                        <span class="badge nav-lock-badge ms-2" id="masterDataLockBadge">LOCKED</span>
+                        <span class="badge nav-lock-badge ms-2" id="masterDataLockBadge">TERKUNCI</span>
                     </button>
 
                     <button class="nav-item nav-link btn-tab-nav m-nav-item" onclick="switchTab('PROFIL', this);">
@@ -4085,7 +4092,7 @@
                         </span>
 
                         <!-- AUDIO SIREN -->
-                        <button type="button" class="topbar-icon-btn" id="btnTopbarSiren" onclick="toggleMuteAudio(); syncTopbarSirenIcon();" title="Audio Siren: ON">
+                        <button type="button" class="topbar-icon-btn" id="btnTopbarSiren" onclick="toggleMuteAudio(); syncTopbarSirenIcon();" title="Sirene: Nyala">
                             <i class="fa fa-bell"></i>
                         </button>
 
@@ -4184,7 +4191,7 @@
                 <i class="fa fa-filter me-1"></i> Filter Tanggal
             </button>
             <button id="btnMuteSound" class="btn-audio-mute" onclick="toggleMuteAudio()">
-                <i class="fa fa-volume-up me-1"></i> Audio Siren: ON
+                <i class="fa fa-volume-up me-1"></i> Sirene: Nyala
             </button>
             <button type="button" class="btn btn-sm btn-ghost px-3 btn-wa-share" onclick="shareDashboardWA()" title="Kirim ringkasan Dashboard ke WhatsApp">
                 <i class="fab fa-whatsapp me-1"></i> Kirim ke WA
@@ -4272,7 +4279,7 @@
             <div id="tankContainer" class="glass-card dash-gauge-card h-100 stagger-item" data-level="safe" style="--stagger-idx: 2;">
                 <div class="dash-card-head">
                     <div>
-                        <h6 class="dash-card-title">Storage Tank Utama</h6>
+                        <h6 class="dash-card-title">Tangki Utama</h6>
                         <span class="dash-card-sub">Stok terhadap kapasitas 16.000 L</span>
                     </div>
                     <span id="tankBadgeAlert" class="badge bg-success">AMAN</span>
@@ -4401,7 +4408,7 @@
         <div class="col-xl-3 col-md-6">
             <div class="glass-card dash-table-card stagger-item" style="--stagger-idx: 9;">
                 <div class="dash-card-head">
-                    <h6 class="dash-card-title"><i class="fa fa-leaf me-2"></i>Top Unit Ter-Irit</h6>
+                    <h6 class="dash-card-title"><i class="fa fa-leaf me-2"></i>Unit Paling Irit</h6>
                     <button id="btnViewAllTopIrit" class="btn btn-xs btn-ghost d-none fw-bold" onclick="openModalTopIrit()">
                         Lihat Semua (<span id="countTopIrit">0</span>)
                     </button>
@@ -4423,7 +4430,7 @@
         <div class="col-xl-3 col-md-6">
             <div class="glass-card dash-table-card stagger-item" style="--stagger-idx: 10;">
                 <div class="dash-card-head">
-                    <h6 class="dash-card-title"><i class="fa fa-fire me-2"></i>Top Konsumsi</h6>
+                    <h6 class="dash-card-title"><i class="fa fa-fire me-2"></i>Konsumsi Tertinggi</h6>
                     <button id="btnViewAllTopKonsumsi" class="btn btn-xs btn-ghost d-none fw-bold" onclick="openModalTopKonsumsi()">
                         Lihat Semua (<span id="countTopKonsumsi">0</span>)
                     </button>
@@ -4493,7 +4500,7 @@
             <div class="glass-card dash-chart-card h-100 stagger-item" style="--stagger-idx: 11;">
                 <div class="dash-card-head">
                     <div>
-                        <h6 class="dash-card-title">Supplier Supply vs Site Consumption</h6>
+                        <h6 class="dash-card-title">Kiriman Supplier vs Pemakaian Site</h6>
                         <span class="dash-card-sub">Tangki utama, seluruh site — pita di antara garis kuning &amp; hijau = sisa BBM di tangki</span>
                     </div>
                 </div>
@@ -4555,7 +4562,7 @@
     <div class="modal-content glass-modal">
       <div class="modal-header py-2">
         <h6 class="modal-title mb-0">
-          <i class="fa fa-leaf text-success me-2"></i>Daftar Unit Ter-Irit terhadap Standar
+          <i class="fa fa-leaf text-success me-2"></i>Daftar Unit Paling Irit terhadap Standar
         </h6>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
@@ -5314,7 +5321,7 @@
   <section class="glass-card no-lift v7-filter-card stagger-item" style="--stagger-idx: 0;">
     <div class="row g-3 align-items-end">
       <div class="col-12 col-lg-5">
-        <h6 class="dash-card-title"><i class="fa fa-file-alt me-2"></i>Report Harian BBM Site</h6>
+        <h6 class="dash-card-title"><i class="fa fa-file-alt me-2"></i>Laporan Harian BBM Site</h6>
         <span class="dash-card-sub">Monitoring pemakaian BBM &amp; kontrol stok harian tangki</span>
       </div>
 
@@ -5356,11 +5363,11 @@
         <h6 class="dash-card-title mb-3"><i class="fa fa-warehouse me-2"></i>Informasi Tangki &amp; Shift</h6>
         <div class="lap-info-row">
           <span>Tangki Utama</span>
-          <strong id="lblTangkiUtama" class="text-white">Main Fuel Station</strong>
+          <strong id="lblTangkiUtama" class="text-white">Stasiun BBM Utama</strong>
         </div>
         <div class="lap-info-row">
           <span>Shift Kerja</span>
-          <strong id="lblShiftKerja" class="text-white">All Shift</strong>
+          <strong id="lblShiftKerja" class="text-white">Semua Shift</strong>
         </div>
       </div>
     </div>
@@ -5600,8 +5607,11 @@
       document.getElementById('filterTglLaporan').value = data.tglLaporanStr;
     }
 
-    if (document.getElementById('lblTangkiUtama')) document.getElementById('lblTangkiUtama').innerText = data.tangkiUtama || "Main Fuel Station";
-    if (document.getElementById('lblShiftKerja')) document.getElementById('lblShiftKerja').innerText = data.shiftKerja || "All Shift";
+    // [Fase 61 A3] teks bawaan server lama (Inggris) ditampilkan dalam bahasa Indonesia
+    const tangkiTampil = (!data.tangkiUtama || data.tangkiUtama === "Main Fuel Station") ? "Stasiun BBM Utama" : data.tangkiUtama;
+    const shiftTampil = (!data.shiftKerja || data.shiftKerja === "All Shift") ? "Semua Shift" : data.shiftKerja;
+    if (document.getElementById('lblTangkiUtama')) document.getElementById('lblTangkiUtama').innerText = tangkiTampil;
+    if (document.getElementById('lblShiftKerja')) document.getElementById('lblShiftKerja').innerText = shiftTampil;
     if (document.getElementById('valStokAwal')) document.getElementById('valStokAwal').innerText = data.stokAwal || "0,0";
     if (document.getElementById('valPenerimaan')) document.getElementById('valPenerimaan').innerText = data.penerimaan || "0,0";
     if (document.getElementById('valPemakaian')) document.getElementById('valPemakaian').innerText = data.pemakaian || "0,0";
@@ -6631,7 +6641,7 @@
   <section class="glass-card no-lift v7-filter-card stagger-item" style="--stagger-idx: 0;">
     <div class="v7-section-head align-items-center">
       <div>
-        <h6 class="dash-card-title"><i class="fa fa-layer-group me-2"></i>Modul Data</h6>
+        <h6 class="dash-card-title"><i class="fa fa-layer-group me-2"></i>Menu Data</h6>
         <span class="dash-card-sub">Pilih sub-menu untuk dikelola</span>
       </div>
       <span id="masterRoleNotice" class="badge role-notice role-notice--guest">
@@ -6693,7 +6703,7 @@
         </div>
         <div class="col-6 col-md-2">
           <label class="field-label" for="adminNoUnit">KODE UNIT</label>
-          <input type="text" id="adminNoUnit" class="form-control form-control-sm text-uppercase" placeholder="EX: E 861" list="dlUnitCodes" autocomplete="off">
+          <input type="text" id="adminNoUnit" class="form-control form-control-sm text-uppercase" placeholder="E 861" list="dlUnitCodes" autocomplete="off">
           <!-- [Fase 27] kode unit tidak terdaftar → keterangan + Simpan ditolak -->
           <small id="adminUnitHint" class="unit-std-hint is-warn d-none"></small>
         </div>
@@ -6758,7 +6768,7 @@
             <button type="button" class="btn" data-sort="WAKTU" onclick="setDbMasterSort('WAKTU')" title="Tanggal &amp; jam transaksi terbaru di paling atas">Waktu transaksi</button>
           </div>
           <button onclick="loadAdminMasterTable()" class="btn btn-sm btn-ghost px-3">
-            <i class="fa fa-sync-alt me-1"></i> Reload
+            <i class="fa fa-sync-alt me-1"></i> Muat Ulang
           </button>
         </div>
       </div>
@@ -6824,7 +6834,7 @@
       <div class="row g-2 v7-form-grid">
         <div class="col-6 col-md-2">
           <label class="field-label" for="unitKode">KODE UNIT</label>
-          <input type="text" id="unitKode" class="form-control form-control-sm text-uppercase" placeholder="EX: EXCA-01" title="Kode Unit tidak bisa diubah saat Edit">
+          <input type="text" id="unitKode" class="form-control form-control-sm text-uppercase" placeholder="EXCA-01" title="Kode Unit tidak bisa diubah saat Edit">
         </div>
         <!-- [Fase 18] Kode Tipe (MASTER_UNIT kolom E) → kunci standar; memilih tipe mengisi Jenis, Kategori & Satuan -->
         <div class="col-6 col-md-2">
@@ -7335,7 +7345,7 @@
       <div class="row g-2 v7-form-grid">
         <div class="col-6 col-md-6">
           <label class="field-label" for="lokasiNama">NAMA LOKASI</label>
-          <input type="text" id="lokasiNama" class="form-control form-control-sm" maxlength="60" placeholder="EX: Akses PLTS">
+          <input type="text" id="lokasiNama" class="form-control form-control-sm" maxlength="60" placeholder="Akses PLTS">
         </div>
         <div class="col-6 col-md-3">
           <label class="field-label" for="lokasiStatus">STATUS</label>
@@ -11073,7 +11083,7 @@
             <!-- Footer Copyright Start -->
             <div class="app-footer">
                 <div class="app-footer-inner">
-                    <span>&copy; <a href="#">PT Arthalaut Bumijasa</a>, All Right Reserved.</span>
+                    <span>&copy; <a href="#">PT Arthalaut Bumijasa</a>, Hak cipta dilindungi.</span>
                     <span>AB - Fuel Management System</span>
                 </div>
             </div>
@@ -11194,7 +11204,7 @@
 
             <form id="formScanToFill" onsubmit="handleSaveScanFill(event)">
               <div class="mb-3">
-                <label class="field-label">KODE UNIT / QR STICKER</label>
+                <label class="field-label">KODE UNIT / STIKER QR</label>
 
                 <input type="file" id="qrFileInput" accept="image/*" capture="environment" class="d-none" onchange="handleQrFileInput(this)">
 
@@ -11768,6 +11778,13 @@
     'Tidak ada pengguna.': 'No users.',
     'Kata sandi tidak boleh memuat nama pengguna.': 'The password must not contain the username.',
   });
+  // [Fase 61] A3 teks berbahasa Inggris → Indonesia
+  kamus({
+    'Sirene: Nyala': 'Siren: On', 'Sirene: Mati': 'Siren: Off', 'Kiriman Supplier vs Pemakaian Site': 'Supplier Supply vs Site Consumption',
+    'Unit Paling Irit': 'Most Efficient Units', 'Konsumsi Tertinggi': 'Top Consumption', 'Daftar Unit Paling Irit terhadap Standar': 'Most Efficient Units vs Standard',
+    'Laporan Harian BBM Site': 'Site Daily Fuel Report', 'Semua Shift': 'All Shifts', 'Stasiun BBM Utama': 'Main Fuel Station', 'Menu Data': 'Data Menu', 'Muat Ulang': 'Reload',
+    'KODE UNIT / STIKER QR': 'UNIT CODE / QR STICKER', 'TERKUNCI': 'LOCKED', 'Hak cipta dilindungi.': 'All rights reserved.',
+  });
   function pola(re, fn) { P.push([re, fn]); }
   function T(s) { return trInti(s); }
   pola(/^Menampilkan ([\d.,–-]+) dari ([\d.,]+) (transaksi|unit|karyawan|stiker|tipe|lokasi|baris|data|user)(.*)$/, function (m, a, b, c, d) {
@@ -12306,6 +12323,7 @@
         if (typeof resetTopbarSearch === 'function') resetTopbarSearch();
         if (typeof triggerStaggerEntrance === 'function') triggerStaggerEntrance(document.querySelector('.tab-view:not(.d-none)'));
         if (tabKey === 'DASHBOARD' && typeof updateDashboardGreeting === 'function') updateDashboardGreeting();
+        if (tabKey === 'DASHBOARD' && typeof v7SyncTrendBentukUI === 'function') v7SyncTrendBentukUI(); // [Fase 61 H]
     }
 
     function syncMobileNav(el) {
@@ -14173,8 +14191,8 @@ function syncSirenButtons() {
   const btn = document.getElementById('btnMuteSound');
   if (btn) {
     btn.innerHTML = isAudioMuted
-      ? '<i class="fa fa-volume-mute me-1"></i> Audio Siren: OFF'
-      : '<i class="fa fa-volume-up me-1"></i> Audio Siren: ON';
+      ? '<i class="fa fa-volume-mute me-1"></i> Sirene: Mati'
+      : '<i class="fa fa-volume-up me-1"></i> Sirene: Nyala';
     btn.classList.toggle('is-muted', isAudioMuted);
     btn.setAttribute('aria-pressed', isAudioMuted ? 'true' : 'false');
   }
@@ -14642,9 +14660,11 @@ function v7SyncTrendBentukUI() {
   });
   const sub = document.getElementById('trendSubText');
   // [Fase 59 M5] kartu sempit (HP) → keterangan singkat 1–2 baris
-  const sempit = !!(kartu && kartu.clientWidth && kartu.clientWidth < 560);
+  // [Fase 61 H] kartu tersembunyi (tab lain dibuka) → lebar 0 → jangan ganti keterangan; disesuaikan lagi saat Dashboard dibuka
+  const terlihat = !!(kartu && kartu.clientWidth);
+  const sempit = terlihat && kartu.clientWidth < 560;
   const teks = sempit ? TREND_SUB.singkat : TREND_SUB[TREND_BENTUK];
-  if (sub && sub.textContent !== teks) sub.textContent = teks;
+  if (sub && (terlihat || !kartu) && sub.textContent !== teks) sub.textContent = teks;
   v7TrendSeriGeserUI();
 }
 
@@ -15502,7 +15522,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const icon = btn.querySelector('i');
             if (icon) icon.className = muted ? 'fa fa-bell-slash' : 'fa fa-bell';
             btn.classList.toggle('is-muted', muted);
-            btn.title = muted ? 'Audio Siren: OFF' : 'Audio Siren: ON';
+            btn.title = muted ? 'Sirene: Mati' : 'Sirene: Nyala';
         }
 
         /* THEME TOGGLE LOGIC */
