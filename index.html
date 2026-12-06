@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <!-- [Fase 8] Versi GitHub Pages: adaptor google.script.run → API Apps Script /exec -->
     <script>window.AB_FUEL_API_URL = "https://script.google.com/macros/s/AKfycby8CA01xy7WNR1mBk8DDeHZVkokSHg0293wS74LH_5ZUG9panRtLetD4vbjUQkBdSl2/exec";</script>
-    <script src="./gas-adapter.js?v=82ff48615f"></script>
-    <script src="./pages-offline-ui.js?v=82ff48615f" defer></script>
-    <script src="./pages-install.js?v=82ff48615f" defer></script>
+    <script src="./gas-adapter.js?v=a91e6173eb"></script>
+    <script src="./pages-offline-ui.js?v=a91e6173eb" defer></script>
+    <script src="./pages-install.js?v=a91e6173eb" defer></script>
     <title>AB - Fuel Management System</title>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 
@@ -4006,6 +4006,21 @@
     }
     /* [Fase 63] 3. Kolom kode (QR ID, NIK, Serial No) memakai huruf aplikasi, angka sejajar, tidak terlipat */
     .table-clean td.font-monospace, .unit-serial { font-family: inherit !important; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; white-space: nowrap; }
+
+    /* [Fase 64] HP: rincian titik grafik Tren di bawah grafik (pengganti keterangan mengambang yg tertutup tombol) */
+    .trend-detail { margin-top: 10px; padding: 12px 14px; border-radius: 16px; background: var(--bg-inset); border: 1px solid var(--border-glass); }
+    .trend-detail.d-none { display: none !important; }
+    .trend-detail-judul { margin: 0 0 6px; font-size: 0.9rem; font-weight: 700; color: var(--text-primary); }
+    .trend-detail-baris { display: flex; align-items: center; gap: 8px; padding: 2px 0; font-size: 0.8rem; color: var(--text-secondary); }
+    .trend-detail-baris b, .trend-detail-masuk b { margin-left: auto; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .trend-detail-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 9px; }
+    .trend-detail-masuk { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 6px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: 700;
+        background: color-mix(in srgb, var(--status-warning) 14%, transparent); color: var(--status-warning); }
+    .trend-detail-masuk b { color: var(--status-warning); }
+    .trend-detail-note { margin-top: 4px; font-size: 11px; color: var(--text-muted); }
+    .trend-detail-note::first-letter { text-transform: uppercase; }
+    #trendDrill.trend-drill--hp { position: static; margin-top: 10px; }
+    #trendDrill.trend-drill--hp .trend-drill-btn { width: 100%; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; box-shadow: none; }
 </style>
 
 
@@ -4350,6 +4365,8 @@
                     <!-- [Fase 56 T4] titik grafik diketuk → tombol ke Laporan tanggal/periode itu (bukaLaporanDariTren) -->
                     <div class="trend-drill d-none" id="trendDrill"><button type="button" class="btn trend-drill-btn" id="btnTrendDrill" onclick="bukaLaporanDariTren()"><i class="fa fa-file-alt me-1" aria-hidden="true"></i><span id="trendDrillText">Buka Laporan Harian</span><i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></button></div>
                 </div>
+                <!-- [Fase 64] HP: rincian titik yang disentuh (kelompok, solar masuk, tombol Buka Laporan) di bawah grafik — keterangan mengambang dimatikan di HP -->
+                <div class="trend-detail d-none" id="trendDetail" aria-live="polite"><div id="trendDetailIsi"></div></div>
                 <!-- Mini-stat dihitung dari seri "Konsumsi BBM Site" (v7UpdateTrendMiniStats) -->
                 <div class="chart-mini-stats">
                     <div class="chart-mini-stat"><span class="chart-mini-label">Total periode</span><span class="chart-mini-value" id="trendStatTotal">0 L</span><span class="chart-mini-delta" id="trendStatSeries">Total Site</span></div>
@@ -14795,16 +14812,62 @@ function trendDrillTutup() {
   TREND_DRILL = null;
   const box = document.getElementById('trendDrill');
   if (box) box.classList.add('d-none');
+  const det = document.getElementById('trendDetail'); // [Fase 64]
+  if (det) det.classList.add('d-none');
+}
+
+// [Fase 64] HP (grafik < 520 px): keterangan mengambang menutupi grafik & tertutup tombol → diganti kotak rincian di bawah grafik
+function trendModeHP(chart) { return !!(chart && chart.width && chart.width < 520); }
+function trendDetailIsi(chart, i) {
+  const el = document.getElementById('trendDetailIsi');
+  if (!el || !chart) return;
+  const ds = chart.data.datasets || [], total = Number((ds[2] && ds[2].data[i]) || 0);
+  const fmt = (v) => Math.round(v).toLocaleString('id-ID') + ' L';
+  const esc = (s) => (typeof escapeHtml === 'function' ? escapeHtml(s) : String(s));
+  let h = '<div class="trend-detail-judul">' + esc(String((chart.data.labels || [])[i] || '')) + '</div>';
+  [2, 1, 0, 3].forEach((k) => {
+    const d = ds[k];
+    if (!d || d.hidden) return;
+    const v = Number(d.data[i]) || 0;
+    const warna = typeof d.borderColor === 'string' ? d.borderColor : (typeof d.backgroundColor === 'string' ? d.backgroundColor : 'currentColor');
+    const porsi = k !== 2 && total > 0 ? ' (' + Math.round(v / total * 100) + '%)' : '';
+    h += '<div class="trend-detail-baris"><span class="trend-detail-dot" style="background:' + esc(warna) + '"></span><span>' + esc(d.label || '') + '</span><b>' + fmt(v) + porsi + '</b></div>';
+  });
+  const m = supplySiteData && Array.isArray(supplySiteData.masuk) ? Number(supplySiteData.masuk[i]) || 0 : 0;
+  if (m > 0) h += '<div class="trend-detail-masuk"><i class="fa fa-tint" aria-hidden="true"></i><span>Solar masuk</span><b>' + fmt(m) + '</b></div>';
+  const n = (chart.data.labels || []).length;
+  if (n > 1 && i === n - 1 && trendPeriodeBerjalan()) {
+    const per = { daily: 'hari', weekly: 'minggu', monthly: 'bulan', yearly: 'tahun' };
+    const g = per[String(typeof CURRENT_GRANULARITY !== 'undefined' ? CURRENT_GRANULARITY : 'daily').toLowerCase()] || 'hari';
+    h += '<div class="trend-detail-note">' + g + ' ini masih berjalan</div>';
+  }
+  el.innerHTML = h;
 }
 
 function trendDrillTampil(chart, i) {
   const box = document.getElementById('trendDrill'), teks = document.getElementById('trendDrillText');
   const info = trendTanggalTitik(i);
-  if (!box || !teks || !info || (typeof isUserGuest === 'function' && isUserGuest())) { trendDrillTutup(); return; }
+  // [Fase 64] letak tombol: HP → di dalam kotak rincian (bawah grafik); komputer → mengambang di grafik seperti semula
+  const hp = trendModeHP(chart), det = document.getElementById('trendDetail');
+  if (box && chart && chart.canvas) {
+    const tujuan = hp && det ? det : chart.canvas.parentElement;
+    if (box.parentElement !== tujuan) tujuan.appendChild(box);
+    box.classList.toggle('trend-drill--hp', hp && !!det);
+  }
+  if (det) {
+    if (hp) { trendDetailIsi(chart, i); det.classList.remove('d-none'); }
+    else det.classList.add('d-none');
+  }
+  if (!box || !teks || !info || (typeof isUserGuest === 'function' && isUserGuest())) {
+    TREND_DRILL = null;
+    if (box) box.classList.add('d-none');
+    return;
+  }
   TREND_DRILL = info;
   const nama = { H: 'Harian', W: 'Mingguan', M: 'Bulanan' }[info.mode];
   teks.textContent = 'Buka Laporan ' + nama + (info.mode === 'W' || !info.label ? '' : ' ' + info.label);
   box.classList.remove('d-none');
+  if (hp && det) { box.style.left = ''; box.style.top = ''; return; }
   const a = chart.chartArea, cv = chart.canvas, wadah = box.parentElement;
   const px = cv.offsetLeft + chart.scales.x.getPixelForValue(i);
   const w = box.offsetWidth, h = box.offsetHeight;
@@ -15027,6 +15090,12 @@ function applyV7ChartTheme() {
     opt.onHover = function (evt, els, chart) {
       const bisa = els && els.length && !(typeof isUserGuest === 'function' && isUserGuest()) && trendTanggalTitik(els[0].index);
       chart.canvas.style.cursor = bisa ? 'pointer' : 'default';
+    };
+    // [Fase 64] HP: keterangan mengambang dimatikan (rincian tampil di kotak bawah grafik); ikut berubah saat layar diputar/diubah
+    opt.plugins.tooltip.enabled = !trendModeHP(trendChart);
+    opt.onResize = function (ch, size) {
+      const hp = size.width < 520;
+      if (ch.options.plugins.tooltip.enabled === hp) { ch.options.plugins.tooltip.enabled = !hp; trendDrillTutup(); }
     };
     trendChart.options = opt;
     trendChart.update('none');
