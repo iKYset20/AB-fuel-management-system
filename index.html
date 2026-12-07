@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <!-- [Fase 8] Versi GitHub Pages: adaptor google.script.run → API Apps Script /exec -->
     <script>window.AB_FUEL_API_URL = "https://script.google.com/macros/s/AKfycby8CA01xy7WNR1mBk8DDeHZVkokSHg0293wS74LH_5ZUG9panRtLetD4vbjUQkBdSl2/exec";</script>
-    <script src="./gas-adapter.js?v=a91e6173eb"></script>
-    <script src="./pages-offline-ui.js?v=a91e6173eb" defer></script>
-    <script src="./pages-install.js?v=a91e6173eb" defer></script>
+    <script src="./gas-adapter.js?v=15c50cfb2d"></script>
+    <script src="./pages-offline-ui.js?v=15c50cfb2d" defer></script>
+    <script src="./pages-install.js?v=15c50cfb2d" defer></script>
     <title>AB - Fuel Management System</title>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 
@@ -12305,7 +12305,35 @@
        { judul, ikon, tombol, ikonTombol, bahaya, sorot, catatan }
        bahaya → ikon & tombol merah + baris "Tindakan ini tidak dapat dibatalkan." (opsi.catatan: baris tambahan sebelum itu)
        sorot → potongan teks (mis. nama akun) yang ditebalkan. Semua teks tetap ditulis lewat textContent (anti-XSS). */
+    /* [Fase 65] Pemantau animasi pop-up konfirmasi. Bootstrap mengabaikan show()/hide() selama animasi
+       (±0,7 dtk; ±1,1 dtk di HP lambat) → dulu: tombol ditekan saat pop-up masih muncul = tindakan jalan tetapi
+       pop-up tetap terbuka (ketuk lagi = tindakan 2×); pop-up baru saat yang lama masih menutup = tidak tampil. */
+    let KONF_STATUS = 'tertutup'; // tertutup | membuka | terbuka | menutup
+    let KONF_ANTRE = null;        // pop-up berikutnya yang menunggu pop-up sebelumnya selesai menutup
+    function konfPasangPemantau(modalEl) {
+        if (!modalEl || modalEl._konfPantau) return;
+        modalEl._konfPantau = true;
+        modalEl.addEventListener('show.bs.modal', function () { KONF_STATUS = 'membuka'; });
+        modalEl.addEventListener('shown.bs.modal', function () {
+            KONF_STATUS = 'terbuka';
+            if (modalEl._tutupTertunda) { modalEl._tutupTertunda = false; bootstrap.Modal.getOrCreateInstance(modalEl).hide(); }
+        });
+        modalEl.addEventListener('hide.bs.modal', function () { KONF_STATUS = 'menutup'; });
+        modalEl.addEventListener('hidden.bs.modal', function () {
+            KONF_STATUS = 'tertutup';
+            const berikut = KONF_ANTRE; KONF_ANTRE = null;
+            if (berikut) berikut();
+        });
+    }
+
     function showConfirmModal(message, onConfirmCallback, opsi) {
+        // [Fase 65] pop-up sebelumnya masih menutup (atau menunggu ditutup) → tampilkan setelah selesai menutup
+        const modalAwal = document.getElementById('modalGlobalConfirm');
+        konfPasangPemantau(modalAwal);
+        if (KONF_STATUS === 'menutup' || (KONF_STATUS === 'membuka' && modalAwal && modalAwal._tutupTertunda)) {
+            KONF_ANTRE = function () { showConfirmModal(message, onConfirmCallback, opsi); };
+            return;
+        }
         opsi = opsi || {};
         const tr = (s) => (window.I18N && typeof I18N.tr === 'function') ? I18N.tr(s) : s;
         const msgEl = document.getElementById('modalGlobalConfirmMessage');
@@ -12331,6 +12359,7 @@
         const btnAction = document.getElementById('btnConfirmAction');
         const newBtn = btnAction.cloneNode(false);
         btnAction.parentNode.replaceChild(newBtn, btnAction);
+        newBtn.disabled = false; // [Fase 65] tombol pop-up sebelumnya dinonaktifkan setelah ditekan
         newBtn.classList.toggle('btn-bahaya', !!opsi.bahaya);
         if (opsi.bahaya || opsi.ikonTombol) {
             const ib = document.createElement('i');
@@ -12340,10 +12369,17 @@
         }
         newBtn.appendChild(document.createTextNode(opsi.tombol || 'Ya, Lanjutkan'));
         
+        // [Fase 65] tindakan hanya jalan SEKALI per pop-up (tombol langsung nonaktif); bila pop-up masih dalam
+        // animasi muncul, penutupan ditunda sampai animasi selesai (bukan diabaikan)
+        let sudahJalan = false;
         newBtn.addEventListener('click', function() {
+            if (sudahJalan) return;
+            sudahJalan = true;
+            newBtn.disabled = true;
             const modalEl = document.getElementById('modalGlobalConfirm');
-            let bsModal = bootstrap.Modal.getInstance(modalEl);
-            if (bsModal) bsModal.hide();
+            const bsModal = bootstrap.Modal.getInstance(modalEl);
+            if (KONF_STATUS === 'membuka') modalEl._tutupTertunda = true;
+            else if (bsModal) bsModal.hide();
             if (onConfirmCallback) onConfirmCallback();
         });
 
